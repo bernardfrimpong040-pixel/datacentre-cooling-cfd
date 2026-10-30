@@ -91,7 +91,7 @@
       "lift_work_W": 3.2078699980786496e-06
     },
     "converged.txt": "finished : yes (reached 120 s)",
-    "run_time.txt": "wall_time_s : 65.9\nopenfoam_version : v2606\ntime_steps : 2511",
+    "run_time.txt": "wall_time_s : 64.0\nopenfoam_version : v2606\ntime_steps : 2511",
     "iterations.txt": "2511"
   }
 }

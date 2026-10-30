@@ -1,0 +1,111 @@
+{
+  "F_assumed": 0.8,
+  "speed_us": 3.146,
+  "cases": [
+    {
+      "case": "s3_cavity_Re100_n64",
+      "cells": 4096,
+      "max_iter": 60000,
+      "expected_iter": 6600,
+      "est_minutes": 1.1339694079999998
+    },
+    {
+      "case": "s3_cavity_Re1000_n32",
+      "cells": 1024,
+      "max_iter": 60000,
+      "expected_iter": 3200,
+      "est_minutes": 0.1374508373333333
+    },
+    {
+      "case": "s3_cavity_Re1000_n64",
+      "cells": 4096,
+      "max_iter": 60000,
+      "expected_iter": 7500,
+      "est_minutes": 1.2886016
+    },
+    {
+      "case": "s3_cavity_Re1000_n128",
+      "cells": 16384,
+      "max_iter": 60000,
+      "expected_iter": 17800,
+      "est_minutes": 12.233124522666666
+    },
+    {
+      "case": "s3_heated_Ra1e4_n64",
+      "cells": 4096,
+      "max_iter": 60000,
+      "expected_iter": 9100,
+      "est_minutes": 1.5635032746666666
+    },
+    {
+      "case": "s3_heated_Ra1e5_n32",
+      "cells": 1024,
+      "max_iter": 60000,
+      "expected_iter": 2500,
+      "est_minutes": 0.10738346666666665
+    },
+    {
+      "case": "s3_heated_Ra1e5_n64",
+      "cells": 4096,
+      "max_iter": 60000,
+      "expected_iter": 8100,
+      "est_minutes": 1.391689728
+    },
+    {
+      "case": "s3_heated_Ra1e5_n128",
+      "cells": 16384,
+      "max_iter": 60000,
+      "expected_iter": 25900,
+      "est_minutes": 17.799883434666665
+    },
+    {
+      "case": "s3_heated_Ra1e6_n128",
+      "cells": 16384,
+      "max_iter": 60000,
+      "expected_iter": 20000,
+      "est_minutes": 13.745083733333331
+    },
+    {
+      "case": "s3_heated_Ra1e5_n64_boussinesq",
+      "cells": 4096,
+      "max_iter": 60000,
+      "expected_iter": 8100,
+      "est_minutes": 1.391689728
+    },
+    {
+      "case": "s3_bfs_realizableKE_coarse",
+      "cells": 9700,
+      "max_iter": 10000,
+      "expected_iter": 2500,
+      "est_minutes": 1.0172066666666666
+    },
+    {
+      "case": "s3_bfs_realizableKE_medium",
+      "cells": 21750,
+      "max_iter": 10000,
+      "expected_iter": 4300,
+      "est_minutes": 3.9230619999999994
+    },
+    {
+      "case": "s3_bfs_realizableKE_fine",
+      "cells": 49050,
+      "max_iter": 10000,
+      "expected_iter": 7800,
+      "est_minutes": 16.0483752
+    },
+    {
+      "case": "s3_bfs_kEpsilon_medium",
+      "cells": 21750,
+      "max_iter": 10000,
+      "expected_iter": 4900,
+      "est_minutes": 4.470465999999999
+    },
+    {
+      "case": "s3_bfs_kOmegaSST_medium",
+      "cells": 21750,
+      "max_iter": 10000,
+      "expected_iter": 5200,
+      "est_minutes": 4.744167999999999
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_source": "Driver & Seegmiller (1985), AIAA J. 23(2):163-171, zero-deflection case, via the NASA Turbulence Modeling Resource (https://tmbwg.github.io/turbmodels/backstep_val.html, mirror of turbmodels.larc.nasa.gov) and the OpenFOAM validation page (https://doc.openfoam.com/2306/examples/verification-validation/turbulent/backward-facing-step/). Checked 2026-10-30.",
+  "reattachment_x_over_H": 6.26,
+  "reattachment_uncertainty": 0.10,
+  "Re_H": 36000,
+  "step_height_m": 0.0127,
+  "U_ref_m_s": 44.2,
+  "Mach": 0.128,
+  "inlet_boundary_layer_thickness_over_H": 1.5,
+  "expansion_ratio": "upstream channel 8H, downstream 9H"
+}

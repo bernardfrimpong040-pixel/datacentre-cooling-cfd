@@ -1,0 +1,40 @@
+GAMG:  Solving for p_rgh, Initial residual = 3.047294946e-07, Final residual = 1.932950829e-07, No Iterations 30
+time step continuity errors : sum local = 5.09100569e-08, global = -1.173901638e-17, cumulative = 2.016830406e-17
+rho min/max : 1.141678517 1.180379483
+ExecutionTime = 79.92 s  ClockTime = 80 s
+
+Time = 8140
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 8.87000712e-08, Final residual = 9.138891731e-11, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1.02045195e-07, Final residual = 8.599998962e-11, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 5.019088557e-08, Final residual = 2.419316921e-11, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 3.050782559e-07, Final residual = 1.929776125e-07, No Iterations 30
+time step continuity errors : sum local = 5.083516106e-08, global = 1.162478274e-17, cumulative = 3.17930868e-17
+rho min/max : 1.141678517 1.180379483
+ExecutionTime = 79.93 s  ClockTime = 80 s
+
+Time = 8141
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 8.970716639e-08, Final residual = 9.43536594e-11, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1.003632637e-07, Final residual = 8.596280934e-11, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 5.020487417e-08, Final residual = 2.416770228e-11, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 3.1196706e-07, Final residual = 1.95724294e-07, No Iterations 30
+time step continuity errors : sum local = 5.115024374e-08, global = 6.406182972e-18, cumulative = 3.819926977e-17
+rho min/max : 1.141678517 1.180379483
+ExecutionTime = 79.94 s  ClockTime = 80 s
+
+Time = 8142
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 8.791815251e-08, Final residual = 9.092299923e-11, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 9.995418785e-08, Final residual = 8.353412275e-11, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 5.022478205e-08, Final residual = 2.416362202e-11, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 2.977284639e-07, Final residual = 1.907067979e-07, No Iterations 30
+time step continuity errors : sum local = 5.126289996e-08, global = -9.581150317e-18, cumulative = 2.861811946e-17
+rho min/max : 1.141678517 1.180379483
+ExecutionTime = 79.96 s  ClockTime = 80 s
+
+
+SIMPLE solution converged in 8142 iterations
+
+End
+

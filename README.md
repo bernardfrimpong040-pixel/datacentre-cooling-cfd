@@ -16,9 +16,9 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 | Stage | Content | Status |
 |---|---|---|
 | 1 | Literature check, problem set-up, metrics, OpenFOAM installation | done |
-| 2 | Theory: governing equations, Boussinesq, turbulence, boundary conditions | **done (this release)** |
-| 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | next |
-| 4 | Baseline 2D and 3D room, first videos | |
+| 2 | Theory: governing equations, Boussinesq, turbulence, boundary conditions | done |
+| 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | **done (this release)** |
+| 4 | Baseline 2D and 3D room, first videos | next |
 | 5 | Design study (containment, blanking panels, tiles, power, failure), videos | |
 | 6 | Surrogate / reduced-order model, sensitivity and uncertainty | |
 | 7 | Discussion, journal template, reference check, cover letter, summary PDF | |
@@ -36,8 +36,13 @@ datacentre-cooling-cfd/
 ├── config/
 │   ├── room_baseline.json     THE room definition (every script reads it)
 │   └── bc_assumptions.json    Stage 2 modelling assumptions (turbulence, thermo, wall treatment)
+├── data/benchmarks/           published benchmark values, each file says where it was checked
+│   ├── ghia1982_u_vertical_centreline.csv, ghia1982_v_horizontal_centreline.csv
+│   ├── devahldavis1983_table5.csv
+│   └── driver_seegmiller1985.json
 ├── src/
-│   └── dc_metrics.py          RCI, RTI, SHI/RHI, ASHRAE bands, mixing estimates
+│   ├── dc_metrics.py          RCI, RTI, SHI/RHI, ASHRAE bands, mixing estimates
+│   └── foam_case.py           writes 2D OpenFOAM cases from Python (mesh, fields, settings) and reads results
 ├── scripts/                   numbered in the order you run them
 │   ├── s1_01_laptop_specs.py          reads CPU, cores, RAM, disk, WSL
 │   ├── s1_02_problem_setup.py         airflows, Re, Ri, meshes, room figures
@@ -47,18 +52,26 @@ datacentre-cooling-cfd/
 │   ├── s2_02_boussinesq_check.py      Boussinesq error against the ideal-gas law
 │   ├── s2_03_yplus_estimate.py        rough first-cell y+ for each mesh
 │   ├── s2_04_make_rack_bc_test.py     writes a small OpenFOAM test case
-│   └── s2_05_check_rack_bc_test.py    checks the test case's result
+│   ├── s2_05_check_rack_bc_test.py    checks the test case's result
+│   ├── s3_01_make_benchmarks.py       writes the 15 validation cases, prints their run times
+│   └── s3_02_analyse_benchmarks.py    compares them with the published data, GCI, cost
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
 │   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
-│   └── s2_run_rack_bc_test.sh         lists OpenFOAM's names, runs the rack/tile test
+│   ├── s2_run_rack_bc_test.sh         lists OpenFOAM's names, runs the rack/tile test
+│   ├── s3_run_benchmarks.sh           runs all Stage 3 cases, 6 at a time
+│   └── s3_run_one_case.sh             runs one case, records time, iterations, memory
 ├── checks/
 │   ├── check_stage1.py                8 automatic checks (+ --demo-broken)
 │   ├── check_stage2.py                8 more checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files (stage2/ for Stage 2)
+│   ├── check_stage3.py                8 more checks (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/, stage3/)
 ├── cases/
-│   └── s2_rack_bc_test/               OpenFOAM input files written by s2_04
-├── results/stage1/, stage2/   JSON outputs, figures and test results from the scripts
+│   ├── s2_rack_bc_test/               OpenFOAM input files written by s2_04
+│   └── s3_*/                          the 15 benchmark cases written by s3_01
+├── results/stage1/, stage2/, stage3/  JSON outputs, figures and test results
+│   └── stage3/runs/<case>/            final fields + run_stats.txt of each benchmark run
+├── notes/                     development notes (stage3_development_runs.md: evidence for 3 statements in the paper)
 ├── supplementary/videos/      MP4 animations + caption files (from Stage 4)
 └── paper/                     LaTeX (NOT pushed to GitHub)
     ├── main.tex, references.bib, reference_check_log.md
@@ -91,6 +104,15 @@ datacentre-cooling-cfd/
 | `wsl/s2_run_rack_bc_test.sh` | Inside Ubuntu: deletes old results, checks that your OpenFOAM knows every name we use, then runs the test case with buoyantPimpleFoam and copies back the fields written every 2 s from 60 s to 120 s. | ~1-2 min |
 | `scripts/s2_05_check_rack_bc_test.py` | Time-averages the 60-120 s results and checks: rack mass balance, 12 K rack rise, room mass balance, and energy balance (rack heat minus the work of lifting the air). | ~1 s |
 | `checks/check_stage2.py` | 8 checks, all must PASS (C8 also re-runs Stage 1 checks). With `--demo-broken` each must FAIL. | ~3 s |
+
+## What each Stage 3 script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s3_01_make_benchmarks.py` | Writes 15 OpenFOAM cases into `cases/`: lid-driven cavity (Re 100, 1000; 32²–128²), heated square cavity (Ra 10⁴–10⁶, ideal gas and Boussinesq), turbulent backward-facing step (3 meshes, 3 turbulence models). Prints each case's estimated run time on your laptop. | ~2 s |
+| `wsl/s3_run_benchmarks.sh` | Inside Ubuntu: runs all 15 cases, 6 at a time (one core each), longest first; records wall time, iterations, convergence and peak memory; copies the final fields to `results/stage3/runs/`. | **about 20–30 min** (longest single case ~18 min) |
+| `scripts/s3_02_analyse_benchmarks.py` | Compares every run with Ghia et al. (1982), de Vahl Davis (1983) and Driver & Seegmiller (1985); grid convergence index; measured µs per cell per iteration and memory; writes 3 figures, 5 LaTeX tables and `results/stage3/benchmark_summary.json`. | ~10 s |
+| `checks/check_stage3.py` | 8 checks, all must PASS (C8 also re-runs the Stage 1 and 2 checks). With `--demo-broken` each must FAIL. | ~5 s |
 
 ---
 
@@ -137,21 +159,17 @@ on C:), which is also much faster for OpenFOAM.
 
 ## Full command list (Windows PowerShell or Command Prompt)
 
-Stage 2 (Stage 1 is already done on this laptop):
+Stage 3 (Stages 1 and 2 are already done on this laptop):
 
 ```
 cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
 .venv\Scripts\activate
 pip install -r requirements.txt
-python scripts\s2_01_boundary_conditions.py
-python scripts\s2_02_boussinesq_check.py
-python scripts\s2_03_yplus_estimate.py
-python scripts\s2_04_make_rack_bc_test.py
-wsl -d Ubuntu-24.04 bash wsl/s2_run_rack_bc_test.sh
-python scripts\s2_05_check_rack_bc_test.py
-python checks\check_stage2.py
-python checks\check_stage2.py --demo-broken
-python checks\check_stage1.py
+python scripts\s3_01_make_benchmarks.py
+wsl -d Ubuntu-24.04 bash wsl/s3_run_benchmarks.sh
+python scripts\s3_02_analyse_benchmarks.py
+python checks\check_stage3.py
+python checks\check_stage3.py --demo-broken
 cd paper
 pdflatex main
 bibtex main
@@ -159,8 +177,29 @@ pdflatex main
 pdflatex main
 cd ..
 git add .
-git commit -m "Stage 2: theory, boundary conditions, OpenFOAM rack/tile test and checks"
+git commit -m "Stage 3: validation benchmarks, grid convergence, measured run costs and checks"
 git push
+```
+
+* The `wsl ... s3_run_benchmarks.sh` line takes **about 20–30 minutes** and keeps 6 cores
+  busy; leave the laptop plugged in and awake. It prints one line per finished case.
+  To use fewer cores: `wsl -d Ubuntu-24.04 bash -c "N=3 bash wsl/s3_run_benchmarks.sh"`
+  (then about 25–35 min).
+* To re-run only some cases, add part of their name, e.g.
+  `wsl -d Ubuntu-24.04 bash wsl/s3_run_benchmarks.sh heated`.
+* To look at a benchmark in ParaView, open
+  `\\wsl.localhost\Ubuntu-24.04\home\<your-linux-user>\dc_cfd_runs\s3_heated_Ra1e5_n128\case.foam`.
+
+Stage 2 commands (for reference; already done):
+
+```
+python scripts\s2_01_boundary_conditions.py
+python scripts\s2_02_boussinesq_check.py
+python scripts\s2_03_yplus_estimate.py
+python scripts\s2_04_make_rack_bc_test.py
+wsl -d Ubuntu-24.04 bash wsl/s2_run_rack_bc_test.sh
+python scripts\s2_05_check_rack_bc_test.py
+python checks\check_stage2.py
 ```
 
 Stage 1 commands (first time on a new machine):
@@ -231,6 +270,20 @@ a room that does not add up, a fake citation, an unstable run, ...).
 * C6 the wall function suits the estimated y+ (Spalding wherever y+ < 30)
 * C7 your OpenFOAM v26xx knows every name we use, and the rack/tile test passed
 * C8 all Stage 2 outputs exist, all references verified, and Stage 1 checks still pass
+
+### Stage 3 checks
+
+`python checks\check_stage3.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 the typed-in benchmark tables are complete and agree with 9 spot values typed a second time
+* C2 all 15 runs converged with OpenFOAM v26xx; OpenFOAM's cell counts match the Python reader
+* C3 lid-driven cavity within 0.01 (RMS, units of lid speed) of Ghia et al. on the finest meshes
+* C4 heated cavity within 1 % of de Vahl Davis (2 % at Ra 10⁶); hot and cold walls balance;
+  hot-side speed-up no larger than twice the Stage 2 estimate; ideal gas = Boussinesq
+* C5 step: realizable k-epsilon (fine mesh) within 5 % of the measured 6.26 step heights
+* C6 every grid convergence index recomputed independently and matches; convergence monotonic, 0.5 ≤ p ≤ 4, GCI below 5 %
+* C7 the analysis tools give exact answers on made-up test inputs
+* C8 all Stage 3 outputs exist, all references verified, Stage 1 and 2 checks still pass
 
 ## Target journal (free route, no fees)
 

@@ -1,0 +1,8 @@
+status : ok
+openfoam_version : v2606
+wall_time_s : 726.7
+iterations : 17808
+converged : yes
+peak_memory_MB : 85.2
+cells_blockMesh : 16384
+last_iteration : 17808

@@ -1,3 +1,3 @@
-wall_time_s : 65.9
+wall_time_s : 64.0
 openfoam_version : v2606
 time_steps : 2511
