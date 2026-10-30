@@ -1,0 +1,434 @@
+{
+  "values": {
+    "rack_mass_flow_per_row_kg_s": 0.6909894969596463,
+    "tile_mass_flow_kg_s": 1.5201768933112219,
+    "rho_supply": 1.2121719294184254,
+    "rho_exhaust": 1.1641888743202196,
+    "tile_velocity_m_s": 1.0450778862427068,
+    "rack_exhaust_velocity_m_s": 0.29676863960889566,
+    "rack_heat_per_row_W": 8333.333333333334,
+    "rack_temperature_rise_check_K": 11.999999999999998,
+    "tile_turbulence": {
+      "k": 0.01638281682470286,
+      "epsilon": 0.008203807380127982,
+      "omega": 5.563964751001153,
+      "nu_t": 0.0029444501462298107,
+      "nu_t_over_nu": 195.037148351462
+    },
+    "rack_turbulence": {
+      "k": 0.0013210743818297189,
+      "epsilon": 0.00018785531969323912,
+      "omega": 1.5799877422753033,
+      "nu_t": 0.0008361295132120904,
+      "nu_t_over_nu": 53.19194955039872
+    },
+    "return_temperature_C": 28.909090909090907
+  },
+  "boundary_conditions": {
+    "tiles": {
+      "U": {
+        "type": "flowRateInletVelocity",
+        "massFlowRate": 1.5201768933112219,
+        "rhoInlet": 1.2122
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "T": {
+        "type": "fixedValue",
+        "value": 291.15
+      },
+      "k": {
+        "type": "turbulentIntensityKineticEnergyInlet",
+        "intensity": 0.1
+      },
+      "epsilon": {
+        "type": "turbulentMixingLengthDissipationRateInlet",
+        "mixingLength": 0.042
+      },
+      "omega": {
+        "type": "turbulentMixingLengthFrequencyInlet",
+        "mixingLength": 0.042
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "rackAFront": {
+      "U": {
+        "type": "flowRateInletVelocity",
+        "massFlowRate": -0.6909894969596463,
+        "rhoInlet": 1.2122,
+        "_why": "uniform suction over the rack face; negative = out of the room"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "T": {
+        "type": "inletOutlet",
+        "inletValue": 291.15,
+        "_why": "outflow: T comes from inside; if air ever flows back in it has this T"
+      },
+      "k": {
+        "type": "inletOutlet",
+        "inletValue": 0.01638281682470286
+      },
+      "epsilon": {
+        "type": "inletOutlet",
+        "inletValue": 0.008203807380127982
+      },
+      "omega": {
+        "type": "inletOutlet",
+        "inletValue": 5.563964751001153
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "rackABack": {
+      "U": {
+        "type": "flowRateInletVelocity",
+        "massFlowRate": 0.6909894969596463,
+        "rhoInlet": 1.1642
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "T": {
+        "type": "outletMappedUniformInletHeatAddition",
+        "outletPatch": "rackAFront",
+        "Q": 8333.333,
+        "_why": "T_back = (average T at the rack front) + Q / (m_dot cp)"
+      },
+      "k": {
+        "type": "turbulentIntensityKineticEnergyInlet",
+        "intensity": 0.1
+      },
+      "epsilon": {
+        "type": "turbulentMixingLengthDissipationRateInlet",
+        "mixingLength": 0.042
+      },
+      "omega": {
+        "type": "turbulentMixingLengthFrequencyInlet",
+        "mixingLength": 0.042
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "rackBFront": {
+      "U": {
+        "type": "flowRateInletVelocity",
+        "massFlowRate": -0.6909894969596463,
+        "rhoInlet": 1.2122,
+        "_why": "uniform suction over the rack face; negative = out of the room"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "T": {
+        "type": "inletOutlet",
+        "inletValue": 291.15,
+        "_why": "outflow: T comes from inside; if air ever flows back in it has this T"
+      },
+      "k": {
+        "type": "inletOutlet",
+        "inletValue": 0.01638281682470286
+      },
+      "epsilon": {
+        "type": "inletOutlet",
+        "inletValue": 0.008203807380127982
+      },
+      "omega": {
+        "type": "inletOutlet",
+        "inletValue": 5.563964751001153
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "rackBBack": {
+      "U": {
+        "type": "flowRateInletVelocity",
+        "massFlowRate": 0.6909894969596463,
+        "rhoInlet": 1.1642
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "T": {
+        "type": "outletMappedUniformInletHeatAddition",
+        "outletPatch": "rackBFront",
+        "Q": 8333.333,
+        "_why": "T_back = (average T at the rack front) + Q / (m_dot cp)"
+      },
+      "k": {
+        "type": "turbulentIntensityKineticEnergyInlet",
+        "intensity": 0.1
+      },
+      "epsilon": {
+        "type": "turbulentMixingLengthDissipationRateInlet",
+        "mixingLength": 0.042
+      },
+      "omega": {
+        "type": "turbulentMixingLengthFrequencyInlet",
+        "mixingLength": 0.042
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "returnVentA": {
+      "U": {
+        "type": "pressureInletOutletVelocity"
+      },
+      "p_rgh": {
+        "type": "prghPressure",
+        "p": 101325.0
+      },
+      "T": {
+        "type": "inletOutlet",
+        "inletValue": 302.06,
+        "_why": "outflow: T comes from inside; if air ever flows back in it has this T"
+      },
+      "k": {
+        "type": "inletOutlet",
+        "inletValue": 0.01638281682470286
+      },
+      "epsilon": {
+        "type": "inletOutlet",
+        "inletValue": 0.008203807380127982
+      },
+      "omega": {
+        "type": "inletOutlet",
+        "inletValue": 5.563964751001153
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "returnVentB": {
+      "U": {
+        "type": "pressureInletOutletVelocity"
+      },
+      "p_rgh": {
+        "type": "prghPressure",
+        "p": 101325.0
+      },
+      "T": {
+        "type": "inletOutlet",
+        "inletValue": 302.06,
+        "_why": "outflow: T comes from inside; if air ever flows back in it has this T"
+      },
+      "k": {
+        "type": "inletOutlet",
+        "inletValue": 0.01638281682470286
+      },
+      "epsilon": {
+        "type": "inletOutlet",
+        "inletValue": 0.008203807380127982
+      },
+      "omega": {
+        "type": "inletOutlet",
+        "inletValue": 5.563964751001153
+      },
+      "nut": {
+        "type": "calculated"
+      },
+      "alphat": {
+        "type": "calculated"
+      },
+      "p": {
+        "type": "calculated"
+      }
+    },
+    "floor": {
+      "U": {
+        "type": "noSlip"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "p": {
+        "type": "calculated"
+      },
+      "T": {
+        "type": "zeroGradient",
+        "_why": "adiabatic wall: no heat crosses it"
+      },
+      "k": {
+        "type": "kqRWallFunction"
+      },
+      "epsilon": {
+        "type": "epsilonWallFunction"
+      },
+      "omega": {
+        "type": "omegaWallFunction"
+      },
+      "nut": {
+        "type": "nutUSpaldingWallFunction"
+      },
+      "alphat": {
+        "type": "compressible::alphatJayatillekeWallFunction",
+        "Prt": 0.85
+      }
+    },
+    "ceiling": {
+      "U": {
+        "type": "noSlip"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "p": {
+        "type": "calculated"
+      },
+      "T": {
+        "type": "zeroGradient",
+        "_why": "adiabatic wall: no heat crosses it"
+      },
+      "k": {
+        "type": "kqRWallFunction"
+      },
+      "epsilon": {
+        "type": "epsilonWallFunction"
+      },
+      "omega": {
+        "type": "omegaWallFunction"
+      },
+      "nut": {
+        "type": "nutUSpaldingWallFunction"
+      },
+      "alphat": {
+        "type": "compressible::alphatJayatillekeWallFunction",
+        "Prt": 0.85
+      }
+    },
+    "sideWalls": {
+      "U": {
+        "type": "noSlip"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "p": {
+        "type": "calculated"
+      },
+      "T": {
+        "type": "zeroGradient",
+        "_why": "adiabatic wall: no heat crosses it"
+      },
+      "k": {
+        "type": "kqRWallFunction"
+      },
+      "epsilon": {
+        "type": "epsilonWallFunction"
+      },
+      "omega": {
+        "type": "omegaWallFunction"
+      },
+      "nut": {
+        "type": "nutUSpaldingWallFunction"
+      },
+      "alphat": {
+        "type": "compressible::alphatJayatillekeWallFunction",
+        "Prt": 0.85
+      }
+    },
+    "rackTops": {
+      "U": {
+        "type": "noSlip"
+      },
+      "p_rgh": {
+        "type": "fixedFluxPressure"
+      },
+      "p": {
+        "type": "calculated"
+      },
+      "T": {
+        "type": "zeroGradient",
+        "_why": "adiabatic wall: no heat crosses it"
+      },
+      "k": {
+        "type": "kqRWallFunction"
+      },
+      "epsilon": {
+        "type": "epsilonWallFunction"
+      },
+      "omega": {
+        "type": "omegaWallFunction"
+      },
+      "nut": {
+        "type": "nutUSpaldingWallFunction"
+      },
+      "alphat": {
+        "type": "compressible::alphatJayatillekeWallFunction",
+        "Prt": 0.85
+      }
+    },
+    "frontAndBack": {
+      "U": {
+        "type": "empty"
+      },
+      "p_rgh": {
+        "type": "empty"
+      },
+      "p": {
+        "type": "empty"
+      },
+      "T": {
+        "type": "empty"
+      },
+      "k": {
+        "type": "empty"
+      },
+      "epsilon": {
+        "type": "empty"
+      },
+      "omega": {
+        "type": "empty"
+      },
+      "nut": {
+        "type": "empty"
+      },
+      "alphat": {
+        "type": "empty"
+      }
+    }
+  },
+  "_note": "Temperatures in the boundary conditions are in kelvin, as OpenFOAM needs.",
+  "_comment": "BROKEN ON PURPOSE: the tiles patch has no alphat boundary condition."
+}

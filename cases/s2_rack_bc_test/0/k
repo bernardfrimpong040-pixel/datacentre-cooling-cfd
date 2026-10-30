@@ -1,0 +1,64 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.0163828;
+
+boundaryField
+{
+    tiles
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.0163828;
+    }
+    rackFront
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.0163828;
+    }
+    rackBack
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.0163828;
+    }
+    returnVent
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.0163828;
+    }
+    floor
+    {
+        type           kqRWallFunction;
+        value          uniform 0.0163828;
+    }
+    ceiling
+    {
+        type           kqRWallFunction;
+        value          uniform 0.0163828;
+    }
+    sideWalls
+    {
+        type           kqRWallFunction;
+        value          uniform 0.0163828;
+    }
+    rackTop
+    {
+        type           kqRWallFunction;
+        value          uniform 0.0163828;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

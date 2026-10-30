@@ -1,0 +1,64 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      epsilon;
+}
+
+dimensions      [0 2 -3 0 0 0 0];
+
+internalField   uniform 0.00820381;
+
+boundaryField
+{
+    tiles
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.042;
+        value          uniform 0.00820381;
+    }
+    rackFront
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rackBack
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.042;
+        value          uniform 0.00820381;
+    }
+    returnVent
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    floor
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    ceiling
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    sideWalls
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    rackTop
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

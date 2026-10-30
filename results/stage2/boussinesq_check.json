@@ -1,0 +1,12 @@
+{
+  "T0_C": 24.0,
+  "beta_per_K": 0.0033653037186606094,
+  "range_C": [
+    15.0,
+    35.0
+  ],
+  "max_abs_density_error": 0.0013703575633785547,
+  "max_abs_buoyancy_error": 0.037018340905266234,
+  "beta_times_max_dT": 0.037018340905266706,
+  "formulas_match_numerics": true
+}

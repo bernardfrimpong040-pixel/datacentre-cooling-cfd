@@ -1,0 +1,40 @@
+{
+  "_comment": "BROKEN ON PURPOSE: classic log-law wall function (nutkWallFunction) although y+ falls in the buffer layer.",
+  "mesh_2d": {
+    "depth_m": 1.0,
+    "baseline_cell_size_m": 0.02,
+    "_note": "The 2D mesh is one cell thick and 1 m deep, so every flow rate and heat load in the 2D case is 'per metre of row'."
+  },
+  "inlet_turbulence": {
+    "tile_intensity": 0.1,
+    "tile_length_scale_m": 0.042,
+    "rack_exhaust_intensity": 0.1,
+    "rack_exhaust_length_scale_m": 0.042,
+    "_note": "Turbulence intensity I = u'/U. Length scale l = 0.07 x D_h, with D_h = 0.6 m (the side of a square tile). Both are common engineering estimates, not measurements."
+  },
+  "thermo": {
+    "equation_of_state_baseline": "perfectGas",
+    "boussinesq_reference_temperature_C": 24.0,
+    "operating_pressure_Pa": 101325.0,
+    "molar_mass_kg_per_kmol": 28.96,
+    "prandtl_laminar": 0.71,
+    "prandtl_turbulent": 0.85,
+    "dynamic_viscosity_Pa_s": 1.83e-05,
+    "operating_range_C": [
+      15.0,
+      35.0
+    ],
+    "_note": "Baseline uses the ideal-gas law (no approximation). The Boussinesq approximation is checked against it (s2_02) and used as a comparison in Stage 3."
+  },
+  "turbulence_models": [
+    "kEpsilon",
+    "realizableKE",
+    "kOmegaSST",
+    "buoyantKEpsilon"
+  ],
+  "baseline_turbulence_model": "realizableKE",
+  "wall_treatment": {
+    "nut_wall_function": "nutkWallFunction",
+    "_note": "Spalding's single law of the wall is valid for any y+, so it is safe when the first cell falls in the buffer layer (5 < y+ < 30)."
+  }
+}

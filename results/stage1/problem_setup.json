@@ -65,8 +65,8 @@
       "cell_size_m": 0.05,
       "cells": 1244160,
       "memory_GB_estimate": 2.48832,
-      "fits_laptop": "yes"
+      "fits_laptop": "no"
     }
   ],
-  "laptop_budget_million_cells": 2.36
+  "laptop_budget_million_cells": 1.18
 }

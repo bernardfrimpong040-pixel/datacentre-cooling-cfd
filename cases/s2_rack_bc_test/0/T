@@ -1,0 +1,60 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 297.15;
+
+boundaryField
+{
+    tiles
+    {
+        type           fixedValue;
+        value          uniform 291.15;
+    }
+    rackFront
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackBack
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackFront;
+        Q              8333.333;
+        value          uniform 297.15;
+    }
+    returnVent
+    {
+        type           inletOutlet;
+        inletValue     uniform 302.06;
+        value          uniform 297.15;
+    }
+    floor
+    {
+        type           zeroGradient;
+    }
+    ceiling
+    {
+        type           zeroGradient;
+    }
+    sideWalls
+    {
+        type           zeroGradient;
+    }
+    rackTop
+    {
+        type           zeroGradient;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

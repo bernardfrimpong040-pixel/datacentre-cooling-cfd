@@ -1,0 +1,60 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101325.0;
+
+boundaryField
+{
+    tiles
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    rackFront
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    rackBack
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    returnVent
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    floor
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    ceiling
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    sideWalls
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    rackTop
+    {
+        type           calculated;
+        value          uniform 101325.0;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

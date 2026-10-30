@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "rack_mass_balance": {
+      "value": 4.4761601497356195e-09,
+      "limit": 0.001,
+      "text": "front 0.69099, back 0.69099, set 0.69099 kg/s",
+      "passed": true
+    },
+    "room_mass_balance": {
+      "value": 9.537968731887394e-05,
+      "limit": 0.005,
+      "text": "tiles 0.76009, vent 0.76016 kg/s (set 0.76009)",
+      "passed": true
+    },
+    "rack_temperature_rise": {
+      "value": 1.7454565528041144e-05,
+      "limit": 0.01,
+      "text": "T_back - T_front = 12.0000 K, Q/(m cp) = 12.0000 K",
+      "passed": true
+    },
+    "room_energy_balance": {
+      "value": 0.0010028457323508337,
+      "limit": 0.005,
+      "text": "heat out with return air 8319.3 W; Q - m g H = 8333.3 - 22.4 = 8311.0 W (snapshots range over 1650 W)",
+      "passed": true
+    }
+  },
+  "info": {
+    "iterations_used": [
+      "62",
+      "64",
+      "66",
+      "68",
+      "70",
+      "72",
+      "74",
+      "76",
+      "78",
+      "80",
+      "82",
+      "84",
+      "86",
+      "88",
+      "90",
+      "92",
+      "94",
+      "96",
+      "98",
+      "100",
+      "102",
+      "104",
+      "106",
+      "108",
+      "110",
+      "112",
+      "114",
+      "116",
+      "118",
+      "120"
+    ],
+    "mean": {
+      "m_rackFront": 0.6909894954,
+      "T_rackFront": 291.16230709414674,
+      "suction_spread_rackFront": 0.0013649290961874508,
+      "m_rackBack": 0.6909894938666666,
+      "T_rackBack": 303.16228966666665,
+      "suction_spread_rackBack": 0.00022464885700386762,
+      "m_tiles": 0.7600879981666666,
+      "T_tiles": 291.15,
+      "suction_spread_tiles": 7.609645217143174e-06,
+      "m_returnVent": 0.7601604951222666,
+      "T_returnVent": 302.04114881780873,
+      "suction_spread_returnVent": 1.920617455101022,
+      "heat_out_W": 8319.32099131688,
+      "lift_work_W": 22.369389786045
+    },
+    "spread_over_iterations": {
+      "m_rackFront": 9.800000000392828e-08,
+      "T_rackFront": 0.030388194709246363,
+      "suction_spread_rackFront": 0.001073750114448116,
+      "m_rackBack": 7.700000004273733e-08,
+      "T_rackBack": 0.03046999999997979,
+      "suction_spread_rackBack": 5.065099050059936e-07,
+      "m_tiles": 1.0900000002589394e-07,
+      "T_tiles": 0.0,
+      "suction_spread_tiles": 7.893843902044017e-08,
+      "m_returnVent": 0.005272239760000019,
+      "T_returnVent": 2.2300414061065226,
+      "suction_spread_returnVent": 0.36771214513890427,
+      "heat_out_W": 1650.2604250111326,
+      "lift_work_W": 3.2078699980786496e-06
+    },
+    "converged.txt": "finished : yes (reached 120 s)",
+    "run_time.txt": "wall_time_s : 65.9\nopenfoam_version : v2606\ntime_steps : 2511",
+    "iterations.txt": "2511"
+  }
+}

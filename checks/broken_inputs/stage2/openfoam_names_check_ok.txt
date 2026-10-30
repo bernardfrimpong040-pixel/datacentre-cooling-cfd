@@ -1,0 +1,4 @@
+BROKEN-DEMO HELPER: a correct names file, so that C7 fails only because of the rack test
+openfoam_version : v2606
+found   : outletMappedUniformInletHeatAddition
+missing_count : 0

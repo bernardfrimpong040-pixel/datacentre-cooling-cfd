@@ -1,0 +1,62 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    tiles
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.760088;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackFront
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.6909894969596463;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackBack
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.6909894969596463;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    returnVent
+    {
+        type           pressureInletOutletVelocity;
+        value          uniform (0 0 0);
+    }
+    floor
+    {
+        type           noSlip;
+    }
+    ceiling
+    {
+        type           noSlip;
+    }
+    sideWalls
+    {
+        type           noSlip;
+    }
+    rackTop
+    {
+        type           noSlip;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

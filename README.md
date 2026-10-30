@@ -15,9 +15,9 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 
 | Stage | Content | Status |
 |---|---|---|
-| 1 | Literature check, problem set-up, metrics, OpenFOAM installation | **done (this release)** |
-| 2 | Theory: governing equations, Boussinesq, turbulence, boundary conditions | next |
-| 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | |
+| 1 | Literature check, problem set-up, metrics, OpenFOAM installation | done |
+| 2 | Theory: governing equations, Boussinesq, turbulence, boundary conditions | **done (this release)** |
+| 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | next |
 | 4 | Baseline 2D and 3D room, first videos | |
 | 5 | Design study (containment, blanking panels, tiles, power, failure), videos | |
 | 6 | Surrogate / reduced-order model, sensitivity and uncertainty | |
@@ -34,21 +34,31 @@ datacentre-cooling-cfd/
 ├── .gitignore                 keeps paper/ and heavy CFD output out of GitHub
 ├── .gitattributes             keeps Linux line endings in the .sh scripts
 ├── config/
-│   └── room_baseline.json     THE room definition (every script reads it)
+│   ├── room_baseline.json     THE room definition (every script reads it)
+│   └── bc_assumptions.json    Stage 2 modelling assumptions (turbulence, thermo, wall treatment)
 ├── src/
 │   └── dc_metrics.py          RCI, RTI, SHI/RHI, ASHRAE bands, mixing estimates
 ├── scripts/                   numbered in the order you run them
 │   ├── s1_01_laptop_specs.py          reads CPU, cores, RAM, disk, WSL
 │   ├── s1_02_problem_setup.py         airflows, Re, Ri, meshes, room figures
 │   ├── s1_03_metrics_worked_example.py metrics vs hand working
-│   └── s1_04_computer_table.py        laptop + OpenFOAM speed -> run-time table
+│   ├── s1_04_computer_table.py        laptop + OpenFOAM speed -> run-time table
+│   ├── s2_01_boundary_conditions.py   every boundary condition of the 2D model
+│   ├── s2_02_boussinesq_check.py      Boussinesq error against the ideal-gas law
+│   ├── s2_03_yplus_estimate.py        rough first-cell y+ for each mesh
+│   ├── s2_04_make_rack_bc_test.py     writes a small OpenFOAM test case
+│   └── s2_05_check_rack_bc_test.py    checks the test case's result
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
-│   └── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
+│   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
+│   └── s2_run_rack_bc_test.sh         lists OpenFOAM's names, runs the rack/tile test
 ├── checks/
 │   ├── check_stage1.py                8 automatic checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files for the demo
-├── results/stage1/            JSON outputs and figures from the scripts
+│   ├── check_stage2.py                8 more checks (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/ for Stage 2)
+├── cases/
+│   └── s2_rack_bc_test/               OpenFOAM input files written by s2_04
+├── results/stage1/, stage2/   JSON outputs, figures and test results from the scripts
 ├── supplementary/videos/      MP4 animations + caption files (from Stage 4)
 └── paper/                     LaTeX (NOT pushed to GitHub)
     ├── main.tex, references.bib, reference_check_log.md
@@ -69,6 +79,18 @@ datacentre-cooling-cfd/
 | `wsl/s1_openfoam_smoke_test.sh` | Builds a 10,000-cell lid-driven cavity from scratch, runs 200 steps, measures your speed in µs per cell per step. | 10–30 s |
 | `scripts/s1_04_computer_table.py` | Turns your specs and speed into the paper's computer table and first run-time estimates. | ~1 s |
 | `checks/check_stage1.py` | 8 checks, all must PASS. With `--demo-broken`, each check is fed a broken input and must FAIL. | ~2 s |
+
+## What each Stage 2 script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s2_01_boundary_conditions.py` | Mass flows, rack heat per metre of row, inlet k/epsilon/omega; writes the full patch x field table of OpenFOAM boundary conditions (`results/stage2/bc_2d_baseline.json`), the patch diagram and two LaTeX tables. | ~3 s |
+| `scripts/s2_02_boussinesq_check.py` | Compares the Boussinesq density with the ideal-gas law from 15 to 35 C and confirms the error formulas -x^2 and x. | ~2 s |
+| `scripts/s2_03_yplus_estimate.py` | Rough first-cell y+ for the 1, 2 and 4 cm meshes, to choose the wall function. | ~2 s |
+| `scripts/s2_04_make_rack_bc_test.py` | Writes a small OpenFOAM case (one rack, 5,250 cells, transient solver, 120 s of simulated time) into `cases/s2_rack_bc_test`, using exactly the boundary conditions above. Close any ParaView/Explorer window showing that folder first. | ~1 s |
+| `wsl/s2_run_rack_bc_test.sh` | Inside Ubuntu: deletes old results, checks that your OpenFOAM knows every name we use, then runs the test case with buoyantPimpleFoam and copies back the fields written every 2 s from 60 s to 120 s. | ~1-2 min |
+| `scripts/s2_05_check_rack_bc_test.py` | Time-averages the 60-120 s results and checks: rack mass balance, 12 K rack rise, room mass balance, and energy balance (rack heat minus the work of lifting the air). | ~1 s |
+| `checks/check_stage2.py` | 8 checks, all must PASS (C8 also re-runs Stage 1 checks). With `--demo-broken` each must FAIL. | ~3 s |
 
 ---
 
@@ -113,10 +135,38 @@ on C:), which is also much faster for OpenFOAM.
 
 ---
 
-## Full command list (Windows Command Prompt or PowerShell)
+## Full command list (Windows PowerShell or Command Prompt)
+
+Stage 2 (Stage 1 is already done on this laptop):
 
 ```
-cd "C:\Users\Bernard Frimpong\Desktop\datacentre-cooling-cfd"
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.venv\Scripts\activate
+pip install -r requirements.txt
+python scripts\s2_01_boundary_conditions.py
+python scripts\s2_02_boussinesq_check.py
+python scripts\s2_03_yplus_estimate.py
+python scripts\s2_04_make_rack_bc_test.py
+wsl -d Ubuntu-24.04 bash wsl/s2_run_rack_bc_test.sh
+python scripts\s2_05_check_rack_bc_test.py
+python checks\check_stage2.py
+python checks\check_stage2.py --demo-broken
+python checks\check_stage1.py
+cd paper
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+cd ..
+git add .
+git commit -m "Stage 2: theory, boundary conditions, OpenFOAM rack/tile test and checks"
+git push
+```
+
+Stage 1 commands (first time on a new machine):
+
+```
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
@@ -129,28 +179,16 @@ wsl -d Ubuntu-24.04 bash wsl/s1_openfoam_smoke_test.sh
 python scripts\s1_04_computer_table.py
 python checks\check_stage1.py
 python checks\check_stage1.py --demo-broken
-cd paper
-pdflatex main
-bibtex main
-pdflatex main
-pdflatex main
-cd ..
-git init
-git add .
-git commit -m "Stage 1: literature, problem set-up, metrics, OpenFOAM install and checks"
-git branch -M main
-git remote add origin https://github.com/bernardfrimpong040-pixel/datacentre-cooling-cfd.git
-git push -u origin main
 ```
 
 Notes:
 * `wsl -d Ubuntu-24.04 bash wsl/...` runs the script inside Ubuntu, starting in
   this same folder. The install line asks for your **Linux** password.
-* The install step is needed only once. Next time skip it.
-* Before the first push, create an **empty private** repository called
-  `datacentre-cooling-cfd` on github.com (no README, no .gitignore). The
-  `git init` and `git remote add` lines are needed only the first time; later
-  stages use just `git add .`, `git commit -m "..."` and `git push`.
+* The install step is needed only once.
+* The GitHub repository `datacentre-cooling-cfd` (private) already exists and is
+  linked, so each stage only needs `git add .`, `git commit -m "..."` and `git push`.
+* To look at the rack test in ParaView, open
+  `\\wsl.localhost\Ubuntu-24.04\home\<your-linux-user>\dc_cfd_runs\s2_rack_bc_test\case.foam`.
 * `paper/` is in `.gitignore`, so the paper never goes to GitHub.
 
 ---
@@ -180,6 +218,19 @@ deliberately broken file from `checks/broken_inputs/` (a wrong RCI formula,
 a room that does not add up, a fake citation, an unstable run, ...).
 
 ---
+
+### Stage 2 checks
+
+`python checks\check_stage2.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 all 12 patches have a known OpenFOAM condition for all 9 fields
+* C2 tiles supply 1.10 x the air of both rack rows; each rack returns what it takes
+* C3 the rack heat Q gives exactly the 12 K rise; each rack back is mapped to its own front
+* C4 inlet k, epsilon, omega follow their formulas; nu_t/nu is sensible
+* C5 Boussinesq error formulas match the numbers; errors are small (< 0.14 % density, < 3.7 % buoyancy)
+* C6 the wall function suits the estimated y+ (Spalding wherever y+ < 30)
+* C7 your OpenFOAM v26xx knows every name we use, and the rack/tile test passed
+* C8 all Stage 2 outputs exist, all references verified, and Stage 1 checks still pass
 
 ## Target journal (free route, no fees)
 
