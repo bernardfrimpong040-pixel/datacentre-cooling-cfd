@@ -5,7 +5,7 @@
   "physical_cores": 20,
   "logical_cores": 28,
   "ram_total_GB": 15.7,
-  "ram_available_now_GB": 1.5,
+  "ram_available_now_GB": 1.3,
   "disk_free_GB": 76.7,
   "wsl_status": "WSL not installed yet (see README, section OpenFOAM install)",
   "assumed_wsl_ram_GB": 7.9,
