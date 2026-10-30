@@ -1,0 +1,23 @@
+# ---- The paper stays private until submission (kept out of GitHub) ----
+paper/
+
+# ---- Python virtual environment and caches ----
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Large CFD output (OpenFOAM time folders, meshes, logs) ----
+# OpenFOAM cases are run inside WSL in ~/dc_cfd_runs, not in this folder,
+# but in case a case folder is ever copied here, ignore its heavy parts:
+cases/**/processor*/
+cases/**/[0-9]*.[0-9]*/
+cases/**/constant/polyMesh/
+cases/**/log.*
+
+# ---- Videos ARE kept in git (supplementary/videos). We keep each MP4 under
+# ---- ~20 MB; GitHub refuses single files above 100 MB.
+
+# ---- Operating-system clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini

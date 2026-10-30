@@ -1,0 +1,7 @@
+BROKEN ON PURPOSE: time step too large, Courant number above 1 (unstable run)
+openfoam_version         : v2606
+cells                    : 10000
+time_steps               : 200
+wall_time_s              : 3.1
+microseconds_per_cell_step : 1.55
+final_max_courant_number : 2.4

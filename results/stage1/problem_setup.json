@@ -1,0 +1,72 @@
+{
+  "rack_mass_flow_kg_s": 0.41459369817578773,
+  "rack_volume_flow_m3_s": 0.3513505916743964,
+  "rack_volume_flow_CFM": 744.4697416870451,
+  "number_of_racks": 10,
+  "total_IT_power_kW": 50.0,
+  "total_rack_volume_flow_m3_s": 3.513505916743964,
+  "cooling_unit_total_flow_m3_s": 3.864856508418361,
+  "cooling_unit_flow_each_m3_s": 1.9324282542091804,
+  "number_of_tiles": 10,
+  "flow_per_tile_m3_s": 0.38648565084183606,
+  "flow_per_tile_CFM": 818.9167158557497,
+  "tile_superficial_velocity_m_s": 1.0735712523384335,
+  "tile_hole_velocity_m_s": 1.917091522032917,
+  "tile_pressure_drop_Pa": 6.0233098424216305,
+  "tile_pressure_drop_if_25pct_open_Pa": 30.222559465334776,
+  "rack_face_velocity_2d_m_s": 0.2927921597286637,
+  "tile_velocity_2d_m_s": 1.0735712523384335,
+  "row_length_m": 3.0,
+  "Re_cold_aisle": 83115.1937294271,
+  "Re_rack_face": 37779.63351337596,
+  "Ri_cold_aisle": 0.6945402497785271,
+  "Ri_hot_aisle": 9.337707802577976,
+  "ideal_return_temperature_C": 28.909090909090907,
+  "ideal_RTI_percent": 90.90909090909088,
+  "ideal_bypass_fraction": 0.09090909090909112,
+  "meshes": [
+    {
+      "model": "2D",
+      "cell_size_m": 0.04,
+      "cells": 11250,
+      "memory_GB_estimate": 0.0225,
+      "fits_laptop": "yes"
+    },
+    {
+      "model": "2D",
+      "cell_size_m": 0.02,
+      "cells": 45000,
+      "memory_GB_estimate": 0.09,
+      "fits_laptop": "yes"
+    },
+    {
+      "model": "2D",
+      "cell_size_m": 0.01,
+      "cells": 180000,
+      "memory_GB_estimate": 0.36,
+      "fits_laptop": "yes"
+    },
+    {
+      "model": "3D",
+      "cell_size_m": 0.1,
+      "cells": 155520,
+      "memory_GB_estimate": 0.31104,
+      "fits_laptop": "yes"
+    },
+    {
+      "model": "3D",
+      "cell_size_m": 0.075,
+      "cells": 368640,
+      "memory_GB_estimate": 0.73728,
+      "fits_laptop": "yes"
+    },
+    {
+      "model": "3D",
+      "cell_size_m": 0.05,
+      "cells": 1244160,
+      "memory_GB_estimate": 2.48832,
+      "fits_laptop": "yes"
+    }
+  ],
+  "laptop_budget_million_cells": 2.36
+}

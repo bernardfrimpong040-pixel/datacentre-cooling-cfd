@@ -1,0 +1,5 @@
+{
+  "_comment": "BROKEN ON PURPOSE: only two fields",
+  "cpu_name": "x",
+  "ram_total_GB": 16
+}

@@ -1,0 +1,62 @@
+{
+  "_comment": "Baseline raised-floor server room. Lengths in metres, power in W, temperatures in deg C. Every later stage reads this file, so change values HERE only.",
+
+  "room": {
+    "width_x": 6.0,
+    "length_y": 7.2,
+    "height_above_floor_z": 3.0,
+    "plenum_depth": 0.6,
+    "_note": "x runs across the aisles, y runs along the rows, z is up. The 2D model is the x-z cross-section through the middle of the rows."
+  },
+
+  "aisles": {
+    "hot_aisle_width": 1.2,
+    "cold_aisle_width": 1.2,
+    "_layout_across_x": "wall | hot aisle | rack row A | cold aisle | rack row B | hot aisle | wall"
+  },
+
+  "racks": {
+    "racks_per_row": 5,
+    "number_of_rows": 2,
+    "width": 0.6,
+    "depth": 1.2,
+    "height": 2.0,
+    "power_per_rack_W": 5000.0,
+    "server_temperature_rise_K": 12.0
+  },
+
+  "tiles": {
+    "tile_size": 0.6,
+    "open_area_fraction": 0.56,
+    "tiles_across_cold_aisle": 2,
+    "_note": "Perforated tiles fill the cold aisle floor: 2 tiles across x 5 tiles along the row. 56 % open grate tiles, because each tile must pass about 0.39 m^3/s (about 820 CFM); a 25 % tile would need about five times the pressure drop (see paper, Section 3.2)."
+  },
+
+  "cooling_units": {
+    "number_of_units": 2,
+    "supply_temperature_C": 18.0,
+    "airflow_ratio_to_racks": 1.10,
+    "unit_width": 1.8,
+    "unit_depth": 0.9,
+    "_note": "airflow_ratio_to_racks = total cooling-unit airflow / total rack airflow (mass flows; with constant density this equals the volume-flow ratio). 1.10 means 10 % more air than the servers draw, a common target in well-managed rooms. Units are unit_width (along x) by unit_depth (along y), one at each end wall."
+  },
+
+  "return_vents": {
+    "width": 0.6,
+    "_note": "Ceiling return grilles, one centred above each hot aisle."
+  },
+
+  "air": {
+    "density": 1.18,
+    "cp": 1005.0,
+    "kinematic_viscosity": 1.55e-5,
+    "thermal_expansion_coefficient": 0.0034,
+    "gravity": 9.81,
+    "_note": "Air near 22-25 deg C. thermal_expansion_coefficient = 1/T with T about 295 K."
+  },
+
+  "mesh_candidates": {
+    "cell_sizes_2d_m": [0.04, 0.02, 0.01],
+    "cell_sizes_3d_m": [0.10, 0.075, 0.05]
+  }
+}

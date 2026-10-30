@@ -1,0 +1,5 @@
+# Python packages for the project (install with: pip install -r requirements.txt)
+# Stage 1 needs only these three. Later stages will add packages here.
+numpy>=2.0
+matplotlib>=3.8
+psutil>=5.9
