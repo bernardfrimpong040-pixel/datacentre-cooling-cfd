@@ -1,0 +1,136 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101359.9539;
+
+boundaryField
+{
+    sideWalls
+    {
+        type           fixedFluxPressure;
+    }
+    floor
+    {
+        type           fixedFluxPressure;
+    }
+    rackSides
+    {
+        type           fixedFluxPressure;
+    }
+    rackA1Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA1Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB1Front
+    {
+        type           fixedFluxPressure;
+    }
+    tiles
+    {
+        type           fixedFluxPressure;
+    }
+    rackB1Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA2Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA2Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB2Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB2Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA3Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA3Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB3Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB3Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA4Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA4Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB4Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB4Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA5Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackA5Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB5Front
+    {
+        type           fixedFluxPressure;
+    }
+    rackB5Back
+    {
+        type           fixedFluxPressure;
+    }
+    rackInternal
+    {
+        type           fixedFluxPressure;
+    }
+    rackTops
+    {
+        type           fixedFluxPressure;
+    }
+    ceiling
+    {
+        type           fixedFluxPressure;
+    }
+    returnVentA
+    {
+        type           prghPressure;
+        p              uniform 101325.0;
+        value          uniform 101359.9539;
+    }
+    returnVentB
+    {
+        type           prghPressure;
+        p              uniform 101325.0;
+        value          uniform 101359.9539;
+    }
+}

@@ -1,0 +1,14 @@
+BROKEN INPUT (check C8): section (3) removed
+V5: Cold- and hot-aisle containment when the cooling air falls 10 % short
+=========================================================================
+
+File: V5_containment_phi0.9.mp4
+Source: our OpenFOAM runs s5a_phi0.9, s5a_cac_phi0.9, s5a_hac_phi0.9 (v1912), 115,200 cells each (10 cm), buoyantPimpleFoam, realizable k-epsilon.
+Frames: one every 2 s over each run's own averaging window, after the room has settled (s5a_phi0.9: 250-500 s; s5a_cac_phi0.9: 250-500 s; s5a_hac_phi0.9: 750-1000 s). Panels are matched frame by frame from the start of each window, so they can show different simulated times; each panel's title gives its time.
+
+(1) What we wanted to see
+How the air reaches the rack inlets when the cooling units supply only 90 % of what the racks draw (phi = 0.9), in the open room and with each kind of containment.
+
+(2) What we expected and why
+Written before the runs. Without containment the racks must make up the missing 10 % with recirculated exhaust, mostly over the tops and round the ends of the rows. Cold-aisle containment should draw the shortfall through the 0.1 m gaps at the top of its end doors, so warm room air enters the cold aisle at its ends near the top. Hot-aisle containment should do worse, because exhaust leaks out of the hot aisle under the ceiling into the room the racks draw from.
+

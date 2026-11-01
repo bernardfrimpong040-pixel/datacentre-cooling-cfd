@@ -13,6 +13,8 @@ folder the solver has finished writing:
   2. if the time is inside the averaging window (t >= --from), saves
        frames/t_<time>.bin   cell values as 32-bit floats: T, then Ux, Uy (, Uz)
        frames/t_<time>.json  temperature and mass flux on every boundary face
+       (and, from Stage 5, any extra scalar listed in case_info "extra_fields",
+       e.g. the tracer sExh, in frames/t_<time>_<field>.bin and the .json)
      into the project's results folder (small files);
   3. deletes the time folder (except the newest one, which is kept so the case
      can be opened in ParaView afterwards).
@@ -101,7 +103,54 @@ def boundary_values(text, patch, n_faces):
     return None          # e.g. zeroGradient: no value written
 
 
-def save_frame(run_dir, t, out_dir, n_cells, n_comp, sizes):
+def internal_list(text):
+    """All values of a scalar field's internalField (cells, or internal faces
+    for a surface field such as phi), as a list of floats."""
+    m = re.search(r"internalField\s+nonuniform\s+List<scalar>\s*(\d+)\s*\(", text)
+    if m is None:
+        u = re.search(r"internalField\s+uniform\s+(" + NUM + r")\s*;", text)
+        return None if u is None else float(u.group(1))
+    end = text.index(")", m.end())
+    vals = [float(v) for v in text[m.end():end].split()]
+    if len(vals) != int(m.group(1)):
+        raise ValueError(f"expected {m.group(1)} values, read {len(vals)}")
+    return vals
+
+
+class MeanFields:
+    """Running time averages of whole fields over the averaging window (Stage 5:
+    the face mass fluxes phi and the turbulent viscosity nut, from which
+    scripts/s5a_02 computes the exhaust tracer). Written at the end as
+    mean_<field>.bin (32-bit floats) with mean_fields.json (how many frames)."""
+
+    def __init__(self, names, out_dir):
+        self.names, self.out_dir, self.sums, self.count = list(names), out_dir, {}, 0
+
+    def add(self, folder):
+        if not self.names:
+            return
+        for f in self.names:
+            vals = internal_list((folder / f).read_text())
+            if isinstance(vals, float):                       # a uniform field (e.g. nut at t = 0)
+                vals = [vals] * len(self.sums.get(f, [])) if f in self.sums else None
+            if vals is None:
+                raise ValueError(f"{f}: uniform field before any non-uniform one")
+            s = self.sums.setdefault(f, [0.0] * len(vals))
+            for i, v in enumerate(vals):
+                s[i] += v
+        self.count += 1
+
+    def write(self):
+        if not self.names or self.count == 0:
+            return
+        for f, s in self.sums.items():
+            with open(self.out_dir.parent / f"mean_{f}.bin", "wb") as fh:
+                array.array("f", [v / self.count for v in s]).tofile(fh)
+        (self.out_dir.parent / "mean_fields.json").write_text(
+            json.dumps({"fields": list(self.sums), "frames": self.count}))
+
+
+def save_frame(run_dir, t, out_dir, n_cells, n_comp, sizes, extras=()):
     folder = run_dir / t
     T_text = (folder / "T").read_text()
     U_text = (folder / "U").read_text()
@@ -119,6 +168,14 @@ def save_frame(run_dir, t, out_dir, n_cells, n_comp, sizes):
     for patch, n in sizes.items():
         patches[patch] = {"T": boundary_values(T_text, patch, n),
                           "phi": boundary_values(phi_text, patch, n)}
+    # Extra scalar fields (Stage 5: the tracer sExh), each to its own file
+    # t_<time>_<field>.bin, and their boundary values into the .json
+    for field in extras:
+        f_text = (folder / field).read_text()
+        with open(out_dir / f"{name}_{field}.bin", "wb") as f:
+            array.array("f", internal_values(f_text, n_cells, 1)).tofile(f)
+        for patch, n in sizes.items():
+            patches[patch][field] = boundary_values(f_text, patch, n)
     (out_dir / f"{name}.json").write_text(json.dumps({"time": float(t), "patches": patches}))
     os.replace(out_dir / f"{name}.bin.part", out_dir / f"{name}.bin")   # appears only when complete
 
@@ -137,6 +194,8 @@ def main():
     n_cells = info["n_cells"]
     n_comp = 3 if info["mesh"].get("kind") == "box" else 2
     sizes = patch_sizes(run_dir)
+    extras = info.get("extra_fields", [])
+    means = MeanFields(info.get("mean_fields", []), out_dir)
     done = set()
     failed = []
 
@@ -159,10 +218,11 @@ def main():
             last = (not running) and i == len(ready) - 1
             try:
                 if a.parallel:
-                    subprocess.run(["reconstructPar", "-time", t, "-fields", "(T U phi)"], cwd=run_dir,
+                    subprocess.run(["reconstructPar", "-time", t, "-fields", "(" + " ".join(["T", "U", "phi"] + extras + [f for f in means.names if f != "phi"]) + ")"], cwd=run_dir,
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
                 if float(t) >= a.t_from - 1e-9:
-                    save_frame(run_dir, t, out_dir, n_cells, n_comp, sizes)
+                    save_frame(run_dir, t, out_dir, n_cells, n_comp, sizes, extras)
+                    means.add(run_dir / t)
             except Exception as err:          # keep going: one bad time must not stop the rest
                 print(f"collector: time {t} could not be saved ({type(err).__name__}: {err}); "
                       "its folder is kept", flush=True)
@@ -178,6 +238,7 @@ def main():
         if not running:
             break
         time.sleep(2)
+    means.write()
     print(f"collector: {len(list(out_dir.glob('*.bin')))} frames saved in {out_dir}")
     if failed:
         print(f"collector: {len(failed)} time(s) failed: {', '.join(failed)}")

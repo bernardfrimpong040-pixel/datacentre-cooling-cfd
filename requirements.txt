@@ -4,3 +4,4 @@ numpy>=2.0
 matplotlib>=3.8
 psutil>=5.9
 imageio-ffmpeg>=0.5       # MP4 encoder for the Stage 4 videos (bundles ffmpeg, no install needed)
+scipy>=1.11               # sparse solver for the Stage 5 tracer

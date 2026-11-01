@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# s4_run_room.sh  --  run ONE Stage 4 room case (2D or 3D) or Stage 4b case.
+# s4_run_room.sh  --  run ONE room case (Stage 4 2D or 3D, Stage 4b, Stage 5).
 #
 #   bash wsl/s4_run_room.sh <case folder in the project> [number of cores] [run name]
 #
@@ -33,8 +33,8 @@ NP="${2:-$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['core
 NAME="${3:-$(basename "$SRC")}"
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 RUN="$HOME/dc_cfd_runs/$NAME"
-# Stage 4 runs go to results/stage4/runs, the Stage 4b runs (case_info "stage": "4b") to results/stage4b/runs
-STAGE_DIR=$(python3 -c "import json,sys; print('stage4b' if json.load(open(sys.argv[1])).get('stage') == '4b' else 'stage4')" "$SRC/case_info.json")
+# Results go to results/stage<N>/runs, N from case_info "stage" (4, "4b", "5a", ...)
+STAGE_DIR=$(python3 -c "import json,sys; print('stage' + str(json.load(open(sys.argv[1])).get('stage', 4)))" "$SRC/case_info.json")
 OUT="$PROJECT_DIR/results/$STAGE_DIR/runs/$NAME"
 
 if [ -z "${WM_PROJECT_DIR:-}" ]; then
@@ -111,7 +111,8 @@ wall=$(awk -v a="$start" -v b="$end" 'BEGIN { printf "%.1f", b - a }')
 steps=$(grep -c "^Time = " log.solver || true)
 last_time=$(grep "^Time = " log.solver | tail -1 | awk '{print $3}')
 end_time=$(python3 -c "import json; print(json.load(open('case_info.json'))['end_time'])")
-frames=$(ls "$OUT/frames"/*.bin 2> /dev/null | wc -l)
+# count the time frames only, not the extra-field files t_<time>_<field>.bin
+frames=$(ls "$OUT/frames"/t_*.bin 2> /dev/null | grep -vc "_[A-Za-z][A-Za-z0-9]*\.bin$")
 reached=$(python3 -c "print('yes' if float('${last_time:-0}') >= $end_time - 1e-6 else 'no')")
 {
     if [ "$status" -ne 0 ] || [ "$reached" != yes ]; then st=solver_failed
@@ -138,7 +139,7 @@ DIMS=$(python3 -c "import json; print(json.load(open('case_info.json'))['dim'])"
 # (and of the 3D room, so the 3D mesher is checked too; the speed-up runs are skipped)
 if [ "${cells:-0}" -le 10000 ] || { [ "$DIMS" = "3" ] && [ "${NAME#*speedup}" = "$NAME" ]; }; then
     mkdir -p "$OUT/polyMesh"
-    cp constant/polyMesh/points constant/polyMesh/faces constant/polyMesh/owner \
+    cp constant/polyMesh/points constant/polyMesh/faces constant/polyMesh/owner constant/polyMesh/boundary \
        constant/polyMesh/neighbour "$OUT/polyMesh/"
 fi
 if [ "$st" = ok ]; then

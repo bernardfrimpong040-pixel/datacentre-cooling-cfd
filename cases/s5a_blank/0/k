@@ -1,0 +1,184 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.01638282;
+
+boundaryField
+{
+    sideWalls
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    floor
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rackSides
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rackA1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    tiles
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackB1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA2Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB2Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA3Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB3Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA4Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB4Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA5Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackA5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rackB5Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rackInternal
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rackTops
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    ceiling
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    returnVentA
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    returnVentB
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+}

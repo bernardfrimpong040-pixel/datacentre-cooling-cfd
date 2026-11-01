@@ -19,8 +19,9 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 | 2 | Theory: governing equations, Boussinesq, turbulence, boundary conditions | done |
 | 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | done |
 | 4 | Baseline 2D and 3D room, first videos | done |
-| 4b | Comparison with a measured data centre (Kuzay et al. 2022 open dataset), video V4 | **done (this release)** |
-| 5 | Design study (containment, blanking panels, tiles, power, failure), videos | next |
+| 4b | Comparison with a measured data centre (Kuzay et al. 2022 open dataset), video V4 | done |
+| 5a | Design study, part 1: airflow ratio, containment, blanking panels, a hot rack; tracer-measured recirculation and bypass; videos V5-V6 | **done (this release)** |
+| 5b | Design study, part 2: tile layout and jets, cooling-unit failure (V7), second turbulence model | next |
 | 6 | Surrogate / reduced-order model, sensitivity and uncertainty | |
 | 7 | Discussion, journal template, reference check, cover letter, summary PDF | |
 
@@ -69,7 +70,11 @@ datacentre-cooling-cfd/
 │   ├── s4b_02_kuzay_geometry.py       (optional) re-reads the room geometry from their 118 MB mesh archive
 │   ├── s4b_03_make_kuzay_cases.py     writes the 6 cases of the measured room, prints their run times
 │   ├── s4b_04_analyse_kuzay.py        model vs measurement, door, mesh, model; figures, tables
-│   └── s4b_05_make_video.py           video V4 (door open vs closed) with caption file
+│   ├── s4b_05_make_video.py           video V4 (door open vs closed) with caption file
+│   ├── s5a_01_make_design_cases.py    writes the 11 design-study cases, prints their run times
+│   ├── s5a_02_tracer.py               recirculation and bypass measured with a tracer on the averaged flow
+│   ├── s5a_03_analyse_design.py       metrics, checks, repeatability; figures and tables
+│   └── s5a_04_make_videos.py          videos V5 (containment) and V6 (blanking panels) with captions
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
 │   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
@@ -80,6 +85,7 @@ datacentre-cooling-cfd/
 │   ├── s4_run_room_cases.sh           runs all 2D room cases, 6 at a time
 │   ├── s4_speedup.sh                  times the 3D room on 1, 2, 4, 6, 8 cores
 │   ├── s4b_run_kuzay_cases.sh         runs the 6 Stage 4b cases, 2 at a time
+│   ├── s5a_run_design_cases.sh        runs the 11 Stage 5a cases, 2 at a time
 │   └── s4_collect_frames.py           runs beside the solver: keeps T, U every 0.5-2 s, deletes the rest
 ├── checks/
 │   ├── check_stage1.py                8 automatic checks (+ --demo-broken)
@@ -87,18 +93,21 @@ datacentre-cooling-cfd/
 │   ├── check_stage3.py                8 more checks (+ --demo-broken)
 │   ├── check_stage4.py                8 more checks (+ --demo-broken)
 │   ├── check_stage4b.py               8 more checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage4b/)
+│   ├── check_stage5a.py               8 more checks (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage5a/)
 ├── cases/
 │   ├── s2_rack_bc_test/               OpenFOAM input files written by s2_04
 │   ├── s3_*/                          the 15 benchmark cases written by s3_01
 │   ├── s4_*/                          the 12 room cases written by s4_01
-│   └── s4b_*/                         the 6 cases of the measured room written by s4b_03
+│   ├── s4b_*/                         the 6 cases of the measured room written by s4b_03
+│   └── s5a_*/                         the 11 design-study cases written by s5a_01
 ├── results/stage1/, stage2/, stage3/  JSON outputs, figures and test results
 │   ├── stage3/runs/<case>/            final fields + run_stats.txt of each benchmark run
 │   ├── stage4/runs/<case>/frames/     saved time frames of each room run (large; not in git)
-│   └── stage4b/runs/<case>/frames/    the same for the measured room
+│   ├── stage4b/runs/<case>/frames/    the same for the measured room
+│   └── stage5a/runs/<case>/           frames, window averages of phi and nut, OpenFOAM mesh copy; tracer/ results
 ├── notes/                     development notes (evidence for statements in the paper; stage4b: expectations written before the runs)
-├── supplementary/videos/      V1-V4: MP4 videos + caption files (what we wanted / expected / got)
+├── supplementary/videos/      V1-V6: MP4 videos + caption files (what we wanted / expected / got)
 └── paper/                     LaTeX (NOT pushed to GitHub)
     ├── main.tex, references.bib, reference_check_log.md
     ├── figures/  tables/      written by the scripts
@@ -151,6 +160,17 @@ datacentre-cooling-cfd/
 | `scripts/s4_02_analyse_room.py` | Time averages over 250-500 s with batch-means uncertainty; conservation checks; RCI, RTI, SHI, bypass, recirculation; first-cell y+; mesh study (GCI); speed-up; 6 figures, 3 LaTeX tables and `results/stage4/room_summary.json`. | ~1-2 min |
 | `scripts/s4_03_make_videos.py` | Videos V1 (2D tiles), V2 (3D end racks), V3 (3D row ends) as MP4 in `supplementary/videos/`, each with a caption file: what we wanted to see, what we expected and why, what we got. | ~2-5 min |
 | `checks/check_stage4.py` | 8 checks, all must PASS (C8 also re-runs Stage 1-3 checks). With `--demo-broken` each must FAIL with the expected message. | ~10 s |
+
+## What each Stage 5a script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s5a_01_make_design_cases.py` | Writes the 11 design-study cases (the Stage 4 3D room with one change each: airflow ratio 0.8-1.3, cold- and hot-aisle containment at 1.10 and 0.9, missing blanking panels, one 15 kW rack). **Prints the estimated run time of every case on your laptop.** | ~2 s |
+| `wsl/s5a_run_design_cases.sh` | Runs the 11 cases, 2 at a time on 6 cores each. Beside each solver the collector keeps the frames AND adds up the window averages of the face mass fluxes and the turbulent viscosity (for the tracer). | **about 2-2.5 hours** |
+| `scripts/s5a_02_tracer.py` | Solves the exhaust tracer on each run's averaged flow (scipy): recirculation at every rack inlet, bypass at the grilles, and a check that the averaged flow carries heat correctly. | ~1-2 min per run (~15-20 min in all) |
+| `scripts/s5a_03_analyse_design.py` | Time averages, metrics, conservation, settling and repeatability checks; 6 figures, 3 LaTeX tables and `results/stage5a/design_summary.json`. | ~2-4 min |
+| `scripts/s5a_04_make_videos.py` | Videos V5 (containment at 10 % too little air) and V6 (missing blanking panels) with caption files. | ~2-4 min |
+| `checks/check_stage5a.py` | 8 checks, all must PASS (C8 also re-runs Stage 4b checks C1 and C8). With `--demo-broken` each must FAIL with the expected message. | ~30 s |
 
 ## What each Stage 4b script does (and how long it takes)
 
@@ -208,6 +228,37 @@ on C:), which is also much faster for OpenFOAM.
 ---
 
 ## Full command list (Windows PowerShell or Command Prompt)
+
+Stage 5a (after Stage 4 has been run on this laptop; Stage 4b can run before or after):
+
+```
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.venv\Scripts\activate
+pip install -r requirements.txt
+python scripts\s5a_01_make_design_cases.py
+wsl -d Ubuntu-24.04 bash wsl/s5a_run_design_cases.sh
+python scripts\s5a_02_tracer.py
+python scripts\s5a_03_analyse_design.py
+python scripts\s5a_04_make_videos.py
+python checks\check_stage5a.py
+python checks\check_stage5a.py --demo-broken
+cd paper
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+cd ..
+git add .
+git commit -m "Stage 5a: design study part 1 (airflow ratio, containment, blanking panels, hot rack), tracer, videos V5-V6"
+git push
+```
+
+* `pip install -r requirements.txt` adds `scipy` (the tracer's sparse solver).
+* The `wsl ... s5a_run_design_cases.sh` line takes **about 2-2.5 hours** (seven cases of about 17 min and
+  four of about 33 min, on 6 cores, two at a time; the four longer ones run to 1000 s because they had not
+  settled by 500 s on the development machine). Keep the laptop plugged in and awake.
+* Check C6 compares the repeated baseline with your Stage 4 3D room, so run Stage 4 first.
+* The frames and window averages (`results/stage5a/runs/*/`, about 3 GB) are not pushed to GitHub; make sure about 4 GB of disk is free.
 
 Stage 4b (after Stage 4 has been run on this laptop):
 
@@ -435,6 +486,19 @@ a room that does not add up, a fake citation, an unstable run, ...).
 * C6 the 10 cm and 5 cm meshes differ less than the model differs from the measurements
 * C7 the cell order of our Python mesher equals OpenFOAM's (measured room)
 * C8 figures, tables, video V4 with full caption, references; Stage 4 checks C1 and C8 still pass
+
+### Stage 5a checks
+
+`python checks\check_stage5a.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 tiles = phi x baseline rack flow, 12 K rise per rack, backs mapped to fronts, cell counts match the geometry
+* C2 all 11 runs reached their end time with OpenFOAM v26xx, every frame and the window averages saved
+* C3 the two halves of every window agree to 0.15 K (room mean, hottest inlet)
+* C4 conservation: tiles = grilles, rack front = back, 12 K rise, heat balance
+* C5 the tracer stays in 0-1, is conserved, satisfies b = 1 - (1 - r)/phi, and r >= 1 - phi when phi < 1
+* C6 the repeated baseline matches your Stage 4 3D room to 0.5 K RMS
+* C7 the cell order of our mesher equals OpenFOAM's (containment and blanking-gap meshes)
+* C8 figures, tables, videos V5 and V6 with full captions, references; Stage 4b checks C1 and C8 still pass
 
 ## Target journal (free route, no fees)
 

@@ -1,0 +1,187 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 297.15;
+
+boundaryField
+{
+    sideWalls
+    {
+        type           zeroGradient;
+    }
+    floor
+    {
+        type           zeroGradient;
+    }
+    containment
+    {
+        type           zeroGradient;
+    }
+    rackSides
+    {
+        type           zeroGradient;
+    }
+    rackA1Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackA1Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    tiles
+    {
+        type           fixedValue;
+        value          uniform 291.15;
+    }
+    rackB1Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackB1Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA2Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackA2Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB2Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackB2Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA3Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackA3Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB3Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackB3Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA4Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackA4Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB4Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackB4Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA5Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackA5Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackA5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 291.15;
+        value          uniform 297.15;
+    }
+    rackB5Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rackB5Front;
+        Q              5000.0;
+        value          uniform 297.15;
+    }
+    rackTops
+    {
+        type           zeroGradient;
+    }
+    ceiling
+    {
+        type           zeroGradient;
+    }
+    returnVentA
+    {
+        type           inletOutlet;
+        inletValue     uniform 302.06;
+        value          uniform 297.15;
+    }
+    returnVentB
+    {
+        type           inletOutlet;
+        inletValue     uniform 302.06;
+        value          uniform 297.15;
+    }
+}

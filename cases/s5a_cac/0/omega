@@ -1,0 +1,184 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 5.563965;
+
+boundaryField
+{
+    sideWalls
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    floor
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    containment
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    rackSides
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    rackA1Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    tiles
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackB1Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA2Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB2Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB2Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA3Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB3Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB3Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA4Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB4Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB4Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA5Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackA5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB5Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rackB5Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.042;
+        value          uniform 5.563965;
+    }
+    rackTops
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    ceiling
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    returnVentA
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    returnVentB
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+}

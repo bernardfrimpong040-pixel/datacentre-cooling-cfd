@@ -1,0 +1,18 @@
+V6: Missing blanking panels
+===========================
+
+File: V6_missing_blanking_panels.mp4
+Source: our OpenFOAM runs s5a_base, s5a_blank (v1912), 115,200 cells each (10 cm), buoyantPimpleFoam, realizable k-epsilon.
+Frames: one every 2 s over each run's own averaging window, after the room has settled (s5a_base: 250-500 s; s5a_blank: 750-1000 s). Panels are matched frame by frame from the start of each window, so they can show different simulated times; each panel's title gives its time.
+
+(1) What we wanted to see
+Whether exhaust leaks back into the cold aisle through a gap left in every rack (a 0.2 m band at 1.3-1.5 m with no blanking panels; in the model this is one continuous slot along each row, open at the row ends), and how much it warms the inlets.
+
+(2) What we expected and why
+Written before the runs. The servers push their air into the hot aisle, so its pressure is a little higher than the cold aisle's; exhaust should flow back through the gaps and warm the inlets of the band at 1.3-1.5 m by 1-3 K.
+
+(3) What we got
+The expectation was wrong about the direction. The air goes through the gaps from the cold aisle to the hot aisle (+0.530 kg/s in all, at 19.3 C, i.e. supply air; positive = towards the hot aisle): with 10 % surplus supply the cold aisle is at a slightly higher pressure than the hot aisle. That supply air bypasses the servers, so the racks make up for it with exhaust drawn over their tops. At the height of the gap (the two inlet bands 1.2-1.6 m of every rack) the inlets change by +0.03 to +1.79 K (mean +0.54 K) against the baseline; hottest inlet band 25.96 C (baseline 21.75 C); mean recirculation from the tracer 0.104 (baseline 0.065). Note: the racks in this model move a fixed airflow with no fan pressure rise, so the push of real server fans that drives exhaust back through empty slots is not represented.
+
+Colours: air temperature (blue 18 C supply ... red 31 C). Arrows: air velocity in the plane shown.
+Made by scripts/s5a_04_make_videos.py from frames saved by wsl/s4_collect_frames.py.

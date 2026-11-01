@@ -31,7 +31,8 @@ class Run:
         self.n = self.info["n_cells"]
         if len(self.xyz) != self.n:
             raise ValueError(f"{folder}: mesh gives {len(self.xyz)} cells, case_info says {self.n}")
-        self.frames = sorted((self.folder / "frames").glob("t_*.bin"))
+        # t_<time>.bin only (not the extra-field files t_<time>_<field>.bin)
+        self.frames = sorted(p for p in (self.folder / "frames").glob("t_*.bin") if p.stem.count("_") == 1)
         self.times = np.array([float(p.stem[2:]) for p in self.frames])
         self.stats = {}
         if (self.folder / "run_stats.txt").exists():
@@ -48,6 +49,14 @@ class Run:
         T = data[:self.n] - KELVIN
         U = data[self.n:].reshape(self.dim, self.n).T
         return T, U
+
+    def extra(self, i, field):
+        """Cell values of an extra scalar (e.g. the tracer sExh) in frame i."""
+        p = self.frames[i].with_name(f"{self.frames[i].stem}_{field}.bin")
+        data = np.fromfile(p, dtype=np.float32).astype(float)
+        if data.size != self.n:
+            raise ValueError(f"{p.name}: {data.size} numbers, expected {self.n}")
+        return data
 
     def patches(self, i):
         return json.loads(self.frames[i].with_suffix(".json").read_text())["patches"]
@@ -79,11 +88,13 @@ class Run:
         else:
             y = self.xyz[:, 1]
             ys = self.info["mesh"]["ys"]
-            for name in self.info["racks"]:
+            for name, pp in self.info["racks"].items():
                 row, k = name[0], int(name[1:])
                 xc = 2.4 + h / 2 if row == "A" else 3.6 - h / 2
+                # the rack's y range: saved in case_info from Stage 5 on, else rows 1..5 of the Stage 4 levels
+                y0, y1 = pp["y"] if "y" in pp else (ys[k], ys[k + 1])
                 idx = np.where(np.isclose(x, xc) & (up < self.info["rack_height"])
-                               & (y > ys[k]) & (y < ys[k + 1]))[0]
+                               & (y > y0) & (y < y1))[0]
                 out[name] = (idx, up[idx])
         return out
 

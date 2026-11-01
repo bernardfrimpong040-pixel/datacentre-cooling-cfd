@@ -1,0 +1,161 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    sideWalls
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    floor
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rackSides
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rackA1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    tiles
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA2Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA2Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB2Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB2Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA3Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA3Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB3Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB3Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA4Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA4Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB4Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB4Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA5Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackA5Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB5Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackB5Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackInternal
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rackTops
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    ceiling
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    returnVentA
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    returnVentB
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+}

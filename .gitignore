@@ -31,3 +31,12 @@ results/stage4/runs/*/polyMesh/
 # ---- Kuzay et al. logs in data/kuzay2022/raw ARE kept (1.7 MB, CC BY 4.0).
 results/stage4b/runs/*/frames/
 results/stage4b/runs/*/polyMesh/
+
+# ---- Stage 5a: frames, window averages and mesh copies of the design-study runs
+results/stage5a/runs/*/frames/
+results/stage5a/runs/*/polyMesh/
+results/stage5a/runs/*/mean_*.bin
+results/stage5a/tracer/*.npz
+
+# ---- Archives downloaded for reference (e.g. the Kuzay et al. dataset): too big for GitHub
+*.tar.xz
