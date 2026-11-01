@@ -1,0 +1,71 @@
+{
+  "_comment": "Stage 4b: our SIMPLIFIED model of the small data centre of Kuzay et al. (2022), Data in Brief 45:108587, dataset Zenodo 10.5281/zenodo.7035829 (CC BY 4.0). Coordinates x', y', z' in metres from the room corner at (x, y, z) = (-11.75, 9.09, 0.07) of their mesh. Every number below comes from their files (named in the _source entries) or is a stated simplification (_simplified). scripts/s4b_02_kuzay_geometry.py re-extracts the numbers from their mesh, and check C1 compares the two.",
+
+  "origin_in_their_mesh": [-11.75, 9.09, 0.07],
+
+  "room": {
+    "length_x": 5.14, "width_y": 2.82, "height_z": 2.75,
+    "_source": "bounding box of their patches floor/walls/ceiling: x -11.75..-6.61, y 9.09..11.91, z 0.07..2.82"
+  },
+
+  "platform": {
+    "x_end": 2.96, "height": 0.26,
+    "_source": "their floor is at z = 0.33 for x < -8.96 (x' < 2.79) and at z = 0.07 for x > -8.62 (x' > 3.13), with a ramp between",
+    "_simplified": "the ramp is replaced by a step at its middle, x' = 2.96"
+  },
+
+  "rack_row": {
+    "y_back": 0.754, "y_front": 1.754, "z_bottom": 0.26,
+    "u_height": 0.04645, "slot1_bottom_z": 0.2957, "n_slots": 42,
+    "_source": "settings file: rack coord y = 9.8444, length 1 m, U = 0.04645 m, rack bottom z = 0.3657; flowDir (0 -1 0): air enters at the front (y' = 1.754, the cold aisle) and leaves at the back (y' = 0.754, the hot aisle, between the row and the wall y' = 0)",
+    "_simplified": "racks are solid blocks standing on the platform; the 3.6 cm gap under the first slot and the 10 cm perforated front and back doors are not modelled"
+  },
+
+  "racks_x": {
+    "rack4": [0.0, 0.6375], "rack3": [0.6375, 1.24], "rack2": [1.55, 2.151], "rack1": [2.151, 2.754],
+    "_source": "settings file: rack corners x = -11.715, -11.110, -10.201, -9.596, each 0.6 m wide",
+    "_simplified": "the 3.5 cm gap between rack 4 and the wall and the 5 mm gaps between neighbouring racks are closed"
+  },
+
+  "cooler": {
+    "x": [1.24, 1.55], "return_z": [0.2957, 2.2466], "supply_z": [0.80665, 2.2466],
+    "flow_m3_s": 0.812035344672119, "supply_temperature_K": 294.1198494101992,
+    "_source": "patches inrowInlet (x -10.51..-10.20, z 0.366..2.321, at the back) and inrowOutlet (z 0.889..2.321, at the front); CRACConfigs: flowrate 0.812035 m3/s, supplyTemp 294.12 K",
+    "_simplified": "the cooler faces are flush with the rack faces (theirs stand 3 cm proud); the supply opening starts at the slot-12 level, z' = 0.807 instead of 0.819"
+  },
+
+  "door": {
+    "x": [2.91, 2.96], "y": [0.0, 1.754], "z": [0.26, 2.75],
+    "_source": "the only geometric difference between their two meshes: in the 'retrofitted' (door closed) mesh a full-height panel stands at x = -8.85..-8.65 from the wall y = 9.09 to the rack row, closing the open end of the hot aisle. Kuzay et al. (Case Stud. Therm. Eng. 2022) describe the retrofit as a moving baffle at the rear of the racks that creates a hot aisle.",
+    "_simplified": "one cell thick (5 cm), placed where the platform ends"
+  },
+
+  "row_end_post": {
+    "x": [2.754, 2.96], "y": [1.40, 1.754], "z": [0.26, 2.75],
+    "_source": "a full-height box in their 'objects' patch of BOTH meshes at x' 2.77-2.95, y' 1.3-1.75, z' 0.13-2.74, beside the end of rack 1",
+    "_simplified": "extended to touch rack 1 (x' 2.754) and to the door position (x' 2.96)"
+  },
+
+  "cabinets": {
+    "A": {"x": [4.10, 5.00], "y": [0.0, 1.40], "z": [0.0, 2.2466]},
+    "B": {"x": [4.10, 5.00], "y": [1.90, 2.50], "z": [0.0, 2.2466]},
+    "_source": "unheated equipment boxes found in their 'objects' patch at x' 4.0-5.1, y' 0.05-1.65 and x' 4.24-5.06, y' 1.92-2.52, about 2.0-2.2 m high",
+    "_simplified": "two solid blocks; their tops are put at the rack-top level"
+  },
+
+  "not_modelled": [
+    "cable trays 0.3 m deep under the ceiling (z' 2.45-2.75) along both long walls and across the room",
+    "a small box high in the hot aisle (x' 0.9-1.9, y' 0-0.3, z' 2.2-2.6)",
+    "a partition 2 m high at x' = 4.0, y' 0-0.7",
+    "the porous rack doors and the unpowered equipment inside the racks (treated as closed)"
+  ],
+
+  "sensors": {
+    "rack": "rack3",
+    "slots_U": [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42],
+    "distance_behind_rack_m": 0.05,
+    "distance_sensitivity_m": 0.14,
+    "_source": "sensor names 'Cabin 3 - Back - nU' in the NetBotz logs; their CFD probes stand 0.14 m behind the rack back (controlDict probes at y = 9.703)",
+    "_assumed": "Cabin 3 is rack 3 of their layout; a sensor named nU sits at the middle height of slot n; we sample 5 cm behind the rack back, averaged across the rack width, and repeat at 0.14 m"
+  }
+}

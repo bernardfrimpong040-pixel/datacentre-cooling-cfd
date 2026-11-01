@@ -1,0 +1,11 @@
+status : solver_failed
+expected_frames : 76
+openfoam_version : v2606
+cores : 1
+wall_time_s : 15621.0
+time_steps : 16942
+simulated_time_s : 300
+reached_end_time : no
+frames_saved : 76
+peak_memory_MB : 392.1
+cells_blockMesh : 175772

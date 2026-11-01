@@ -1,0 +1,188 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      epsilon;
+}
+
+dimensions      [0 2 -3 0 0 0 0];
+
+internalField   uniform 0.00820381;
+
+boundaryField
+{
+    rack1u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack1u38Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.00604;
+        value          uniform 0.00820381;
+    }
+    rack2u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack2u27Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01126;
+        value          uniform 0.00820381;
+    }
+    rack2u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack2u29Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01126;
+        value          uniform 0.00820381;
+    }
+    rack3u25Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack3u25Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01127;
+        value          uniform 0.00820381;
+    }
+    rack3u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack3u27Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01127;
+        value          uniform 0.00820381;
+    }
+    rack3u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack3u29Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01127;
+        value          uniform 0.00820381;
+    }
+    rack3u31Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack3u31Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01127;
+        value          uniform 0.00820381;
+    }
+    rack3u35Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack3u35Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01127;
+        value          uniform 0.00820381;
+    }
+    rack4u34Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack4u34Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.01135;
+        value          uniform 0.00820381;
+    }
+    rack4u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    rack4u38Back
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.00606;
+        value          uniform 0.00820381;
+    }
+    coolerSupply
+    {
+        type           turbulentMixingLengthDissipationRateInlet;
+        mixingLength   0.03571;
+        value          uniform 0.00820381;
+    }
+    coolerReturn
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.008203807380127982;
+        value          uniform 0.00820381;
+    }
+    floor
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    cabinets
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    walls
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    rackFaces
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    door
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    rowEndPost
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    ceiling
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+    rackTops
+    {
+        type           epsilonWallFunction;
+        value          uniform 0.00820381;
+    }
+}

@@ -1,0 +1,14 @@
+BROKEN INPUT (check C8): section (3) removed
+V4: The hot aisle of the measured data centre, end door open and closed
+=======================================================================
+
+File: V4_hot_aisle_door_rack3.mp4
+Source: our OpenFOAM runs s4b_open_h5cm_realizableKE and s4b_closed_h5cm_realizableKE (v1912), 177,256 and 175,772 cells, buoyantPimpleFoam, realizable k-epsilon; a simplified model of the room of Kuzay et al. (2022), whose measurements are in data/kuzay2022/.
+Frames: simulated time 150-300 s, one every 2 s. Section through the middle of rack 3 (x' = 0.94 m); black ticks: the 12 exhaust sensors.
+
+(1) What we wanted to see
+How the exhaust of the loaded servers in rack 3 moves in the narrow hot aisle behind the row, and whether closing the door at the end of the hot aisle changes the air the sensors see.
+
+(2) What we expected and why
+Written before the runs (notes/stage4b_development_runs.md). Each loaded server blows its own exhaust out of its own slots, so we expected warm layers behind slots 27-28 and 35-36 (the two hottest servers of rack 3, about +9 K) rising along the back of the rack by buoyancy and collecting under the ceiling of the hot aisle. Because the walls are adiabatic and the layout file lists only 2.0 kW of servers while the cooler removed 4.1-4.5 kW, we expected the whole hot aisle to be about 2-2.5 K cooler than measured, whatever the flow. Closing the door should keep the exhaust in the hot aisle a little better and warm the sensors by a few tenths of a kelvin; it cannot change the return temperature, which is fixed by the energy balance.
+

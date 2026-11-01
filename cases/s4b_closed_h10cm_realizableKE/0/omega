@@ -1,0 +1,188 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 5.563965;
+
+boundaryField
+{
+    rack1u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack1u38Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.00604;
+        value          uniform 5.563965;
+    }
+    rack2u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack2u27Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01126;
+        value          uniform 5.563965;
+    }
+    rack2u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack2u29Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01126;
+        value          uniform 5.563965;
+    }
+    rack3u25Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack3u25Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01127;
+        value          uniform 5.563965;
+    }
+    rack3u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack3u27Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01127;
+        value          uniform 5.563965;
+    }
+    rack3u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack3u29Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01127;
+        value          uniform 5.563965;
+    }
+    rack3u31Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack3u31Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01127;
+        value          uniform 5.563965;
+    }
+    rack3u35Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack3u35Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01127;
+        value          uniform 5.563965;
+    }
+    rack4u34Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack4u34Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.01135;
+        value          uniform 5.563965;
+    }
+    rack4u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    rack4u38Back
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.00606;
+        value          uniform 5.563965;
+    }
+    coolerSupply
+    {
+        type           turbulentMixingLengthFrequencyInlet;
+        mixingLength   0.03571;
+        value          uniform 5.563965;
+    }
+    coolerReturn
+    {
+        type           inletOutlet;
+        inletValue     uniform 5.563964751001153;
+        value          uniform 5.563965;
+    }
+    floor
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    cabinets
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    walls
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    rackFaces
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    door
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    rowEndPost
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    ceiling
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+    rackTops
+    {
+        type           omegaWallFunction;
+        value          uniform 5.563965;
+    }
+}

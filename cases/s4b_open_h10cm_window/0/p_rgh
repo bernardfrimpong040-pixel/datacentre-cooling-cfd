@@ -1,0 +1,133 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101325.0;
+
+boundaryField
+{
+    rack1u38Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack1u38Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u27Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u27Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u29Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u29Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u25Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u25Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u27Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u27Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u29Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u29Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u31Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u31Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u35Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u35Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u34Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u34Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u38Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u38Back
+    {
+        type           fixedFluxPressure;
+    }
+    coolerSupply
+    {
+        type           fixedFluxPressure;
+    }
+    coolerReturn
+    {
+        type           fixedValue;
+        value          uniform 101325.0;
+    }
+    floor
+    {
+        type           fixedFluxPressure;
+    }
+    cabinets
+    {
+        type           fixedFluxPressure;
+    }
+    walls
+    {
+        type           fixedFluxPressure;
+    }
+    rackFaces
+    {
+        type           fixedFluxPressure;
+    }
+    rowEndPost
+    {
+        type           fixedFluxPressure;
+    }
+    ceiling
+    {
+        type           fixedFluxPressure;
+    }
+    rackTops
+    {
+        type           fixedFluxPressure;
+    }
+}

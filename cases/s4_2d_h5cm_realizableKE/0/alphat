@@ -1,0 +1,79 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alphat;
+}
+
+dimensions      [1 -1 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    tiles
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackAFront
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackABack
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackBFront
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rackBBack
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    returnVentA
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    returnVentB
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    floor
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    ceiling
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    sideWalls
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    rackTops
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

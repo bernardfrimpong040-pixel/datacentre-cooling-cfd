@@ -1,0 +1,44 @@
+[
+  {
+    "case": "s4b_open_h5cm_realizableKE",
+    "cells": 177256,
+    "steps": 16200,
+    "cores": 6,
+    "est_minutes": 68.05607769230768
+  },
+  {
+    "case": "s4b_open_h10cm_realizableKE",
+    "cells": 27172,
+    "steps": 4800,
+    "cores": 2,
+    "est_minutes": 7.091359215686274
+  },
+  {
+    "case": "s4b_closed_h5cm_realizableKE",
+    "cells": 175772,
+    "steps": 16200,
+    "cores": 6,
+    "est_minutes": 67.4863073076923
+  },
+  {
+    "case": "s4b_closed_h10cm_realizableKE",
+    "cells": 26738,
+    "steps": 4800,
+    "cores": 2,
+    "est_minutes": 6.978093725490195
+  },
+  {
+    "case": "s4b_open_h10cm_kOmegaSST",
+    "cells": 27172,
+    "steps": 4800,
+    "cores": 2,
+    "est_minutes": 7.091359215686274
+  },
+  {
+    "case": "s4b_open_h10cm_window",
+    "cells": 27172,
+    "steps": 12500,
+    "cores": 2,
+    "est_minutes": 18.46708129084967
+  }
+]

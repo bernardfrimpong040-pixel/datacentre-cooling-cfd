@@ -1,0 +1,189 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 296.15;
+
+boundaryField
+{
+    rack1u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack1u38Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack1u38Front;
+        Q              84.0;
+        value          uniform 296.15;
+    }
+    rack2u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack2u27Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack2u27Front;
+        Q              144.0;
+        value          uniform 296.15;
+    }
+    rack2u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack2u29Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack2u29Front;
+        Q              144.0;
+        value          uniform 296.15;
+    }
+    rack3u25Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack3u25Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack3u25Front;
+        Q              154.0;
+        value          uniform 296.15;
+    }
+    rack3u27Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack3u27Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack3u27Front;
+        Q              322.0;
+        value          uniform 296.15;
+    }
+    rack3u29Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack3u29Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack3u29Front;
+        Q              196.0;
+        value          uniform 296.15;
+    }
+    rack3u31Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack3u31Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack3u31Front;
+        Q              112.0;
+        value          uniform 296.15;
+    }
+    rack3u35Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack3u35Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack3u35Front;
+        Q              210.0;
+        value          uniform 296.15;
+    }
+    rack4u34Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack4u34Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack4u34Front;
+        Q              468.0;
+        value          uniform 296.15;
+    }
+    rack4u38Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 294.1198494101992;
+        value          uniform 296.15;
+    }
+    rack4u38Back
+    {
+        type           outletMappedUniformInletHeatAddition;
+        outletPatch    rack4u38Front;
+        Q              165.0;
+        value          uniform 296.15;
+    }
+    coolerSupply
+    {
+        type           fixedValue;
+        value          uniform 294.1198494101992;
+    }
+    coolerReturn
+    {
+        type           inletOutlet;
+        inletValue     uniform 296.1198494101992;
+        value          uniform 296.15;
+    }
+    floor
+    {
+        type           zeroGradient;
+    }
+    cabinets
+    {
+        type           zeroGradient;
+    }
+    walls
+    {
+        type           zeroGradient;
+    }
+    rackFaces
+    {
+        type           zeroGradient;
+    }
+    door
+    {
+        type           zeroGradient;
+    }
+    rowEndPost
+    {
+        type           zeroGradient;
+    }
+    ceiling
+    {
+        type           zeroGradient;
+    }
+    rackTops
+    {
+        type           zeroGradient;
+    }
+}

@@ -1,0 +1,18 @@
+V1: Cold air leaving the tiles (2D cross-section of the baseline room)
+======================================================================
+
+File: V1_cold_air_tiles_2D.mp4
+Source: our OpenFOAM run s4_2d_h2.5cm_realizableKE (v2606), 21,120 cells, transient solver buoyantPimpleFoam, realizable k-epsilon model.
+Frames: simulated time 250-500 s, after the room has settled (paper, Section 8).
+
+(1) What we wanted to see
+How the cold supply air leaves the perforated tiles, fills the cold aisle and is drawn into the fronts of the two racks, and where the 10 % of air the servers do not need goes.
+
+(2) What we expected and why
+The tiles supply 1.10 times the air the racks draw (paper, Section 3). In a 2D section the rows are infinitely long, so air can only leave the cold aisle through the rack fronts or over the rack tops. We therefore expected the cold aisle to fill completely with supply air, the surplus to spill over both rack tops into the hot aisles (bypass of about 1 - 1/1.10 = 9 %), and no hot air to reach the rack fronts.
+
+(3) What we got
+Time-averaged over 250-500 s of simulated time: the highest rack inlet temperature is 18.15 C (supply 18 C), so RCI_HI = 100.0 % and no inlet exceeds 27 C. The return air is at 28.87 C, giving RTI = 90.6 % and an estimated bypass of 9.5 %. The video shows the surplus cold air leaving over the rack tops, as expected; the hot exhaust rises in the hot aisles to the return grilles and does not return to the cold aisle. The 2D section therefore cannot show recirculation in this room: that needs the row ends of the 3D model (V2, V3). Note: the unsteady mixing of warm air above the racks seen here is a feature of this 2.5 cm mesh; on the 1.25 cm mesh, and with the other turbulence models, the air above the racks is calm (paper, Section 8.4). The rack inlets are at supply temperature in both states.
+
+Colours: air temperature (blue 18 C supply ... red 31 C exhaust). Arrows: air velocity.
+Made by scripts/s4_03_make_videos.py from frames saved by wsl/s4_collect_frames.py.

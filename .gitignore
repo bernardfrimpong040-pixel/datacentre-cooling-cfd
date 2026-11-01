@@ -21,3 +21,13 @@ cases/**/log.*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- Stage 4: the saved time frames are large (hundreds of MB); the averages,
+# ---- tables, figures and videos made from them are kept.
+results/stage4/runs/*/frames/
+results/stage4/runs/*/polyMesh/
+
+# ---- Stage 4b: the same for the runs of the measured data centre. The raw
+# ---- Kuzay et al. logs in data/kuzay2022/raw ARE kept (1.7 MB, CC BY 4.0).
+results/stage4b/runs/*/frames/
+results/stage4b/runs/*/polyMesh/

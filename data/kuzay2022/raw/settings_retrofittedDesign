@@ -1,0 +1,100 @@
+#-----------------------------------------------
+#    _____   _____ _______ ______ _____ _    _ 
+#   |  __ \ / ____|__   __|  ____/ ____| |  | |
+#   | |  | | (___    | |  | |__ | |    | |__| |
+#   | |  | |\___ \   | |  |  __|| |    |  __  |
+#   | |__| |____) |  | |  | |___| |____| |  | |
+#   |_____/|_____/   |_|  |______\_____|_|  |_|
+#                                               
+#-----------------------------------------------
+
+settings
+{
+    conditions
+    {
+        rack                porousFrontAndBackCovers;
+        ITEquip             bottomWallSHMModified;
+        activeITEquip       (momentumAndHeatSourceSHMModified inletOutletFaceZonesDCMetricModified);
+        inactiveITEquip     porosZoneSHMModified;
+        emptyClosedITEquip  removeVolumeSHMModified;
+        CRACUnit            null;
+    }
+
+    meshSettings
+    {
+        min (-11.75 9.09 0.33);
+        length (2.79 2.82 2.49);
+        nGrids (111 112 99);
+    }
+
+    rackSettings
+    {
+        rack1
+        {
+            U       0.04645;
+            coord   (-9.59636	9.8444	0.3657);
+            height  42;
+            width   0.6;
+            length  1;
+            flowDir (0 -1 0);
+        }
+
+        rack2
+        {
+            U       0.04645;
+            coord   (-10.20136	9.8444	0.3657);
+            height  42;
+            width   0.6;
+            length  1;
+            flowDir (0 -1 0);
+        }
+
+        rack3
+        {
+            U       0.04645;
+            coord   (-11.10996	9.8444	0.3657);
+            height  42;
+            width   0.6;
+            length  1;
+            flowDir (0 -1 0);
+        }
+
+        rack4
+        {
+            U       0.04645;
+            coord   (-11.71496	9.8444	0.3657);
+            height  42;
+            width   0.6;
+            length  1;
+            flowDir (0 -1 0);
+        }
+        
+        
+    }
+
+    CRACSettings
+    {
+        CRAC1
+        {
+            coord   (0 0.361 0);
+            height  2.06;
+            width   0.42;
+            length  0.773;
+            flowDir (0 -1 0);
+            flowrate    0.05;
+            inletTemp   22;
+        }
+    }
+  
+        DCMetricsSettings
+    {
+        serverModel         openbox;
+        CRACModel           blackbox;
+        recMinTemp          18;
+        recMaxTemp          27;
+        allMinTemp          15;
+        allMaxTemp          32;
+        CRACInlets          (inrowInlet);
+        CRACOutlets         (inrowOutlet);
+    }
+}

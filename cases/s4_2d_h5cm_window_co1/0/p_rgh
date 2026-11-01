@@ -1,0 +1,68 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101359.9539;
+
+boundaryField
+{
+    tiles
+    {
+        type           fixedFluxPressure;
+    }
+    rackAFront
+    {
+        type           fixedFluxPressure;
+    }
+    rackABack
+    {
+        type           fixedFluxPressure;
+    }
+    rackBFront
+    {
+        type           fixedFluxPressure;
+    }
+    rackBBack
+    {
+        type           fixedFluxPressure;
+    }
+    returnVentA
+    {
+        type           prghPressure;
+        p              uniform 101325.0;
+        value          uniform 101359.9539;
+    }
+    returnVentB
+    {
+        type           prghPressure;
+        p              uniform 101325.0;
+        value          uniform 101359.9539;
+    }
+    floor
+    {
+        type           fixedFluxPressure;
+    }
+    ceiling
+    {
+        type           fixedFluxPressure;
+    }
+    sideWalls
+    {
+        type           fixedFluxPressure;
+    }
+    rackTops
+    {
+        type           fixedFluxPressure;
+    }
+    frontAndBack
+    {
+        type           empty;
+    }
+}

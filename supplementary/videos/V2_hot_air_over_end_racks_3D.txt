@@ -1,0 +1,18 @@
+V2: Hot air over the end racks (3D)
+===================================
+
+File: V2_hot_air_over_end_racks_3D.mp4
+Source: our OpenFOAM run s4_3d_h10cm_realizableKE (v2606), 115,200 cells, transient solver buoyantPimpleFoam, realizable k-epsilon model.
+Frames: simulated time 250-500 s, after the room has settled (paper, Section 8).
+
+(1) What we wanted to see
+Whether hot exhaust air finds its way back to the server inlets over the top of the racks, watched in a vertical cross-section through the end rack of a row, where the 3D model lets air move along the rows as well as across them.
+
+(2) What we expected and why
+In the 2D section (V1) the surplus cold air spills over the rack tops and keeps hot air out of the cold aisle. At the row ends the cold aisle is open: cold air can leak out sideways and the hot air above the hot aisles can be drawn round and over the end racks by the suction of the rack fronts, so we expected the top server inlets of the END racks to be warmer than those in the middle of the row, and warmer than in 2D.
+
+(3) What we got
+Time-averaged over 250-500 s: warm air does reach the inlets, but only by a few kelvin. At the top of the racks (1.8-2.0 m) the end racks average 21.51 C, but the centre rack (3) is just as warm (21.42 C) and only racks 2 and 4 are cooler (20.42 C): warm air from above the cold aisle comes down into the top inlets in the middle and at the ends of the row. The clearer row-end effect is lower down: between 0.2 and 1.4 m the end racks take in air at 19.21 C, the middle racks at 18.00 C (pure supply air), because room air leaks in sideways at the open aisle ends. The hottest inlet is on rack B1 at 21.61 C, far below the ASHRAE limit of 27 C (RCI_HI = 100.0 %): at this 10 % surplus of supply air the baseline room is safe; the design study (Stage 5) tests these two paths under harsher conditions.
+
+Colours: air temperature (blue 18 C supply ... red 31 C exhaust). Arrows: air velocity.
+Made by scripts/s4_03_make_videos.py from frames saved by wsl/s4_collect_frames.py.

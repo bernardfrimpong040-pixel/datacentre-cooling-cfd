@@ -1,0 +1,168 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alphat;
+}
+
+dimensions      [1 -1 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    rack1u38Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack1u38Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u27Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u27Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u29Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u29Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u25Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u25Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u27Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u27Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u29Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u29Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u31Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u31Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u35Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u35Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u34Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u34Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u38Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u38Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    coolerSupply
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    coolerReturn
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    floor
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    cabinets
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    walls
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    rackFaces
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    rowEndPost
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    ceiling
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+    rackTops
+    {
+        type           compressible::alphatJayatillekeWallFunction;
+        Prt            0.85;
+        value          uniform 0;
+    }
+}

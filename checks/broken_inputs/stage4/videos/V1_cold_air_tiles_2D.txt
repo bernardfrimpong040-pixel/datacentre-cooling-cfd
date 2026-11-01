@@ -1,0 +1,14 @@
+BROKEN INPUT (check C8): section (3) removed
+V1: Cold air leaving the tiles (2D cross-section of the baseline room)
+======================================================================
+
+File: V1_cold_air_tiles_2D.mp4
+Source: our OpenFOAM run s4_2d_h2.5cm_realizableKE (v1912), 21,120 cells, transient solver buoyantPimpleFoam, realizable k-epsilon model.
+Frames: simulated time 250-500 s, after the room has settled (paper, Section 8).
+
+(1) What we wanted to see
+How the cold supply air leaves the perforated tiles, fills the cold aisle and is drawn into the fronts of the two racks, and where the 10 % of air the servers do not need goes.
+
+(2) What we expected and why
+The tiles supply 1.10 times the air the racks draw (paper, Section 3). In a 2D section the rows are infinitely long, so air can only leave the cold aisle through the rack fronts or over the rack tops. We therefore expected the cold aisle to fill completely with supply air, the surplus to spill over both rack tops into the hot aisles (bypass of about 1 - 1/1.10 = 9 %), and no hot air to reach the rack fronts.
+
