@@ -2,7 +2,7 @@ V6: Missing blanking panels
 ===========================
 
 File: V6_missing_blanking_panels.mp4
-Source: our OpenFOAM runs s5a_base, s5a_blank (v1912), 115,200 cells each (10 cm), buoyantPimpleFoam, realizable k-epsilon.
+Source: our OpenFOAM runs s5a_base, s5a_blank (v1912), 10 cm cells (115,200, 116,640 cells), buoyantPimpleFoam, realizable k-epsilon.
 Frames: one every 2 s over each run's own averaging window, after the room has settled (s5a_base: 250-500 s; s5a_blank: 750-1000 s). Panels are matched frame by frame from the start of each window, so they can show different simulated times; each panel's title gives its time.
 
 (1) What we wanted to see

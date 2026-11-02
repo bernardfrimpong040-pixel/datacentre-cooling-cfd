@@ -3,7 +3,7 @@ V5: Cold- and hot-aisle containment when the cooling air falls 10 % short
 =========================================================================
 
 File: V5_containment_phi0.9.mp4
-Source: our OpenFOAM runs s5a_phi0.9, s5a_cac_phi0.9, s5a_hac_phi0.9 (v1912), 115,200 cells each (10 cm), buoyantPimpleFoam, realizable k-epsilon.
+Source: our OpenFOAM runs s5a_phi0.9, s5a_cac_phi0.9, s5a_hac_phi0.9 (v1912), 10 cm cells (115,200, 114,360, 113,268 cells), buoyantPimpleFoam, realizable k-epsilon.
 Frames: one every 2 s over each run's own averaging window, after the room has settled (s5a_phi0.9: 250-500 s; s5a_cac_phi0.9: 250-500 s; s5a_hac_phi0.9: 750-1000 s). Panels are matched frame by frame from the start of each window, so they can show different simulated times; each panel's title gives its time.
 
 (1) What we wanted to see

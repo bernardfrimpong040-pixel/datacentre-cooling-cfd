@@ -1,0 +1,30 @@
+{
+ "name": "s5a_hac",
+ "stage": "stage5a",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.1,
+ "variant": {
+  "containment": "hac",
+  "video": true,
+  "end_time": 1000.0,
+  "average_from": 750.0
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 4.56053070115873,
+ "q_total_W": 50000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 5.960461790799343e-08,
+ "tracer_min": 1.4732968692754102e-16,
+ "tracer_max": 0.04614964057450913,
+ "seconds": 57.1
+}

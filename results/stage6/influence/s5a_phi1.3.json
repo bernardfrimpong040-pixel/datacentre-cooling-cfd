@@ -1,0 +1,27 @@
+{
+ "name": "s5a_phi1.3",
+ "stage": "stage5a",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.3,
+ "variant": {
+  "phi": 1.3
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 5.389718101674603,
+ "q_total_W": 50000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 5.959088467122342e-08,
+ "tracer_min": 4.293881785301636e-18,
+ "tracer_max": 0.07460140954042994,
+ "seconds": 110.3
+}

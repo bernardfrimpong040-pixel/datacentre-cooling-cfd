@@ -7,7 +7,7 @@ expected message.
 |---|---|---|
 | C1 | `cases/s5a_cac/` | tiles at phi = 1.0 instead of 1.1 |
 | C2 | `summary_crashed.json` + `runs/` | the HAC phi 0.9 run crashed |
-| C3 | `summary_unsettled.json` | hottest inlet still changing by 0.6 K |
+| C3 | `summary_unsettled.json` | room mean still falling by 1 K over the window |
 | C4 | `summary_bad_energy.json` | one rack's heat missing from the balance |
 | C5 | `summary_bad_tracer.json` | bypass 0.05 too high (one grille only) |
 | C6 | `summary_bad_repeat.json` | baseline 1 K RMS off the Stage 4 room |

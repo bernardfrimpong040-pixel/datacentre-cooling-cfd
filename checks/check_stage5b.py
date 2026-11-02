@@ -188,21 +188,7 @@ def steady_only(summary_path):
     return tmp
 
 
-def settled_limit(t, s, n_batch=10):
-    """Half-window difference of series s, and the limit it must stay within:
-    0.15 K, or twice the standard error of the difference if that is larger.
-    The standard error comes from the scatter of the series around a straight
-    line fitted over the window (so a drift does not make the limit bigger)."""
-    t, s = np.asarray(t, float), np.asarray(s, float)
-    half = len(s) // 2
-    d = float(s[half:].mean() - s[:half].mean())
-    slope, icpt = np.polyfit(t, s, 1)
-    resid = s - (slope * t + icpt)
-    bm = np.array([b.mean() for b in np.array_split(resid, n_batch)])
-    se_mean = bm.std(ddof=1) / np.sqrt(n_batch)        # standard error of the window mean
-    # each half-window mean has about sqrt(2) x that, their difference about 2 x that;
-    # "within twice the standard error of the difference" = within 4 x se_mean
-    return d, max(SETTLED_K, 4.0 * se_mean)
+settled_limit = s5a.settled_limit              # the same test as Stage 5a (defined there)
 
 
 def check_settled(summary_path):

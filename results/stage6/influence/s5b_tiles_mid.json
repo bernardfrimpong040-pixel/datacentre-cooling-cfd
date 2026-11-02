@@ -1,0 +1,34 @@
+{
+ "name": "s5b_tiles_mid",
+ "stage": "stage5b",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.1,
+ "variant": {
+  "stage": "5b",
+  "tile_rows": [
+   3,
+   4,
+   5
+  ],
+  "end_time": 1000.0,
+  "average_from": 750.0
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 4.560530701849206,
+ "q_total_W": 50000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 4.551092702698156e-08,
+ "tracer_min": 8.199631428451862e-10,
+ "tracer_max": 0.21321816604437774,
+ "seconds": 111.2
+}

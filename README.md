@@ -21,8 +21,8 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 | 4 | Baseline 2D and 3D room, first videos | done |
 | 4b | Comparison with a measured data centre (Kuzay et al. 2022 open dataset), video V4 | done |
 | 5a | Design study, part 1: airflow ratio, containment, blanking panels, a hot rack; tracer-measured recirculation and bypass; videos V5-V6 | done |
-| 5b | Design study, part 2: tile layouts and jets, cooling-unit failure (transient, video V7), three cases with the SST model, lumped racks in the measured room | **done (this release)** |
-| 6 | Surrogate / reduced-order model, sensitivity and uncertainty | next |
+| 5b | Design study, part 2: tile layouts and jets, cooling-unit failure (transient, video V7), three cases with the SST model, lumped racks in the measured room | done |
+| 6 | Fast model of the rack inlets from the CFD's averaged flows, sensitivity (Sobol') and uncertainty; laptop results of Stages 4-5a in the paper, compared with the development machine | **done (this release)** |
 | 7 | Discussion, journal template, reference check, cover letter, summary PDF | |
 
 ---
@@ -78,7 +78,11 @@ datacentre-cooling-cfd/
 │   ├── s5b_01_make_cases.py           writes the 11 Stage 5b cases (tiles, SST, failure, lumped racks)
 │   ├── s5b_02_tracer.py               the Stage 5a tracer for the steady Stage 5b room cases
 │   ├── s5b_03_analyse.py              tiles, SST, failure time series, lumped racks; figures and tables
-│   └── s5b_04_make_video.py           video V7 (cooling-unit failure) with caption
+│   ├── s5b_04_make_video.py           video V7 (cooling-unit failure) with caption
+│   ├── s5b_05_compare_machines.py     your results against the development machine's (table tab_repro)
+│   ├── s6_01_influence.py             one tracer per rack: the influence tables of every steady case
+│   ├── s6_02_surrogate.py             the fast model; reproduction, leave-one-out and hot-rack tests
+│   └── s6_03_uncertainty.py           Sobol' indices and the chance of an inlet above 27 C
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
 │   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
@@ -101,7 +105,8 @@ datacentre-cooling-cfd/
 │   ├── check_stage4b.py               8 more checks (+ --demo-broken)
 │   ├── check_stage5a.py               8 more checks (+ --demo-broken)
 │   ├── check_stage5b.py               8 more checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage5b/)
+│   ├── check_stage6.py                8 more checks (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage6/)
 ├── cases/
 │   ├── s2_rack_bc_test/               OpenFOAM input files written by s2_04
 │   ├── s3_*/                          the 15 benchmark cases written by s3_01
@@ -245,9 +250,59 @@ on C:), which is also much faster for OpenFOAM.
 | `scripts/s5b_04_make_video.py` | Video V7 (cooling-unit failure, open room vs cold-aisle containment) with caption file. | ~3-5 min |
 | `checks/check_stage5b.py` | 8 checks, all must PASS (C8 also re-runs Stage 5a checks C1 and C8). With `--demo-broken` each must FAIL with the expected message. | ~30 s |
 
+## What each Stage 6 script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s5b_05_compare_machines.py` | Compares your Stage 4, 4b and 5a results with the development machine's (`data/dev_machine/reference_results.json`), allowing for mirror-image flows; writes `paper/tables/tab_repro.tex`. | ~1 s |
+| `scripts/s6_01_influence.py` | For every steady Stage 5 case, solves one tracer per rack on the averaged flow (one matrix factorisation, ten solutions) and saves the influence tables. Needs the frames and window averages of Stages 5a/5b. | **~1-2 min per case (~20-30 min)** |
+| `scripts/s6_02_surrogate.py` | The fast model; tests: each case reproduced, energy balance, leave-one-out along phi, the 15 kW rack; figure and table. | ~5 s |
+| `scripts/s6_03_uncertainty.py` | Sobol' indices of the hottest inlet (checked on the Ishigami function) and the probability of an inlet above 27 C against the airflow ratio; figure and table. | ~10 s |
+| `checks/check_stage6.py` | 8 checks, all must PASS (C8 also re-runs Stage 5b checks C1 and C8). With `--demo-broken` each must FAIL. | ~1 min |
+
 ---
 
 ## Full command list (Windows PowerShell or Command Prompt)
+
+Stage 6, and the two things left from your Stage 5a results (do these first):
+
+1. Your Stage 5a baseline failed check C3 (its room mean was still falling at 500 s), so `s5a_base` is now a
+   1000 s case. Re-run it alone (about 25 min), then redo the Stage 5a analysis.
+2. Run Stage 5b (next block below), then Stage 6.
+
+```
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.venv\Scripts\activate
+python scripts\s5a_01_make_design_cases.py
+wsl -d Ubuntu-24.04 bash wsl/s5a_run_design_cases.sh base
+python scripts\s5a_02_tracer.py
+python scripts\s5a_03_analyse_design.py
+python scripts\s5a_04_make_videos.py
+python scripts\s5b_05_compare_machines.py
+python checks\check_stage5a.py
+```
+
+then the Stage 5b block below, then:
+
+```
+python scripts\s6_01_influence.py
+python scripts\s6_02_surrogate.py
+python scripts\s6_03_uncertainty.py
+python checks\check_stage6.py
+python checks\check_stage6.py --demo-broken
+cd paper
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+cd ..
+git add .
+git commit -m "Stage 6: fast model of the rack inlets, Sobol' sensitivity and uncertainty; laptop results in the paper"
+git push
+```
+
+* `wsl/s5a_run_design_cases.sh base` runs only the cases whose name contains `base` (just `s5a_base`).
+* The Stage 5b failure cases start from the end of your `s5a_base` run, so re-run `s5a_base` BEFORE Stage 5b.
 
 Stage 5b (after Stage 5a, and Stage 4b for the lumped-rack comparison, have been run on this laptop):
 
@@ -543,7 +598,7 @@ a room that does not add up, a fake citation, an unstable run, ...).
 
 * C1 tiles = phi x baseline rack flow, 12 K rise per rack, backs mapped to fronts, cell counts match the geometry
 * C2 all 11 runs reached their end time with OpenFOAM v26xx, every frame and the window averages saved
-* C3 the two halves of every window agree to 0.15 K (room mean, hottest inlet)
+* C3 the two halves of every window agree to 0.15 K, or within twice the standard error of their difference (room mean, hottest inlet; revised in Stage 5b)
 * C4 conservation: tiles = grilles, rack front = back, 12 K rise, heat balance
 * C5 the tracer stays in 0-1, is conserved, satisfies b = 1 - (1 - r)/phi, and r >= 1 - phi when phi < 1
 * C6 the repeated baseline matches your Stage 4 3D room to 0.5 K RMS
@@ -563,6 +618,19 @@ a room that does not add up, a fake citation, an unstable run, ...).
 * C6 each failure run starts from the end state of its Stage 5a run
 * C7 the cell order of our mesher equals OpenFOAM's (tile-strip mesh, containment failure case)
 * C8 figures, tables, video V7 with a full caption, references; Stage 5a checks C1 and C8 still pass
+
+### Stage 6 checks
+
+`python checks\check_stage6.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 every rack tracer in 0-1; the ten add up to the Stage 5 tracer; bypass agrees
+* C2 superposition of the ten tracers gives the Stage 5 closure error (two independent calculations)
+* C3 energy: tile airflow x return rise = sum of rack airflow x rise
+* C4 the interpolation returns each CFD case's own tables; leave-one-out errors recomputed
+* C5 the Sobol' code gives the exact indices of the Ishigami function
+* C6 the room's Sobol' indices converged (N = 8192 vs 16384)
+* C7 the fast model's solution equals the step-by-step sum of exhaust passing from rack to rack
+* C8 figures, tables, references; Stage 5b checks C1 and C8 still pass
 
 ## Target journal (free route, no fees)
 

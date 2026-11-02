@@ -1,0 +1,32 @@
+{
+ "name": "s5b_jet33",
+ "stage": "stage5b",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.1,
+ "variant": {
+  "stage": "5b",
+  "tile_cols": [
+   6
+  ],
+  "end_time": 1500.0,
+  "average_from": 1250.0
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 4.5605306997936506,
+ "q_total_W": 50000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 5.960088755863069e-08,
+ "tracer_min": 0.005251574511401056,
+ "tracer_max": 0.23415399004375706,
+ "seconds": 98.5
+}

@@ -1,0 +1,30 @@
+{
+ "name": "s5b_sst_base",
+ "stage": "stage5b",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.1,
+ "variant": {
+  "stage": "5b",
+  "model": "kOmegaSST",
+  "end_time": 1000.0,
+  "average_from": 750.0
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 4.560530699928571,
+ "q_total_W": 50000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 5.953947757042499e-08,
+ "tracer_min": 7.353267114821504e-16,
+ "tracer_max": 0.08388005990900403,
+ "seconds": 111.3
+}

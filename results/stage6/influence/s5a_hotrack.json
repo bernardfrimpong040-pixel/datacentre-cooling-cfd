@@ -1,0 +1,29 @@
+{
+ "name": "s5a_hotrack",
+ "stage": "stage5a",
+ "racks": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "phi": 1.1,
+ "variant": {
+  "power": {
+   "A3": 15000.0
+  }
+ },
+ "supply_C": 18.0,
+ "m_tiles_kg_s": 4.560530700658729,
+ "q_total_W": 60000.0,
+ "sum_of_tracers_vs_stage5_tracer_max": 5.960035420748966e-08,
+ "tracer_min": 1.447782023026162e-14,
+ "tracer_max": 0.20640106291794247,
+ "seconds": 111.7
+}

@@ -16,8 +16,12 @@ The checks:
       the development machine, v1912 with DC_DEV_MACHINE=1), saved every
       frame and the window averages of phi and nut, and OpenFOAM made the
       cells Python expects
-  C3  every run had settled: the two halves of the window agree to 0.15 K
-      (room-mean temperature and hottest inlet band), as in Stage 4
+  C3  every run had settled: for the room-mean temperature and the hottest
+      inlet band, the means of the two halves of the window agree to 0.15 K, or,
+      for a quantity that fluctuates more than that, to within twice the
+      standard error of their difference, estimated from the scatter around a
+      straight line fitted over the window (so a drift is still caught).
+      (Revised in Stage 5b; the first release of Stage 5a used 0.15 K alone.)
   C4  conservation in every run: tiles = grilles (0.5 %), rack front = back
       (0.1 %), rack rise 12 K (0.05 K), heat out = rack heat - lifting work (1 %)
   C5  the tracer obeys what it must: it stays between 0 and 1, it is
@@ -121,6 +125,14 @@ def check_runs(summary_path, runs_dir):
         st_path = d / "run_stats.txt"
         if name not in summ or not st_path.exists():
             return False, f"{name} has no results"
+        # A run older than its case set-up (e.g. a case later made a 1000 s case) must be run again
+        case_info = PROJECT_DIR / "cases" / name / "case_info.json"
+        if case_info.exists() and (d / "case_info.json").exists():
+            want = load(case_info)["end_time"]
+            got = load(d / "case_info.json")["end_time"]
+            if abs(want - got) > 1e-6:
+                return False, (f"{name}: the run went to {got:g} s, but its case now runs to {want:g} s -- "
+                               f"run it again (wsl ... s5a_run_design_cases.sh {name.replace('s5a_', '')})")
         st = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in st_path.read_text().splitlines() if ":" in l)}
         if st.get("status") != "ok" or st.get("reached_end_time") != "yes":
             return False, f"{name}: status {st.get('status')}, reached end time: {st.get('reached_end_time')}"
@@ -136,15 +148,37 @@ def check_runs(summary_path, runs_dir):
 
 
 # ---------------------------------------------------------------- C3
+def settled_limit(t, s, n_batch=10):
+    """Half-window difference of series s, and the limit it must stay within:
+    0.15 K, or twice the standard error of the difference if that is larger.
+    The standard error comes from the scatter of the series around a straight
+    line fitted over the window (so a drift does not make the limit bigger)."""
+    t, s = np.asarray(t, float), np.asarray(s, float)
+    half = len(s) // 2
+    d = float(s[half:].mean() - s[:half].mean())
+    slope, icpt = np.polyfit(t, s, 1)
+    resid = s - (slope * t + icpt)
+    bm = np.array([b.mean() for b in np.array_split(resid, n_batch)])
+    se_mean = bm.std(ddof=1) / np.sqrt(n_batch)        # standard error of the window mean
+    # each half-window mean has about sqrt(2) x that, their difference about 2 x that;
+    # "within twice the standard error of the difference" = within 4 x se_mean
+    return d, max(SETTLED_K, 4.0 * se_mean)
+
+
 def check_settled(summary_path):
-    worst = 0.0
-    for name, r in load(summary_path)["runs"].items():
+    summ = load(summary_path)
+    worst = None
+    for name in summ["runs"]:
+        ser = summ["series"][name]
         for key in ("T_room", "inlet_max"):
-            d = r["time_stats"][key]["half_diff"]
-            worst = max(worst, abs(d))
-            if abs(d) > SETTLED_K:
-                return False, f"{name}: {key} changes by {d:+.3f} K between the halves of the window"
-    return True, f"room-mean and hottest-inlet temperatures: both halves of every window agree to {worst:.3f} K"
+            d, lim = settled_limit(ser["t"], ser[key])
+            if worst is None or abs(d) / lim > worst[0]:
+                worst = (abs(d) / lim, name, key, d, lim)
+            if abs(d) > lim:
+                return False, (f"{name}: {key} changes by {d:+.3f} K between the halves of the window "
+                               f"(limit {lim:.3f} K)")
+    return True, (f"both halves of every window agree within their limit (closest: {worst[1]} {worst[2]}, "
+                  f"{worst[3]:+.3f} K of {worst[4]:.3f} K)")
 
 
 # ---------------------------------------------------------------- C4
@@ -276,7 +310,7 @@ def broken_run():
          lambda: check_cases(BROKEN / "cases"), "x the baseline rack flow"),
         ("C2 runs finished (a run that crashed)",
          lambda: check_runs(BROKEN / "summary_crashed.json", BROKEN / "runs"), "solver_failed"),
-        ("C3 runs settled (window started during the spin-up)",
+        ("C3 runs settled (room mean still falling by 1 K)",
          lambda: check_settled(BROKEN / "summary_unsettled.json"), "between the halves"),
         ("C4 conservation (one rack's heat missing)",
          lambda: check_conservation(BROKEN / "summary_bad_energy.json"), "energy error"),

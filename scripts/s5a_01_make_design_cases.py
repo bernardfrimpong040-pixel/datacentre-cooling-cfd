@@ -248,10 +248,12 @@ def make_case(name, plan, variant, cores=6):
 # so it changes slowly; and with the blanking gaps the hottest inlet band (behind
 # the gaps) swings by about 1 K from one frame to the next. By the rule fixed before
 # running them again, such cases run to 1000 s and are averaged over 750-1000 s.
+# On the author's laptop (OpenFOAM v2606) the baseline also failed C3 at 500 s
+# (room mean still falling by 0.17 K between the halves), so it is a 1000 s case too.
 LONG = {"end_time": 1000.0, "average_from": 750.0}
 
 VARIANTS = {
-    "s5a_base": {"video": True},
+    "s5a_base": {"video": True, **LONG},
     "s5a_phi0.8": {"phi": 0.8},
     "s5a_phi0.9": {"phi": 0.9},
     "s5a_phi1.0": {"phi": 1.0, **LONG},

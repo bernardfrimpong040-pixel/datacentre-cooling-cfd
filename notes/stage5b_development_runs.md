@@ -27,8 +27,9 @@ of the same open area is the closest it can represent.
 
 The second Stage 4b suggestion (the air layer along the rack fronts next to the
 in-row cooler on a finer mesh) is NOT run: the 5 cm mesh of Stage 4b was
-already the finest the laptop can afford (4 hours per case); halving the cells
-again would mean about 1.4 million cells and roughly 2 days per case. It stays
+already the finest the laptop can comfortably afford (1.5 hours per case on six cores on the
+laptop); halving the cells again would mean about 1.4 million cells, twice as many time steps and roughly a
+day per case. It stays
 a limitation.
 
 ## What we expect (written before the runs)

@@ -354,7 +354,9 @@ def write_tables(results):
         L.append(f"{n.replace('s5a_', '').replace('_', ' ')} & {c['cells']:,} & {c['steps']:,} & {c['wall_s'] / 60:.1f} & "
                  f"{c.get('us_per_cell_step', float('nan')):.2f} & {c['peak_MB']:.0f} \\\\".replace(",", "{,}"))
     versions = ", ".join(sorted({results[n]["cost"]["version"] for n in names}))
-    L += ["\\midrule", f"\\multicolumn{{6}}{{l}}{{OpenFOAM {versions}; one core per run; $\\mu$s/cell/step counts every core used}} \\\\",
+    cores = sorted({results[n]["cost"]["cores"] for n in names})
+    cores_txt = f"{cores[0]} core(s) per run" if len(cores) == 1 else f"{cores[0]}-{cores[-1]} cores per run"
+    L += ["\\midrule", f"\\multicolumn{{6}}{{l}}{{OpenFOAM {versions}; {cores_txt}; $\\mu$s/cell/step counts every core used}} \\\\",
           "\\bottomrule", "\\end{tabular}"]
     (TAB / "tab_s5a_cost.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
