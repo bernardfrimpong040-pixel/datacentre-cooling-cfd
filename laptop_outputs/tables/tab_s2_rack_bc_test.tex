@@ -1,0 +1,12 @@
+\begin{tabular}{llll}
+\toprule
+Check & Error & Limit & Result \\
+\midrule
+Rack outflow = inflow = set flow & 4.5e-09 & 1.0e-03 & pass \\
+Tile inflow = vent outflow & 9.5e-05 & 5.0e-03 & pass \\
+$T_{\text{back}}-\bar T_{\text{front}} = Q/(\dot m c_p)$ & 1.7e-05 K & 1.0e-02 K & pass \\
+Heat out with return air $=Q-\dot m gH$ & 0.10\% & 0.50\% & pass \\
+\midrule
+\multicolumn{4}{l}{\small Time averages over 30 snapshots, 62--120~s; rack-face suction varies by 0.14\,\% across faces.} \\
+\bottomrule
+\end{tabular}

@@ -89,21 +89,24 @@ def video(names, axis, value, path, title):
     return runs
 
 
-def caption(path, title, sections, runs):
+def caption(path, title, sections, runs, frames_text=None, made_by="scripts/s5a_04_make_videos.py"):
+    """Write the caption file. frames_text (optional, Stage 5b) replaces the line
+    about the frames, for videos that are not taken from an averaging window."""
     r0 = next(iter(runs.values()))
+    if frames_text is None:
+        frames_text = ("Frames: one every 2 s over each run's own averaging window, after the room has settled ("
+                       + "; ".join(f"{n}: {r.times[r.window()[0]]:.0f}-{r.times[-1]:.0f} s" for n, r in runs.items())
+                       + "). Panels are matched frame by frame from the start of each window, so they can show "
+                       "different simulated times; each panel's title gives its time.")
     lines = [title, "=" * len(title), "", f"File: {path.name}",
              "Source: our OpenFOAM runs " + ", ".join(runs) +
              f" ({r0.stats.get('openfoam_version', '?')}), 10 cm cells ("
              + ", ".join(f"{r.n:,}" for r in runs.values()) + " cells), buoyantPimpleFoam, "
-             "realizable k-epsilon.",
-             "Frames: one every 2 s over each run's own averaging window, after the room has settled ("
-             + "; ".join(f"{n}: {r.times[r.window()[0]]:.0f}-{r.times[-1]:.0f} s" for n, r in runs.items())
-             + "). Panels are matched frame by frame from the start of each window, so they can show different "
-             "simulated times; each panel's title gives its time.", ""]
+             "realizable k-epsilon.", frames_text, ""]
     for i, (head, text) in enumerate(sections, 1):
         lines += [f"({i}) {head}", text, ""]
-    lines += ["Colours: air temperature (blue 18 C supply ... red 31 C). Arrows: air velocity in the plane shown.",
-              "Made by scripts/s5a_04_make_videos.py from frames saved by wsl/s4_collect_frames.py."]
+    lines += [f"Colours: air temperature (blue 18 C supply ... red {LEV[-1]:.0f} C). Arrows: air velocity in the plane shown.",
+              f"Made by {made_by} from frames saved by wsl/s4_collect_frames.py."]
     path.with_suffix(".txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

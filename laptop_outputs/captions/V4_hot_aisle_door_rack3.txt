@@ -1,0 +1,18 @@
+V4: The hot aisle of the measured data centre, end door open and closed
+=======================================================================
+
+File: V4_hot_aisle_door_rack3.mp4
+Source: our OpenFOAM runs s4b_open_h5cm_realizableKE and s4b_closed_h5cm_realizableKE (v2606), 177,256 and 175,772 cells, buoyantPimpleFoam, realizable k-epsilon; a simplified model of the room of Kuzay et al. (2022), whose measurements are in data/kuzay2022/.
+Frames: simulated time 150-300 s, one every 2 s. Section through the middle of rack 3 (x' = 0.94 m); black ticks: the 12 exhaust sensors.
+
+(1) What we wanted to see
+How the exhaust of the loaded servers in rack 3 moves in the narrow hot aisle behind the row, and whether closing the door at the end of the hot aisle changes the air the sensors see.
+
+(2) What we expected and why
+Written before the runs (notes/stage4b_development_runs.md). Each loaded server blows its own exhaust out of its own slots, so we expected warm layers behind slots 27-28 and 35-36 (the two hottest servers of rack 3, about +9 K) rising along the back of the rack by buoyancy and collecting under the ceiling of the hot aisle. Because the walls are adiabatic and the layout file lists only 2.0 kW of servers while the cooler removed 4.1-4.5 kW, we expected the whole hot aisle to be about 2-2.5 K cooler than measured, whatever the flow. Closing the door should keep the exhaust in the hot aisle a little better and warm the sensors by a few tenths of a kelvin; it cannot change the return temperature, which is fixed by the energy balance.
+
+(3) What we got
+Return temperature 23.01 C (open) and 23.02 C (closed), against 25.14 and 25.59 C measured: 2.1-2.6 K too cold, as expected from the missing heat. At the sensors the model is on average -1.07 K (open) and -0.96 K (closed) off, with RMS errors 2.68 and 2.86 K; measured relative to the return temperature the RMS errors are 2.68 and 3.14 K. The hottest model sensor is at 38U (door open) and 28U (door closed), the hottest measured one at 38U and 38U. Behind rack 3 the warm exhaust of the upper servers rises to the top of the rack (slots 37-42: 25.4 C, door open) but not to the ceiling: above the racks the hot aisle holds cooler air (21.4 C) that comes in over the tops of the racks, so the expected layer under the ceiling did not form. Closing the door changes the model's sensors by +0.04 K on average (largest -2.18 K); measured: -0.07 K on average (largest +0.89 K). Both are smaller than the largest day-to-day spread of the measured averages (2.5 K), so neither shows a door effect that clearly stands out from the scatter (only at 20U does the measured change, +0.89 K, exceed that sensor's own 0.7 K spread).
+
+Colours: air temperature (blue 20.5 C ... red 31 C). Arrows: air velocity in the section.
+Made by scripts/s4b_05_make_video.py from frames saved by wsl/s4_collect_frames.py.

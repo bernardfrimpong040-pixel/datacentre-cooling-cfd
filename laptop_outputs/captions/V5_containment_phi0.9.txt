@@ -1,0 +1,18 @@
+V5: Cold- and hot-aisle containment when the cooling air falls 10 % short
+=========================================================================
+
+File: V5_containment_phi0.9.mp4
+Source: our OpenFOAM runs s5a_phi0.9, s5a_cac_phi0.9, s5a_hac_phi0.9 (v2606), 10 cm cells (115,200, 114,360, 113,268 cells), buoyantPimpleFoam, realizable k-epsilon.
+Frames: one every 2 s over each run's own averaging window, after the room has settled (s5a_phi0.9: 250-500 s; s5a_cac_phi0.9: 250-500 s; s5a_hac_phi0.9: 750-1000 s). Panels are matched frame by frame from the start of each window, so they can show different simulated times; each panel's title gives its time.
+
+(1) What we wanted to see
+How the air reaches the rack inlets when the cooling units supply only 90 % of what the racks draw (phi = 0.9), in the open room and with each kind of containment.
+
+(2) What we expected and why
+Written before the runs. Without containment the racks must make up the missing 10 % with recirculated exhaust, mostly over the tops and round the ends of the rows. Cold-aisle containment should draw the shortfall through the 0.1 m gaps at the top of its end doors, so warm room air enters the cold aisle at its ends near the top. Hot-aisle containment should do worse, because exhaust leaks out of the hot aisle under the ceiling into the room the racks draw from.
+
+(3) What we got
+Hottest inlet band: 28.58 C open, 25.07 C with cold-aisle and 24.78 C with hot-aisle containment (racks B5, A2, B1); mean inlet 20.21, 19.29 and 19.34 C. Mean recirculation at the inlets from the tracer: 0.155, 0.100 and 0.100. RCI_HI 99.4, 100.0 and 100.0 %. The expectation that hot-aisle containment would do worse was NOT borne out: the two kinds of containment differ by only 0.29 K at the hottest band. With the racks drawing a fixed airflow, the shortfall is the same 10 % in both and reaches the inlets as a mixture either way; what differs is the path it takes. (Hottest band = the hottest of the time-averaged inlet bands.)
+
+Colours: air temperature (blue 18 C supply ... red 31 C). Arrows: air velocity in the plane shown.
+Made by scripts/s5a_04_make_videos.py from frames saved by wsl/s4_collect_frames.py.

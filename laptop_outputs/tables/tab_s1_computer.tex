@@ -1,0 +1,21 @@
+\begin{tabular}{ll}
+\toprule
+Item & Value \\
+\midrule
+CPU & Intel(R) Core(TM) i7-14700HX \\
+Physical / logical cores & 20 / 28 \\
+RAM (total) & 15.7 GB \\
+Operating system (where Python ran) & Windows 11 \\
+OpenFOAM version (smoke test) & v2606 \\
+Measured speed, icoFoam & 3.15 $\mu$s per cell per step \\
+Mesh budget (rule of thumb) & 2.36 million cells \\
+\midrule
+\multicolumn{2}{l}{\textit{Estimated steady run time, 1 core (3000 iterations, $F=4$)}} \\
+2D, $h=0.040$ m (11{,}250 cells) & 7 min \\
+2D, $h=0.020$ m (45{,}000 cells) & 28 min \\
+2D, $h=0.010$ m (180{,}000 cells) & 113 min \\
+3D, $h=0.100$ m (155{,}520 cells) & 98 min \\
+3D, $h=0.075$ m (368{,}640 cells) & 232 min \\
+3D, $h=0.050$ m (1{,}244{,}160 cells) & 783 min \\
+\bottomrule
+\end{tabular}

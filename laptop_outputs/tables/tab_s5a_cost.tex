@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Case & Cells & Time steps & Wall time (min) & $\mu$s/cell/step & Peak MB \\
+\midrule
+phi0.8 & 115{,}200 & 5{,}192 & 19.0 & 11.45 & 732 \\
+phi0.9 & 115{,}200 & 5{,}235 & 19.6 & 11.70 & 732 \\
+phi1.0 & 115{,}200 & 11{,}144 & 42.9 & 12.03 & 734 \\
+base & 115{,}200 & 6{,}079 & 22.7 & 11.68 & 733 \\
+phi1.3 & 115{,}200 & 7{,}331 & 26.6 & 11.32 & 730 \\
+cac & 114{,}360 & 5{,}462 & 16.7 & 9.64 & 1454 \\
+hac & 113{,}268 & 19{,}942 & 63.1 & 10.06 & 1431 \\
+cac phi0.9 & 114{,}360 & 7{,}421 & 27.0 & 11.47 & 728 \\
+hac phi0.9 & 113{,}268 & 11{,}681 & 103.1 & 28.05 & 716 \\
+blank & 116{,}640 & 12{,}630 & 113.3 & 27.68 & 725 \\
+hotrack & 115{,}200 & 11{,}603 & 40.7 & 10.95 & 732 \\
+\midrule
+\multicolumn{6}{l}{OpenFOAM v2606; one core per run; $\mu$s/cell/step counts every core used} \\
+\bottomrule
+\end{tabular}

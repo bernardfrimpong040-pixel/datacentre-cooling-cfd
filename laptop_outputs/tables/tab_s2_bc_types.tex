@@ -1,0 +1,11 @@
+\begin{tabular}{lllllllll}
+\toprule
+Patch & $\mathbf{U}$ & $p_{rgh}$ & $T$ & $k$ & $\varepsilon$ & $\omega$ & $\nu_t$ & $\alpha_t$ \\
+\midrule
+tiles & flowRateIn & fixedFlux & fixedValue & intensity & mixLength & mixLength & calc & calc \\
+rack fronts & flowRateIn ($-$) & fixedFlux & inletOutlet & inletOutlet & inletOutlet & inletOutlet & calc & calc \\
+rack backs & flowRateIn & fixedFlux & mappedHeat & intensity & mixLength & mixLength & calc & calc \\
+return vents & pressureInOut & prghPressure & inletOutlet & inletOutlet & inletOutlet & inletOutlet & calc & calc \\
+walls$^\ast$ & noSlip & fixedFlux & zeroGrad & wallFn & wallFn & wallFn & Spalding & Jayatilleke \\
+\bottomrule
+\end{tabular}

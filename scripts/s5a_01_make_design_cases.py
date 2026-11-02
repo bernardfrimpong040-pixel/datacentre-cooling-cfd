@@ -152,7 +152,15 @@ def make_case(name, plan, variant, cores=6):
                 else:
                     put("rackSides", face)
             elif axis == "z" and lev == 0:
-                put("tiles" if (i == COLD_COL and j in RACK_ROWS) else "floor", face)
+                # Perforated tiles: by default the whole cold aisle in front of the racks.
+                # Stage 5b moves them with the optional variant entries "tile_cols" and
+                # "tile_rows", and puts some in the hot aisles with "hot_tiles".
+                if i in variant.get("tile_cols", (COLD_COL,)) and j in variant.get("tile_rows", RACK_ROWS):
+                    put("tiles", face)
+                elif (i, j) in variant.get("hot_tiles", ()):
+                    put("tilesHot", face)                     # tiles put in a hot aisle by mistake
+                else:
+                    put("floor", face)
             elif axis == "z" and lev == len(ZS) - 1:
                 if i in VENT_COLS and j in RACK_ROWS:
                     put("returnVentA" if i == VENT_COLS[0] else "returnVentB", face)
@@ -160,7 +168,7 @@ def make_case(name, plan, variant, cores=6):
                     put("ceiling", face)
             else:
                 put("sideWalls", face)
-    open_types = {"tiles", "returnVentA", "returnVentB"}
+    open_types = {"tiles", "tilesHot", "returnVentA", "returnVentB"} - {variant.get("failed_vent")}
     for pname, faces in patches.items():
         ptype = "patch" if (pname in open_types or pname.endswith(("Front", "Back"))) else "wall"
         mesh.add_patch(pname, ptype, faces)
@@ -174,8 +182,10 @@ def make_case(name, plan, variant, cores=6):
     power = {f"{row}{r}": q_rack0 for row in "AB" for r in range(1, 6)}
     power.update(variant.get("power", {}))
     m_rack = {k: m_rack0 * q / q_rack0 for k, q in power.items()}       # same 12 K rise for every rack
-    # Tiles: phi x the BASELINE rack flow (the cooling plant is unchanged by a hot rack)
+    # Tiles: phi x the BASELINE rack flow (the cooling plant is unchanged by a hot rack).
+    # With "hot_tiles" (Stage 5b) the share "hot_tile_share" of it leaves the tiles in the hot aisles.
     m_tiles = phi * m_rack0 * 10
+    hot_share = variant.get("hot_tile_share", 0.0)
     wall = {**b2["rackTops"]}
     bcs = {}
     for pname in patches:
@@ -188,10 +198,13 @@ def make_case(name, plan, variant, cores=6):
                 src["T"]["outletPatch"] = pname.replace("Back", "Front")
                 src["T"]["Q"] = power[row + r]
             bcs[pname] = src
-        elif pname == "tiles":
+        elif pname in ("tiles", "tilesHot"):
             src = json.loads(json.dumps(b2["tiles"]))
-            src["U"]["massFlowRate"] = round(m_tiles, 8)
+            share = hot_share if pname == "tilesHot" else 1.0 - hot_share
+            src["U"]["massFlowRate"] = round(m_tiles * share, 8)
             bcs[pname] = src
+        elif pname == variant.get("failed_vent"):              # a failed cooling unit (Stage 5b):
+            bcs[pname] = wall                                   # its return grille passes no air
         elif pname in b2:
             bcs[pname] = b2[pname]
         else:                                                   # rackInternal, containment
@@ -202,7 +215,8 @@ def make_case(name, plan, variant, cores=6):
     write_all_fields(case, s4.initial_values(), bcs)
     end_time = variant.get("end_time", END_TIME)
     average_from = variant.get("average_from", AVERAGE_FROM)
-    tr = {"end_time": end_time, "write_interval": WRITE_EVERY, "max_co": s4.MAX_CO, "max_dt": 0.1, "dt0": 0.01}
+    write_every = variant.get("write_interval", WRITE_EVERY)
+    tr = {"end_time": end_time, "write_interval": write_every, "max_co": s4.MAX_CO, "max_dt": 0.1, "dt0": 0.01}
     write_case_files(case, max_iter=0, gravity=(0, 0, -s4.G), transient=tr,
                      **s4.physics_kwargs(variant.get("model", "realizableKE")))
     s4.decompose_dict(case)
@@ -212,14 +226,16 @@ def make_case(name, plan, variant, cores=6):
             racks_info[f"{row}{r}"] = {"front": f"rack{row}{r}Front", "back": f"rack{row}{r}Back",
                                        "y": [YS[r + 1], YS[r + 2]], "power_W": power[f"{row}{r}"],
                                        "m_kg_s": m_rack[f"{row}{r}"]}
-    meta = {"stage": "5a", "dim": 3, "model": variant.get("model", "realizableKE"), "h": H,
+    meta = {"stage": variant.get("stage", "5a"), "dim": 3, "model": variant.get("model", "realizableKE"), "h": H,
             "n_cells": mesh.n_cells(), "end_time": end_time, "average_from": average_from,
-            "write_interval": WRITE_EVERY, "video": variant.get("video", False), "cores": cores,
+            "write_interval": write_every, "video": variant.get("video", False), "cores": cores,
             "expected_steps": round(EXPECTED_STEPS * end_time / END_TIME), "rack_height": ROOM["racks"]["height"],
             "supply_C": ROOM["cooling_units"]["supply_temperature_C"], "phi": phi,
             "m_tiles_kg_s": m_tiles, "q_total_W": sum(power.values()), "variant": variant,
-            "racks": racks_info, "vents": ["returnVentA", "returnVentB"], "tiles": ["tiles"],
-            "mean_fields": ["phi", "nut"], "split": "y"}
+            "racks": racks_info,
+            "vents": [v for v in ("returnVentA", "returnVentB") if v != variant.get("failed_vent")],
+            "tiles": ["tiles"] + (["tilesHot"] if "tilesHot" in patches else []),
+            "mean_fields": variant.get("mean_fields", ["phi", "nut"]), "split": "y"}
     _write(case / "case_info.json", json.dumps({"mesh": mesh.spec(), **meta}, indent=2))
     plan.append({"case": name, "cells": mesh.n_cells(), "steps": meta["expected_steps"], "cores": cores})
     return meta

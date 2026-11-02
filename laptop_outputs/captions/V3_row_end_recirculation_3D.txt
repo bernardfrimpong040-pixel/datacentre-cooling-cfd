@@ -1,0 +1,18 @@
+V3: Recirculation round the row ends (3D, plan view)
+====================================================
+
+File: V3_row_end_recirculation_3D.mp4
+Source: our OpenFOAM run s4_3d_h10cm_realizableKE (v2606), 115,200 cells, transient solver buoyantPimpleFoam, realizable k-epsilon model.
+Frames: simulated time 250-500 s, after the room has settled (paper, Section 8).
+
+(1) What we wanted to see
+The path of the air round the ends of the rack rows, seen from above near the top of the racks (the height at which V2 shows the inlets are most at risk).
+
+(2) What we expected and why
+A 2D section assumes infinitely long rows; real rows end. At each row end the cold aisle opens into the room, so we expected cold air to escape sideways from the cold aisle and warm room air to be drawn round the row ends into the end-rack fronts, making the end racks the hottest - the classic 'end-of-row' hot spot that 2D models cannot show.
+
+(3) What we got
+Time-averaged over 250-500 s: the video shows four large slow eddies in the open space beyond the row ends and warm air moving along the room towards the aisle ends. As expected, the end racks (1 and 5 of each row) take in warmer air than the middle racks between 0.2 and 1.4 m (19.21 C against 18.00 C). Less expected, at the top of the racks the centre rack is as warm as the end racks (21.42 C against 21.51 C; racks 2 and 4: 20.42 C), because warm air also sinks into the top of the cold aisle in the middle of the row. The hottest inlet is on rack B1 (21.61 C). Return temperature 28.90 C, RTI = 90.8 %, SHI = 0.063.
+
+Colours: air temperature (blue 18 C supply ... red 31 C exhaust). Arrows: air velocity.
+Made by scripts/s4_03_make_videos.py from frames saved by wsl/s4_collect_frames.py.

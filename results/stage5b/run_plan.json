@@ -1,0 +1,79 @@
+[
+  {
+    "case": "s5b_jet50",
+    "cells": 115200,
+    "steps": 16748,
+    "cores": 6,
+    "est_minutes": 45.72633435897435
+  },
+  {
+    "case": "s5b_jet33",
+    "cells": 115200,
+    "steps": 30372,
+    "cores": 6,
+    "est_minutes": 82.92334769230769
+  },
+  {
+    "case": "s5b_tiles_mid",
+    "cells": 115200,
+    "steps": 22665,
+    "cores": 6,
+    "est_minutes": 61.88126153846152
+  },
+  {
+    "case": "s5b_tiles_hot",
+    "cells": 115200,
+    "steps": 17503,
+    "cores": 6,
+    "est_minutes": 47.78767794871794
+  },
+  {
+    "case": "s5b_sst_base",
+    "cells": 115200,
+    "steps": 13084,
+    "cores": 6,
+    "est_minutes": 35.72267487179487
+  },
+  {
+    "case": "s5b_sst_phi0.9",
+    "cells": 115200,
+    "steps": 5977,
+    "cores": 6,
+    "est_minutes": 16.31874256410256
+  },
+  {
+    "case": "s5b_sst_cac_phi0.9",
+    "cells": 114360,
+    "steps": 25918,
+    "cores": 6,
+    "est_minutes": 70.24680699572649
+  },
+  {
+    "case": "s5b_fail",
+    "cells": 115200,
+    "steps": 3502,
+    "cores": 6,
+    "est_minutes": 9.561357948717946
+  },
+  {
+    "case": "s5b_fail_cac",
+    "cells": 114360,
+    "steps": 16113,
+    "cores": 6,
+    "est_minutes": 43.67184200641025
+  },
+  {
+    "case": "s5b_kuzay_open_lumped_h10cm",
+    "cells": 27172,
+    "steps": 4800,
+    "cores": 2,
+    "est_minutes": 7.091359215686274
+  },
+  {
+    "case": "s5b_kuzay_closed_lumped_h10cm",
+    "cells": 26738,
+    "steps": 4800,
+    "cores": 2,
+    "est_minutes": 6.978093725490195
+  }
+]

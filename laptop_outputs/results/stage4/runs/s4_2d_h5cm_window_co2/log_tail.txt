@@ -1,0 +1,40 @@
+Courant Number mean: 0.46970268 max: 1.991875
+deltaT = 0.044444444
+Time = 599.956
+
+PIMPLE: iteration 1
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0037466117, Final residual = 2.2598887e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0019924616, Final residual = 5.1055169e-09, No Iterations 2
+DILUPBiCGStab:  Solving for h, Initial residual = 0.00032702184, Final residual = 4.3473012e-09, No Iterations 2
+GAMG:  Solving for p_rgh, Initial residual = 0.011667947, Final residual = 5.1456032e-05, No Iterations 3
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 8.1112346e-07, global = -2.4809714e-07, cumulative = -0.00019319024
+GAMG:  Solving for p_rgh, Initial residual = 0.0029801979, Final residual = 7.3083677e-08, No Iterations 9
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 1.1485539e-09, global = -3.5048824e-10, cumulative = -0.00019319059
+DILUPBiCGStab:  Solving for epsilon, Initial residual = 0.0024975075, Final residual = 5.8398516e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.0028122697, Final residual = 7.2159252e-10, No Iterations 3
+ExecutionTime = 370.86 s  ClockTime = 371 s
+
+Courant Number mean: 0.46962195 max: 1.989962
+deltaT = 0.044444444
+Time = 600
+
+PIMPLE: iteration 1
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0037336091, Final residual = 1.0860107e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0019808724, Final residual = 5.0762756e-09, No Iterations 2
+DILUPBiCGStab:  Solving for h, Initial residual = 0.00032688341, Final residual = 6.085147e-10, No Iterations 2
+GAMG:  Solving for p_rgh, Initial residual = 0.01173248, Final residual = 5.1008639e-05, No Iterations 3
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 8.0437194e-07, global = -2.5977244e-07, cumulative = -0.00019345036
+GAMG:  Solving for p_rgh, Initial residual = 0.0029915276, Final residual = 6.7508284e-08, No Iterations 9
+diagonal:  Solving for rho, Initial residual = 0, Final residual = 0, No Iterations 0
+time step continuity errors : sum local = 1.0605273e-09, global = -3.823518e-10, cumulative = -0.00019345074
+DILUPBiCGStab:  Solving for epsilon, Initial residual = 0.002467852, Final residual = 5.6193409e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.0027875624, Final residual = 7.3310641e-10, No Iterations 3
+ExecutionTime = 370.93 s  ClockTime = 371 s
+
+End
+

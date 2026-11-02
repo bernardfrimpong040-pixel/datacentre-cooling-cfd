@@ -1,0 +1,8 @@
+OpenFOAM smoke test (lid-driven cavity, icoFoam, 1 core)
+date                     : 2026-10-30T09:08:53-04:00
+openfoam_version         : v2606
+cells                    : 10000
+time_steps               : 200
+wall_time_s              : 6.292
+microseconds_per_cell_step : 3.146
+final_max_courant_number : 0.480007

@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & Cells & Cores & Time steps & Wall time (min) & $\mu$s/cell/step & Peak MB \\
+\midrule
+door open h5cm realizable $k$--$\varepsilon$ & 177{,}256 & 6 & 15{,}271 & 86.7 & 11.53 & 872 \\
+door closed h5cm realizable $k$--$\varepsilon$ & 175{,}772 & 6 & 16{,}963 & 94.3 & 11.38 & 872 \\
+door open h10cm realizable $k$--$\varepsilon$ & 27{,}172 & 2 & 4{,}772 & 6.6 & 6.07 & 224 \\
+door closed h10cm realizable $k$--$\varepsilon$ & 26{,}738 & 2 & 4{,}663 & 5.7 & 5.51 & 226 \\
+door open h10cm SST & 27{,}172 & 2 & 5{,}336 & 7.4 & 6.15 & 226 \\
+door open h10cm window & 27{,}172 & 2 & 12{,}673 & 18.6 & 6.49 & 226 \\
+\midrule
+\multicolumn{7}{l}{OpenFOAM v2606; $\mu$s/cell/step counts every core used} \\
+\bottomrule
+\end{tabular}

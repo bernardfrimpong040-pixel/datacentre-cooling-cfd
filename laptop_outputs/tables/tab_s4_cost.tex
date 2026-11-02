@@ -1,0 +1,21 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & Cells & Cores & Time steps & Wall time (min) & $\mu$s/cell/step & Peak MB \\
+\midrule
+2d h5cm realizable $k$--$\varepsilon$ & 5{,}280 & 1 & 10{,}900 & 4.8 & 5.04 & 74 \\
+2d h2.5cm realizable $k$--$\varepsilon$ & 21{,}120 & 1 & 25{,}037 & 38.1 & 4.32 & 107 \\
+2d h1.25cm realizable $k$--$\varepsilon$ & 84{,}480 & 4 & 55{,}739 & 88.5 & 4.51 & 477 \\
+2d h2.5cm SST & 21{,}120 & 1 & 19{,}706 & 29.5 & 4.25 & 106 \\
+2d h2.5cm $k$--$\varepsilon$ & 21{,}120 & 1 & 19{,}663 & 21.8 & 3.15 & 105 \\
+2d h2.5cm buoyant $k$--$\varepsilon$ & 21{,}120 & 1 & 19{,}675 & 24.5 & 3.54 & 105 \\
+3d h10cm realizable $k$--$\varepsilon$ & 115{,}200 & 6 & 6{,}070 & 11.9 & 6.14 & 729 \\
+2d h2.5cm turbHigh & 21{,}120 & 1 & 19{,}708 & 29.4 & 4.24 & 106 \\
+2d h2.5cm turbLow & 21{,}120 & 1 & 35{,}138 & 50.9 & 4.11 & 106 \\
+2d h5cm window co1 & 5{,}280 & 1 & 26{,}055 & 11.3 & 4.94 & 74 \\
+2d h5cm window co2 & 5{,}280 & 1 & 13{,}083 & 6.2 & 5.40 & 74 \\
+\midrule
+\multicolumn{7}{l}{3D speed-up test (10 s): 1 core 70 s, 2 cores 41 s, 4 cores 25 s, 6 cores 21 s, 8 cores 22 s} \\
+\midrule
+\multicolumn{7}{l}{OpenFOAM v2606; $\mu$s/cell/step counts every core used} \\
+\bottomrule
+\end{tabular}

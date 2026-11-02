@@ -1,0 +1,23 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Case & Cells & Iterations & Time (s) & $\mu$s/cell/it & Peak MB \\
+\midrule
+bfs\_kEpsilon\_medium & 21{,}750 & 4{,}913 & 173 & 1.62 & 75 \\
+bfs\_kOmegaSST\_medium & 21{,}750 & 5{,}204 & 199 & 1.76 & 78 \\
+bfs\_realizableKE\_coarse & 9{,}700 & 2{,}482 & 38 & 1.60 & 57 \\
+bfs\_realizableKE\_fine & 49{,}050 & 7{,}831 & 728 & 1.89 & 115 \\
+bfs\_realizableKE\_medium & 21{,}750 & 4{,}267 & 160 & 1.72 & 75 \\
+cavity\_Re1000\_n128 & 16{,}384 & 17{,}808 & 677 & 2.32 & 64 \\
+cavity\_Re1000\_n32 & 1{,}024 & 3{,}240 & 6 & 1.84 & 43 \\
+cavity\_Re1000\_n64 & 4{,}096 & 7{,}518 & 59 & 1.90 & 48 \\
+cavity\_Re100\_n64 & 4{,}096 & 6{,}614 & 42 & 1.57 & 48 \\
+heated\_Ra1e4\_n64 & 4{,}096 & 9{,}119 & 78 & 2.09 & 47 \\
+heated\_Ra1e5\_n128 & 16{,}384 & 25{,}897 & 1118 & 2.64 & 64 \\
+heated\_Ra1e5\_n32 & 1{,}024 & 2{,}462 & 5 & 2.02 & 43 \\
+heated\_Ra1e5\_n64 & 4{,}096 & 8{,}143 & 69 & 2.06 & 47 \\
+heated\_Ra1e5\_n64\_boussinesq & 4{,}096 & 8{,}142 & 70 & 2.09 & 48 \\
+heated\_Ra1e6\_n128 & 16{,}384 & 19{,}961 & 802 & 2.45 & 64 \\
+\midrule
+\multicolumn{6}{l}{OpenFOAM v1912; several runs at a time, one core each} \\
+\bottomrule
+\end{tabular}

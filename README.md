@@ -20,9 +20,9 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 | 3 | Validation benchmarks (lid-driven cavity, heated square cavity, turbulent backward-facing step) | done |
 | 4 | Baseline 2D and 3D room, first videos | done |
 | 4b | Comparison with a measured data centre (Kuzay et al. 2022 open dataset), video V4 | done |
-| 5a | Design study, part 1: airflow ratio, containment, blanking panels, a hot rack; tracer-measured recirculation and bypass; videos V5-V6 | **done (this release)** |
-| 5b | Design study, part 2: tile layout and jets, cooling-unit failure (V7), second turbulence model | next |
-| 6 | Surrogate / reduced-order model, sensitivity and uncertainty | |
+| 5a | Design study, part 1: airflow ratio, containment, blanking panels, a hot rack; tracer-measured recirculation and bypass; videos V5-V6 | done |
+| 5b | Design study, part 2: tile layouts and jets, cooling-unit failure (transient, video V7), three cases with the SST model, lumped racks in the measured room | **done (this release)** |
+| 6 | Surrogate / reduced-order model, sensitivity and uncertainty | next |
 | 7 | Discussion, journal template, reference check, cover letter, summary PDF | |
 
 ---
@@ -74,7 +74,11 @@ datacentre-cooling-cfd/
 │   ├── s5a_01_make_design_cases.py    writes the 11 design-study cases, prints their run times
 │   ├── s5a_02_tracer.py               recirculation and bypass measured with a tracer on the averaged flow
 │   ├── s5a_03_analyse_design.py       metrics, checks, repeatability; figures and tables
-│   └── s5a_04_make_videos.py          videos V5 (containment) and V6 (blanking panels) with captions
+│   ├── s5a_04_make_videos.py          videos V5 (containment) and V6 (blanking panels) with captions
+│   ├── s5b_01_make_cases.py           writes the 11 Stage 5b cases (tiles, SST, failure, lumped racks)
+│   ├── s5b_02_tracer.py               the Stage 5a tracer for the steady Stage 5b room cases
+│   ├── s5b_03_analyse.py              tiles, SST, failure time series, lumped racks; figures and tables
+│   └── s5b_04_make_video.py           video V7 (cooling-unit failure) with caption
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
 │   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
@@ -86,6 +90,8 @@ datacentre-cooling-cfd/
 │   ├── s4_speedup.sh                  times the 3D room on 1, 2, 4, 6, 8 cores
 │   ├── s4b_run_kuzay_cases.sh         runs the 6 Stage 4b cases, 2 at a time
 │   ├── s5a_run_design_cases.sh        runs the 11 Stage 5a cases, 2 at a time
+│   ├── s5b_run_cases.sh               runs the 11 Stage 5b cases (failure cases last, from Stage 5a end states)
+│   ├── s5b_start_from_run.py          copies the final fields of a Stage 5a run into a failure case
 │   └── s4_collect_frames.py           runs beside the solver: keeps T, U every 0.5-2 s, deletes the rest
 ├── checks/
 │   ├── check_stage1.py                8 automatic checks (+ --demo-broken)
@@ -94,18 +100,21 @@ datacentre-cooling-cfd/
 │   ├── check_stage4.py                8 more checks (+ --demo-broken)
 │   ├── check_stage4b.py               8 more checks (+ --demo-broken)
 │   ├── check_stage5a.py               8 more checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage5a/)
+│   ├── check_stage5b.py               8 more checks (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage5b/)
 ├── cases/
 │   ├── s2_rack_bc_test/               OpenFOAM input files written by s2_04
 │   ├── s3_*/                          the 15 benchmark cases written by s3_01
 │   ├── s4_*/                          the 12 room cases written by s4_01
 │   ├── s4b_*/                         the 6 cases of the measured room written by s4b_03
-│   └── s5a_*/                         the 11 design-study cases written by s5a_01
+│   ├── s5a_*/                         the 11 design-study cases written by s5a_01
+│   └── s5b_*/                         the 11 Stage 5b cases written by s5b_01
 ├── results/stage1/, stage2/, stage3/  JSON outputs, figures and test results
 │   ├── stage3/runs/<case>/            final fields + run_stats.txt of each benchmark run
 │   ├── stage4/runs/<case>/frames/     saved time frames of each room run (large; not in git)
 │   ├── stage4b/runs/<case>/frames/    the same for the measured room
-│   └── stage5a/runs/<case>/           frames, window averages of phi and nut, OpenFOAM mesh copy; tracer/ results
+│   ├── stage5a/runs/<case>/           frames, window averages of phi and nut, OpenFOAM mesh copy; tracer/ results
+│   └── stage5b/runs/<case>/           the same for Stage 5b (failure runs: one frame per second, no averages)
 ├── notes/                     development notes (evidence for statements in the paper; stage4b: expectations written before the runs)
 ├── supplementary/videos/      V1-V6: MP4 videos + caption files (what we wanted / expected / got)
 └── paper/                     LaTeX (NOT pushed to GitHub)
@@ -225,9 +234,50 @@ version from paraview.org. OpenFOAM cases live inside Ubuntu at
 empty `case.foam` file in each case folder. Keep cases on the Linux side (not
 on C:), which is also much faster for OpenFOAM.
 
+## What each Stage 5b script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s5b_01_make_cases.py` | Writes the 11 Stage 5b cases: tile strips 0.6 m and 0.4 m wide (faster jets), tiles at racks 2-4 only, 20 % of the tiles in the hot aisles; baseline, phi 0.9 and cold-aisle containment at phi 0.9 with the k-omega SST model; failure of one of the two cooling units in the open room and with cold-aisle containment (300 s); the measured room of Stage 4b with lumped racks. **Prints the estimated run time of every case.** | ~5 s |
+| `wsl/s5b_run_cases.sh` | Runs the steady cases 2 at a time, then the two failure cases: each starts from the final fields of a Stage 5a run (`s5a_base`, `s5a_cac`, still in `~/dc_cfd_runs` from Stage 5a), copied in by `wsl/s5b_start_from_run.py`. | **about 3.5-4.5 hours** (`s5b_01` prints each case; four cases run to 1000 s and two to 1500 s because they settle slowly, and fast air from the tile strips and through the door gaps of the containment failure case forces small time steps) |
+| `scripts/s5b_02_tracer.py` | The Stage 5a tracer for the 7 steady room cases. | ~10-15 min |
+| `scripts/s5b_03_analyse.py` | Steady cases with the Stage 5a analysis and comparison with the Stage 5a runs; failure runs frame by frame (time to pass 27 C and 32 C); lumped racks against the measurements and the Stage 4b runs; 5 figures, 3 LaTeX tables, `results/stage5b/stage5b_summary.json`. | ~2-4 min |
+| `scripts/s5b_04_make_video.py` | Video V7 (cooling-unit failure, open room vs cold-aisle containment) with caption file. | ~3-5 min |
+| `checks/check_stage5b.py` | 8 checks, all must PASS (C8 also re-runs Stage 5a checks C1 and C8). With `--demo-broken` each must FAIL with the expected message. | ~30 s |
+
 ---
 
 ## Full command list (Windows PowerShell or Command Prompt)
+
+Stage 5b (after Stage 5a, and Stage 4b for the lumped-rack comparison, have been run on this laptop):
+
+```
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.venv\Scripts\activate
+python scripts\s5b_01_make_cases.py
+wsl -d Ubuntu-24.04 bash wsl/s5b_run_cases.sh
+python scripts\s5b_02_tracer.py
+python scripts\s5b_03_analyse.py
+python scripts\s5b_04_make_video.py
+python checks\check_stage5b.py
+python checks\check_stage5b.py --demo-broken
+cd paper
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+cd ..
+git add .
+git commit -m "Stage 5b: design study part 2 (tile layouts and jets, cooling-unit failure, SST repeats, lumped racks), video V7"
+git push
+```
+
+* The failure cases restart from the end of your Stage 5a runs `s5a_base` and `s5a_cac`, which stay in
+  `~/dc_cfd_runs` inside Ubuntu after Stage 5a. If you have deleted them, the script says so; run them again
+  with `wsl -d Ubuntu-24.04 bash wsl/s4_run_room.sh cases/s5a_base` (and `cases/s5a_cac`) and then repeat the
+  `s5b_run_cases.sh` line.
+* The `wsl ... s5b_run_cases.sh` line takes **about 3.5-4.5 hours**. Keep the laptop plugged in and awake.
+* The frames of Stage 5b (about 3 GB) are not pushed to GitHub; make sure about 4 GB of disk is free.
 
 Stage 5a (after Stage 4 has been run on this laptop; Stage 4b can run before or after):
 
@@ -499,6 +549,20 @@ a room that does not add up, a fake citation, an unstable run, ...).
 * C6 the repeated baseline matches your Stage 4 3D room to 0.5 K RMS
 * C7 the cell order of our mesher equals OpenFOAM's (containment and blanking-gap meshes)
 * C8 figures, tables, videos V5 and V6 with full captions, references; Stage 4b checks C1 and C8 still pass
+
+### Stage 5b checks
+
+`python checks\check_stage5b.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 tile flows (and the 80/20 split) and tile areas as stated, 12 K rise, failed unit closed at phi 0.55, lumped racks carry their servers' power and airflow, cell counts match
+* C2 all 11 runs reached their end time with OpenFOAM v26xx, every frame saved, window averages for the steady room cases
+* C3 the steady room cases settled: halves of each window within 0.15 K, or within twice the standard error of their difference (estimated around a straight-line fit, so a drift is caught)
+  (on the development machine C3 FAILED for one case, `s5b_sst_cac_phi0.9`, by 0.003 K at 1500 s; the paper, Section 11.2, explains why the case is kept. Your laptop runs give slightly different numbers, so C3 may pass or fail there; send me the output either way)
+* C4 conservation in the steady cases; in the failure cases the tiles deliver half the baseline airflow and the grilles match it at the end
+* C5 the tracer of the steady room cases is bounded, conserved and obeys the bypass identity
+* C6 each failure run starts from the end state of its Stage 5a run
+* C7 the cell order of our mesher equals OpenFOAM's (tile-strip mesh, containment failure case)
+* C8 figures, tables, video V7 with a full caption, references; Stage 5a checks C1 and C8 still pass
 
 ## Target journal (free route, no fees)
 

@@ -1,0 +1,89 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101325.0;
+
+boundaryField
+{
+    rack1u1Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack1u1Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u1Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack2u1Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u1Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack3u1Back
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u1Front
+    {
+        type           fixedFluxPressure;
+    }
+    rack4u1Back
+    {
+        type           fixedFluxPressure;
+    }
+    coolerSupply
+    {
+        type           fixedFluxPressure;
+    }
+    coolerReturn
+    {
+        type           fixedValue;
+        value          uniform 101325.0;
+    }
+    floor
+    {
+        type           fixedFluxPressure;
+    }
+    cabinets
+    {
+        type           fixedFluxPressure;
+    }
+    walls
+    {
+        type           fixedFluxPressure;
+    }
+    rackFaces
+    {
+        type           fixedFluxPressure;
+    }
+    door
+    {
+        type           fixedFluxPressure;
+    }
+    rowEndPost
+    {
+        type           fixedFluxPressure;
+    }
+    ceiling
+    {
+        type           fixedFluxPressure;
+    }
+    rackTops
+    {
+        type           fixedFluxPressure;
+    }
+}

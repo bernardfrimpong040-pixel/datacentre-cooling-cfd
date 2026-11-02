@@ -1,0 +1,14 @@
+BROKEN INPUT (check C8): section (3) removed
+V7: Failure of one of the two cooling units
+===========================================
+
+File: V7_cooling_unit_failure.mp4
+Source: our OpenFOAM runs s5b_fail, s5b_fail_cac (v1912), 10 cm cells (115,200, 114,360 cells), buoyantPimpleFoam, realizable k-epsilon.
+Frames: one every 1 s of simulated time from t = 1 s after the failure to 300 s, the same time in both panels. At t = 0 each room is the settled Stage 5a run it starts from (s5a_base, s5a_cac at 500 s). The colour scale runs from 18 to 44 C, which covers every cell of both rooms in every frame.
+
+(1) What we wanted to see
+How fast, and where, the rack inlets heat up when one of the two cooling units stops: the tiles then deliver half the air (airflow ratio 1.10 -> 0.55) and that unit's return grille (above hot aisle B) passes no air. Open room (left) against cold-aisle containment (right).
+
+(2) What we expected and why
+Written before the runs. With phi = 0.55 at least 45 % of the air entering the racks must be exhaust. In a well-mixed room the inlets would settle near 18 + 12 x 0.45 / 0.55 = 27.8 C and the return near 18 + 50 kW / (2.28 kg/s x 1005) = 39.8 C, approached over the room's air-change time of about 70 s. We expected the first band to pass 27 C within about 30 s at the top of an end rack, and 32 C within one to two minutes; the exhaust of row B to cross over the cold aisle towards the working grille; and, with containment, the first band to pass 27 C later but all inlets to be more alike.
+

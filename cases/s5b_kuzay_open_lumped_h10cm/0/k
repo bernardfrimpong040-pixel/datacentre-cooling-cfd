@@ -1,0 +1,111 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.01638282;
+
+boundaryField
+{
+    rack1u1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rack1u1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rack2u1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rack2u1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rack3u1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rack3u1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    rack4u1Front
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    rack4u1Back
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    coolerSupply
+    {
+        type           turbulentIntensityKineticEnergyInlet;
+        intensity      0.1;
+        value          uniform 0.01638282;
+    }
+    coolerReturn
+    {
+        type           inletOutlet;
+        inletValue     uniform 0.01638281682470286;
+        value          uniform 0.01638282;
+    }
+    floor
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    cabinets
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    walls
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rackFaces
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rowEndPost
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    ceiling
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+    rackTops
+    {
+        type           kqRWallFunction;
+        value          uniform 0.01638282;
+    }
+}

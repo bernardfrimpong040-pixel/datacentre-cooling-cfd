@@ -1,0 +1,12 @@
+status : ok
+expected_frames : 126
+openfoam_version : v2606
+cores : 1
+wall_time_s : 7861.3
+time_steps : 13084
+simulated_time_s : 1000
+reached_end_time : yes
+frames_saved : 126
+peak_memory_MB : 270.8
+cells_blockMesh : 115200
+note : continued from its 500 s (and, for 1500 s cases, 1000 s) fields on the development machine, in parts; wall time and steps are the sums of all parts

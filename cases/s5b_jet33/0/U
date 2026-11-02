@@ -1,0 +1,193 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    sideWalls
+    {
+        type           noSlip;
+    }
+    floor
+    {
+        type           noSlip;
+    }
+    rackSides
+    {
+        type           noSlip;
+    }
+    rackA1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    tiles
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   4.56053068;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA2Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA2Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB2Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB2Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA3Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA3Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB3Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB3Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA4Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA4Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB4Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB4Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA5Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackA5Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB5Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.4145937;
+        rhoInlet       1.2122;
+        value          uniform (0 0 0);
+    }
+    rackB5Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.4145937;
+        rhoInlet       1.1642;
+        value          uniform (0 0 0);
+    }
+    rackTops
+    {
+        type           noSlip;
+    }
+    ceiling
+    {
+        type           noSlip;
+    }
+    returnVentA
+    {
+        type           pressureInletOutletVelocity;
+        value          uniform (0 0 0);
+    }
+    returnVentB
+    {
+        type           pressureInletOutletVelocity;
+        value          uniform (0 0 0);
+    }
+}

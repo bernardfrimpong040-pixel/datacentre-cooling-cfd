@@ -1,0 +1,116 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    rack1u1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.00929947;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack1u1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.00929947;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack2u1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.05735676;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack2u1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.05735676;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack3u1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.18262967;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack3u1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.18262967;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack4u1Front
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   -0.07019603;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    rack4u1Back
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.07019603;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    coolerSupply
+    {
+        type           flowRateInletVelocity;
+        massFlowRate   0.9743873;
+        rhoInlet       1.1999;
+        value          uniform (0 0 0);
+    }
+    coolerReturn
+    {
+        type           pressureInletOutletVelocity;
+        value          uniform (0 0 0);
+    }
+    floor
+    {
+        type           noSlip;
+    }
+    cabinets
+    {
+        type           noSlip;
+    }
+    walls
+    {
+        type           noSlip;
+    }
+    rackFaces
+    {
+        type           noSlip;
+    }
+    door
+    {
+        type           noSlip;
+    }
+    rowEndPost
+    {
+        type           noSlip;
+    }
+    ceiling
+    {
+        type           noSlip;
+    }
+    rackTops
+    {
+        type           noSlip;
+    }
+}

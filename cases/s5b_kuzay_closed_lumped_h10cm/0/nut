@@ -1,0 +1,106 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    rack1u1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack1u1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack2u1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack3u1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u1Front
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    rack4u1Back
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    coolerSupply
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    coolerReturn
+    {
+        type           calculated;
+        value          uniform 0;
+    }
+    floor
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    cabinets
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    walls
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rackFaces
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    door
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rowEndPost
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    ceiling
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+    rackTops
+    {
+        type           nutUSpaldingWallFunction;
+        value          uniform 0;
+    }
+}

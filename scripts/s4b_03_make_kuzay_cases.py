@@ -194,8 +194,21 @@ def solid_blocks(design):
     return solid
 
 
+def lump(svs):
+    """Stage 5b: one 'server' per rack over all 42 slots, with the rack's total
+    power and airflow. Its exhaust leaves evenly over the whole rack back, as if
+    the air of all its servers mixed in the space behind them before leaving."""
+    out = []
+    for rack in sorted({sv["rack"] for sv in svs}):
+        mine = [sv for sv in svs if sv["rack"] == rack]
+        out.append({"rack": rack, "first": 1, "height": 42, "model": "lumped rack",
+                    "power_W": sum(sv["power_W"] for sv in mine),
+                    "flow_m3_s": sum(sv["flow_m3_s"] for sv in mine)})
+    return out
+
+
 def make_case(design, h, model, plan, name=None, end_time=END_TIME, average_from=AVERAGE_FROM,
-              cores=6, video=False):
+              cores=6, video=False, lumped=False, stage="4b"):
     nx, ny, nz = cell_counts(h)
     solid = solid_blocks(design)
     active = [(i, j, k) for k in range(len(ZS) - 1) for j in range(len(YS) - 1) for i in range(len(XS) - 1)
@@ -206,6 +219,8 @@ def make_case(design, h, model, plan, name=None, end_time=END_TIME, average_from
 
     # Which server (if any) owns rack column i, layer k
     svs = servers(design)
+    if lumped:                                            # Stage 5b: one lumped "server" per rack
+        svs = lump(svs)
     owner = {}
     for sv in svs:
         sv["name"] = f"rack{sv['rack']}u{sv['first']}"
@@ -332,7 +347,7 @@ def make_case(design, h, model, plan, name=None, end_time=END_TIME, average_from
            "numberOfSubdomains 1;\nmethod          simple;\n"
            "simpleCoeffs\n{\n    n               (1 1 1);\n    delta           0.001;\n}\n")
     key = "window" if end_time > END_TIME else tag
-    meta = {"stage": "4b", "dim": 3, "design": design, "model": model, "h": h, "n_cells": mesh.n_cells(),
+    meta = {"stage": stage, **({"lumped": True} if lumped else {}), "dim": 3, "design": design, "model": model, "h": h, "n_cells": mesh.n_cells(),
             "end_time": end_time, "average_from": average_from, "write_interval": WRITE_EVERY,
             "max_co": MAX_CO, "video": video, "cores": cores, "expected_steps": EXPECTED_STEPS[key],
             "rack_height": slot_z(43), "supply_C": t_sup - KELVIN, "m_cooler_kg_s": m_cooler,

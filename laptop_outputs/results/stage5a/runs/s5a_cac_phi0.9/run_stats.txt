@@ -1,0 +1,11 @@
+status : ok
+expected_frames : 126
+openfoam_version : v2606
+cores : 6
+wall_time_s : 1622.5
+time_steps : 7421
+simulated_time_s : 500
+reached_end_time : yes
+frames_saved : 126
+peak_memory_MB : 728.4
+cells_blockMesh : 114360

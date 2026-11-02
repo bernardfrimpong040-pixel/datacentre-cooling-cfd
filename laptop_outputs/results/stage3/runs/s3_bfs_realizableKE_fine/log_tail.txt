@@ -1,0 +1,40 @@
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.202527737e-07, Final residual = 8.953247356e-10, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1.001809998e-06, Final residual = 3.18572533e-09, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 9.87897479e-07, Final residual = 2.105042183e-09, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 2.302145098e-07, Final residual = 8.676498762e-09, No Iterations 4
+time step continuity errors : sum local = 1.306920668e-08, global = -1.671465986e-09, cumulative = -0.00213054282
+rho min/max : 1.158907693 1.161546283
+DILUPBiCGStab:  Solving for epsilon, Initial residual = 1.905825857e-07, Final residual = 1.633468029e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.51735661e-07, Final residual = 4.399846739e-09, No Iterations 1
+ExecutionTime = 727.77 s  ClockTime = 729 s
+
+Time = 7830
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.198085029e-07, Final residual = 8.943890391e-10, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1.000726954e-06, Final residual = 3.182241131e-09, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 9.868967736e-07, Final residual = 2.103028114e-09, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 2.336181832e-07, Final residual = 7.387277303e-09, No Iterations 5
+time step continuity errors : sum local = 1.113967895e-08, global = -1.633542795e-09, cumulative = -0.002130544453
+rho min/max : 1.158907695 1.161546282
+DILUPBiCGStab:  Solving for epsilon, Initial residual = 1.903807264e-07, Final residual = 1.631740379e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.511493287e-07, Final residual = 4.395201209e-09, No Iterations 1
+ExecutionTime = 727.86 s  ClockTime = 729 s
+
+Time = 7831
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.193769348e-07, Final residual = 8.935167487e-10, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 9.997274599e-07, Final residual = 3.17907596e-09, No Iterations 1
+DILUPBiCGStab:  Solving for h, Initial residual = 9.858964675e-07, Final residual = 2.101011141e-09, No Iterations 1
+GAMG:  Solving for p_rgh, Initial residual = 2.318153226e-07, Final residual = 7.156747202e-09, No Iterations 5
+time step continuity errors : sum local = 1.077899004e-08, global = -1.544735807e-09, cumulative = -0.002130545998
+rho min/max : 1.158907696 1.161546282
+DILUPBiCGStab:  Solving for epsilon, Initial residual = 1.901789168e-07, Final residual = 1.630007081e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.50563531e-07, Final residual = 4.390556419e-09, No Iterations 1
+ExecutionTime = 727.94 s  ClockTime = 729 s
+
+
+SIMPLE solution converged in 7831 iterations
+
+End
+
