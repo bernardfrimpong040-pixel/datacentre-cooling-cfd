@@ -1,4 +1,7 @@
-# Hot spots and wasted air: CFD of airflow management in a data-centre server room
+# Hot Spots and Wasted Air: Tracer-Based CFD of Recirculation and Bypass in a Raised-Floor Data Center
+
+This is the title of the paper (`paper/journal/jep_manuscript_v2.tex`), of its Supplementary Document
+(`paper/main.tex`) and of the plain-language guides (`paper/journal/plain_guide.tex`, `plain_language_summary.tex`).
 
 An open, reproducible OpenFOAM + Python study of airflow and cooling in a
 raised-floor data-centre room: hot-air recirculation, cold-air bypass, the
@@ -22,8 +25,8 @@ Author: Bernard Frimpong (M.S. Applied Mathematics, University of Akron).
 | 4b | Comparison with a measured data centre (Kuzay et al. 2022 open dataset), video V4 | done |
 | 5a | Design study, part 1: airflow ratio, containment, blanking panels, a hot rack; tracer-measured recirculation and bypass; videos V5-V6 | done |
 | 5b | Design study, part 2: tile layouts and jets, cooling-unit failure (transient, video V7), three cases with the SST model, lumped racks in the measured room | done |
-| 6 | Fast model of the rack inlets from the CFD's averaged flows, sensitivity (Sobol') and uncertainty; laptop results of Stages 4-5a in the paper, compared with the development machine | **done (this release)** |
-| 7 | Discussion, journal template, reference check, cover letter, summary PDF | |
+| 6 | Fast model of the rack inlets from the CFD's averaged flows, sensitivity (Sobol') and uncertainty; laptop results of Stages 4-5a in the paper, compared with the development machine | done |
+| 7 | Gap statement re-checked, every DOI re-checked, discussion; manuscript for the ASME Journal of Electronic Packaging (asmejour class, numbers written from the results), cover letter, TIFF figures | **done (this release)** |
 
 ---
 
@@ -82,7 +85,9 @@ datacentre-cooling-cfd/
 │   ├── s5b_05_compare_machines.py     your results against the development machine's (table tab_repro)
 │   ├── s6_01_influence.py             one tracer per rack: the influence tables of every steady case
 │   ├── s6_02_surrogate.py             the fast model; reproduction, leave-one-out and hot-rack tests
-│   └── s6_03_uncertainty.py           Sobol' indices and the chance of an inlet above 27 C
+│   ├── s6_03_uncertainty.py           Sobol' indices and the chance of an inlet above 27 C
+│   ├── s7_01_journal_numbers.py       every number of the journal manuscript, written from the results
+│   └── s7_02_export_figures.py        the manuscript's figures as TIFF (ASME production format)
 ├── wsl/                       run these INSIDE Ubuntu (WSL)
 │   ├── install_openfoam.sh            installs OpenFOAM (ESI v2606)
 │   ├── s1_openfoam_smoke_test.sh      cavity test, measures laptop speed
@@ -106,7 +111,8 @@ datacentre-cooling-cfd/
 │   ├── check_stage5a.py               8 more checks (+ --demo-broken)
 │   ├── check_stage5b.py               8 more checks (+ --demo-broken)
 │   ├── check_stage6.py                8 more checks (+ --demo-broken)
-│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage6/)
+│   ├── check_stage7.py                8 more checks on the manuscript (+ --demo-broken)
+│   └── broken_inputs/                 deliberately broken files (stage2/ ... stage7/)
 ├── cases/
 │   ├── s2_rack_bc_test/               OpenFOAM input files written by s2_04
 │   ├── s3_*/                          the 15 benchmark cases written by s3_01
@@ -123,9 +129,15 @@ datacentre-cooling-cfd/
 ├── notes/                     development notes (evidence for statements in the paper; stage4b: expectations written before the runs)
 ├── supplementary/videos/      V1-V6: MP4 videos + caption files (what we wanted / expected / got)
 └── paper/                     LaTeX (NOT pushed to GitHub)
-    ├── main.tex, references.bib, reference_check_log.md
+    ├── main.tex, references.bib, reference_check_log.md   the Supplementary Document (technical appendix of the paper)
     ├── figures/  tables/      written by the scripts
-    └── main.pdf
+    ├── main.pdf
+    └── journal/               the submission to the ASME Journal of Electronic Packaging
+        ├── jep_manuscript_v2.tex  manuscript TO SUBMIT (asmejour class, line numbers); every result is a \n... command
+        ├── jep_manuscript.tex     version 1 (also says which computer produced which results)
+        ├── numbers.tex, tab_j_*.tex   written by scripts/s7_01_journal_numbers.py -- never edit by hand
+        ├── cover_letter_v2.tex    cover letter for version 2 (cover_letter.tex goes with version 1)
+        └── figures_tiff/          written by scripts/s7_02_export_figures.py
 ```
 
 ---
@@ -262,13 +274,27 @@ on C:), which is also much faster for OpenFOAM.
 
 ---
 
+## What each Stage 7 script does (and how long it takes)
+
+| Script | What it does | Run time |
+|---|---|---|
+| `scripts/s7_01_journal_numbers.py` | Reads the results of Stages 3-6 and the machine comparison and writes `paper/journal/numbers.tex` (113 numbers, e.g. `\nBaseHot`), the manuscript tables `tab_j_design.tex` and `tab_j_validation.tex`, and `results/stage7/journal_numbers.json`. Run it AFTER Stages 5b and 6, so the manuscript shows your laptop's results. | ~1 s |
+| `scripts/s7_02_export_figures.py` | The nine manuscript figures as `Fig1.tif` ... `Fig9.tif` (LZW, 300 dpi tag) in `paper/journal/figures_tiff/`, for ASME production. | ~2 s |
+| `checks/check_stage7.py` | 8 checks on the manuscript, all must PASS; compile the three documents first (C4 reads their logs). With `--demo-broken` each must FAIL. | ~30 s |
+
+The LaTeX class `asmejour` (ASME's journal preprint class, on CTAN) is installed by MiKTeX automatically the
+first time `pdflatex jep_manuscript` runs (answer "Install" if MiKTeX asks). The manuscript reads the section
+numbers of the Supplementary Document from `paper/main.aux`, so compile `paper/main.tex` first.
+
+---
+
 ## Full command list (Windows PowerShell or Command Prompt)
 
-Stage 6, and the two things left from your Stage 5a results (do these first):
+Stages 6 and 7, and the two things left from your Stage 5a results (do these first):
 
 1. Your Stage 5a baseline failed check C3 (its room mean was still falling at 500 s), so `s5a_base` is now a
    1000 s case. Re-run it alone (about 25 min), then redo the Stage 5a analysis.
-2. Run Stage 5b (next block below), then Stage 6.
+2. Run Stage 5b (block further below), then Stage 6, then Stage 7.
 
 ```
 cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
@@ -298,6 +324,33 @@ pdflatex main
 cd ..
 git add .
 git commit -m "Stage 6: fast model of the rack inlets, Sobol' sensitivity and uncertainty; laptop results in the paper"
+git push
+```
+
+then Stage 7 (after Stage 6; the documents must be compiled before the check):
+
+```
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.venv\Scripts\activate
+pip install -r requirements.txt
+python scripts\s7_01_journal_numbers.py
+python scripts\s7_02_export_figures.py
+cd paper
+pdflatex main
+bibtex main
+pdflatex main
+pdflatex main
+cd journal
+pdflatex jep_manuscript_v2
+bibtex jep_manuscript_v2
+pdflatex jep_manuscript_v2
+pdflatex jep_manuscript_v2
+pdflatex cover_letter_v2
+cd ..\..
+python checks\check_stage7.py
+python checks\check_stage7.py --demo-broken
+git add .
+git commit -m "Stage 7: discussion, references re-checked, JEP manuscript and cover letter"
 git push
 ```
 
@@ -632,14 +685,71 @@ a room that does not add up, a fake citation, an unstable run, ...).
 * C7 the fast model's solution equals the step-by-step sum of exhaust passing from rack to rack
 * C8 figures, tables, references; Stage 5b checks C1 and C8 still pass
 
+### Stage 7 checks
+
+Compile `paper/main.tex`, `paper/journal/jep_manuscript_v2.tex` and `paper/journal/cover_letter_v2.tex` first (the checks use version 2 when it exists).
+`python checks\check_stage7.py` must end with `ALL 8 CHECKS PASSED`:
+
+* C1 `numbers.tex` and both manuscript tables are what `s7_01` makes from the results now
+* C2 every number command is defined and no result is typed by hand
+* C3 abstract at most 250 words; the paper at most 12,000 words (ASME's counting of figures and tables)
+* C4 the three documents compiled with no errors, undefined references (also into the report) or overfull lines
+* C5 every cited reference verified, with a DOI unless the reason none exists is listed
+* C6 every figure exists and prints at 300 dpi at its journal width
+* C7 asmejour with line numbers; ASME's required parts in ASME's order
+* C8 the cover letter names the journal and the exact title; Stage 6 checks C1 and C8 still pass
+
+C2 also fails if version 2's statement "every result comes from one complete run of the workflow, which the
+author ran in full" is not true, i.e. if any run in `results/` was made with OpenFOAM v1912 (the development
+machine) instead of your v2606.
+
 ## Target journal (free route, no fees)
 
-* **Primary:** Applied Thermal Engineering (Elsevier) — subscription route has
-  no publication charge; accepts supplementary MP4 video; elsarticle LaTeX.
-* **Backup 1:** ASME Journal of Electronic Packaging — no fees for a standard
-  paper; recent data-centre thermal-management special issues; accepts video.
-* **Backup 2:** Energy and Buildings (Elsevier) — scope names data centres;
-  prefers work linked to measurements, so our published-data comparison matters.
+* **Chosen: Applied Thermal Engineering (Elsevier).** No charge on the standard (subscription) route; open
+  access is optional and paid. Elsevier allows AI assistance when it is declared: the use in the research is
+  described in the Methods ("Use of AI tools in the research") and the writing use in the "Declaration of
+  generative AI and AI-assisted technologies in the writing process", directly above the references.
+  Files: `paper/journal/ate_manuscript.tex` (elsarticle class), `ate_highlights.tex`, `ate_cover_letter.tex`;
+  checks: `checks/check_ate.py`; upload set: `scripts/s7_03_ate_bundle.py`.
+* **Not used: ASME Journal of Electronic Packaging.** ASME's AI Position Statement prohibits generative AI in
+  the creation of content for journal submissions and asks authors to confirm that AI was not used, which this
+  project cannot confirm. The ASME files (`jep_manuscript*.tex`, `cover_letter*.tex`, `check_stage7.py`
+  checks C3, C7, C8) are kept for the record.
+
+### Submitting to Applied Thermal Engineering (Windows PowerShell, from the project folder)
+
+```powershell
+cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
+.\.venv\Scripts\Activate.ps1
+python scripts\s7_01_journal_numbers.py
+cd paper
+pdflatex main; bibtex main; pdflatex main; pdflatex main
+cd journal
+pdflatex ate_manuscript; bibtex ate_manuscript; pdflatex ate_manuscript; pdflatex ate_manuscript
+pdflatex ate_cover_letter
+pdflatex ate_highlights
+cd ..\..
+python checks\check_ate.py                 # all 9 must PASS (writes ate_highlights.txt)
+python checks\check_ate.py --demo-broken   # all 8 must FAIL on purpose
+python scripts\s7_03_ate_bundle.py         # writes paper\journal\ate_submission\
+cd paper\journal\ate_submission
+pdflatex ate_manuscript; pdflatex ate_manuscript   # test: must compile with no errors
+cd ..\..\..
+```
+Run time: about 1 minute for all compiles; the checks and the bundle take seconds.
+
+Upload in Editorial Manager (article type "Research article"), all from `paper/journal/ate_submission/`
+(not the `.aux/.log/.out/.pdf` files that the test compile makes):
+
+| File | Item type in Editorial Manager |
+|---|---|
+| `ate_cover_letter.pdf` | Cover Letter |
+| `ate_highlights.txt` | Highlights |
+| `ate_manuscript.tex` | Manuscript (LaTeX source; it contains the bibliography and all numbers) |
+| `fig_*.png` (9 files) | Figure |
+| `Supplementary_Document.pdf` | Supplementary Material |
+
+Videos V1-V7 stay in the repository (`supplementary/videos`); offer them to the editor if asked.
 
 ---
 
