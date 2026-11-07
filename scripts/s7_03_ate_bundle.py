@@ -23,6 +23,10 @@ How to run (from the project folder), after compiling main.tex, ate_manuscript.t
 and running checks/check_ate.py (which writes ate_highlights.txt):
     python scripts/s7_03_ate_bundle.py
 Run time: under a second.
+
+The same flat set for the ASME Journal of Electronic Packaging (jep_manuscript_v2.tex, its .bbl and
+cover_letter_v2.pdf, plus the TIFF figures of scripts/s7_02_export_figures.py and the compiled manuscript PDF):
+    python scripts/s7_03_ate_bundle.py --journal jep      # writes paper/journal/jep_submission/
 """
 import re
 import shutil
@@ -33,29 +37,52 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 JOURNAL = PROJECT_DIR / "paper" / "journal"
 OUT = JOURNAL / "ate_submission"
 
+# what differs between the two journals: file names, the xr lines and the bibliography lines to replace
+SETUPS = {
+    "ate": dict(stem="ate_manuscript", out="ate_submission", letter="ate_cover_letter.pdf",
+                extra=["ate_highlights.txt"],
+                xr="\\usepackage{xr}                       % references into the Supplementary Document\n"
+                   "\\externaldocument[S-]{../main}\n",
+                bib="\\bibliographystyle{elsarticle-num}\n\\bibliography{../references}\n"),
+    "jep": dict(stem="jep_manuscript_v2", out="jep_submission", letter="cover_letter_v2.pdf",
+                extra=["jep_manuscript_v2.pdf"],
+                xr="\\usepackage{xr}                       % references into the supplement (the technical report)\n"
+                   "\\externaldocument[S-]{../main}\n",
+                bib="\\bibliographystyle{asmejour}\n\\bibliography{../references}\n"),
+}
+
 
 def aux_labels(aux):
     """label -> number, e.g. 'sec:findings' -> '16', from the .aux file of the Supplementary Document."""
     labels = {}
-    for m in re.finditer(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux.read_text(errors="replace")):
+    for m in re.finditer(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux.read_text(encoding="utf-8", errors="replace")):
         labels[m.group(1)] = m.group(2)
     return labels
 
 
 def main():
-    tex_path = JOURNAL / "ate_manuscript.tex"
-    bbl_path = JOURNAL / "ate_manuscript.bbl"
+    journal = sys.argv[sys.argv.index("--journal") + 1] if "--journal" in sys.argv else "ate"
+    if journal not in SETUPS:
+        sys.exit(f"--journal must be one of {sorted(SETUPS)}")
+    cfg = SETUPS[journal]
+    out = JOURNAL / cfg["out"]
+    stem = cfg["stem"]
+    tex_path = JOURNAL / (stem + ".tex")
+    bbl_path = JOURNAL / (stem + ".bbl")
     aux_path = PROJECT_DIR / "paper" / "main.aux"
+    tiffs = sorted((JOURNAL / "figures_tiff").glob("Fig*.tif")) if journal == "jep" else []
+    if journal == "jep" and not tiffs:
+        sys.exit("no TIFF figures -- run python scripts/s7_02_export_figures.py first")
     for f in (tex_path, bbl_path, aux_path, PROJECT_DIR / "paper" / "main.pdf",
-              JOURNAL / "ate_cover_letter.pdf", JOURNAL / "ate_highlights.txt"):
+              JOURNAL / cfg["letter"], *[JOURNAL / e for e in cfg["extra"]]):
         if not f.exists():
             sys.exit(f"missing {f.relative_to(PROJECT_DIR)} -- compile and run the checks first (README)")
-    tex = tex_path.read_text()
+    tex = tex_path.read_text(encoding="utf-8")
     labels = aux_labels(aux_path)
 
     # 1. the three \input files pasted in (str.replace copies backslashes exactly as they are)
     for name in ("numbers.tex", "tab_j_design.tex", "tab_j_validation.tex"):
-        body = (JOURNAL / name).read_text()
+        body = (JOURNAL / name).read_text(encoding="utf-8")
         tex = tex.replace(r"\input{" + name + "}", f"%% --- pasted from {name} ---\n{body}%% --- end of {name} ---\n")
 
     # 2. references into the supplement replaced by their numbers
@@ -74,32 +101,32 @@ def main():
     tex = re.sub(r"\\STab\{([^}]*)\}", sup("Table"), tex)
     if missing:
         sys.exit("references to the supplement not found in main.aux: " + ", ".join(sorted(set(missing))))
-    tex = tex.replace("\\usepackage{xr}                       % references into the Supplementary Document\n"
-                      "\\externaldocument[S-]{../main}\n", "")
+    tex = tex.replace(cfg["xr"], "")
     tex = tex.replace(r"\graphicspath{{../figures/}}", r"\graphicspath{{./}}")
 
     # 3. the bibliography pasted in
-    bbl = bbl_path.read_text()
-    tex = tex.replace("\\bibliographystyle{elsarticle-num}\n\\bibliography{../references}\n",
-                      "%% --- bibliography pasted from ate_manuscript.bbl ---\n" + bbl)
+    bbl = bbl_path.read_text(encoding="utf-8")
+    tex = tex.replace(cfg["bib"], f"%% --- bibliography pasted from {stem}.bbl ---\n" + bbl)
     for left in (r"\input{", r"\bibliography{", r"\externaldocument", "../"):
         if left in tex.split("\\begin{document}")[1] or (left == r"\externaldocument" and left in tex):
-            sys.exit(f"the flat copy still contains {left!r} -- check ate_manuscript.tex")
+            sys.exit(f"the flat copy still contains {left!r} -- check {stem}.tex")
 
     # 4. write the folder
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    (OUT / "ate_manuscript.tex").write_text(tex)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir()
+    (out / (stem + ".tex")).write_text(encoding="utf-8", data=tex)
     figs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}", tex)
     for name in figs:
-        shutil.copy(PROJECT_DIR / "paper" / "figures" / name, OUT / name)
-    shutil.copy(JOURNAL / "ate_highlights.txt", OUT / "ate_highlights.txt")
-    shutil.copy(JOURNAL / "ate_cover_letter.pdf", OUT / "ate_cover_letter.pdf")
-    shutil.copy(PROJECT_DIR / "paper" / "main.pdf", OUT / "Supplementary_Document.pdf")
-    print(f"wrote {OUT.relative_to(PROJECT_DIR)}: ate_manuscript.tex, {len(figs)} figures, highlights, "
-          f"cover letter, Supplementary_Document.pdf")
-    print("test it:  cd paper\\journal\\ate_submission ; pdflatex ate_manuscript ; pdflatex ate_manuscript")
+        shutil.copy(PROJECT_DIR / "paper" / "figures" / name, out / name)
+    for name in cfg["extra"] + [cfg["letter"]]:
+        shutil.copy(JOURNAL / name, out / name)
+    for f in tiffs:                      # ASME asks for TIFF figures at production
+        shutil.copy(f, out / f.name)
+    shutil.copy(PROJECT_DIR / "paper" / "main.pdf", out / "Supplementary_Document.pdf")
+    print(f"wrote {out.relative_to(PROJECT_DIR)}: {stem}.tex, {len(figs)} figures, {len(tiffs)} TIFF figures, "
+          f"{', '.join(cfg['extra'])}, cover letter, Supplementary_Document.pdf")
+    print(f"test it:  cd paper\\journal\\{cfg['out']} ; pdflatex {stem} ; pdflatex {stem}")
 
 
 if __name__ == "__main__":

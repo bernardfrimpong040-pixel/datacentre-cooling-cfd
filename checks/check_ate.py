@@ -46,7 +46,7 @@ DECLARATIONS = [r"\section*{CRediT authorship contribution statement}",
 
 def numbers():
     """The value of every result command, read from numbers.tex."""
-    text = (JOURNAL / "numbers.tex").read_text()
+    text = (JOURNAL / "numbers.tex").read_text(encoding="utf-8")
     return dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", text))
 
 
@@ -62,7 +62,7 @@ def plain(tex, values):
 
 # ---------------------------------------------------------------- A3
 def check_front(manuscript):
-    tex = Path(manuscript).read_text()
+    tex = Path(manuscript).read_text(encoding="utf-8")
     ab = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
     kw = re.search(r"\\begin\{keyword\}(.*?)\\end\{keyword\}", tex, flags=re.S)
     if not ab or not kw:
@@ -77,7 +77,7 @@ def check_front(manuscript):
 
 # ---------------------------------------------------------------- A4
 def check_highlights(highlights, write_txt=True):
-    tex = Path(highlights).read_text()
+    tex = Path(highlights).read_text(encoding="utf-8")
     items = re.findall(r"\\item\s+(.*?)(?=\\item|\\end\{itemize\})", tex, flags=re.S)
     values = numbers()
     bullets = [plain(i, values) for i in items]
@@ -89,13 +89,13 @@ def check_highlights(highlights, write_txt=True):
     if any("??" in b for b in bullets):
         return False, "a highlight uses a number command that numbers.tex does not define"
     if write_txt:   # the editable file Elsevier asks for
-        Path(highlights).with_suffix(".txt").write_text("Highlights\n" + "\n".join("- " + b for b in bullets) + "\n")
+        Path(highlights).with_suffix(".txt").write_text(encoding="utf-8", data="Highlights\n" + "\n".join("- " + b for b in bullets) + "\n")
     return True, f"{len(bullets)} highlights, longest {max(map(len, bullets))} characters; ate_highlights.txt written"
 
 
 # ---------------------------------------------------------------- A8
 def check_declarations(manuscript):
-    tex = Path(manuscript).read_text()
+    tex = Path(manuscript).read_text(encoding="utf-8")
     pos = []
     for d in DECLARATIONS:
         i = tex.find(d)
@@ -114,8 +114,8 @@ def check_declarations(manuscript):
 
 # ---------------------------------------------------------------- A9
 def check_letter(letter, manuscript):
-    title = re.search(r"\\title\{(.*?)\}\n", Path(manuscript).read_text(), flags=re.S).group(1)
-    text = " ".join(Path(letter).read_text().split())
+    title = re.search(r"\\title\{(.*?)\}\n", Path(manuscript).read_text(encoding="utf-8"), flags=re.S).group(1)
+    text = " ".join(Path(letter).read_text(encoding="utf-8").split())
     if " ".join(title.split()) not in text:
         return False, "the cover letter does not give the manuscript's exact title"
     if "AI" not in text:
@@ -146,18 +146,18 @@ def normal_run(results_dir):
 def make_broken():
     """One broken copy of an input per new check, in checks/broken_inputs/ate/."""
     BROKEN.mkdir(parents=True, exist_ok=True)
-    tex = MANUSCRIPT.read_text()
-    (BROKEN / "typed.tex").write_text(tex.replace("\\nPhiNineOpenHot~$^\\circ$C", "28.58~$^\\circ$C", 1))
-    (BROKEN / "keywords.tex").write_text(tex.replace(r"\begin{keyword}", r"\begin{keyword} a \sep b \sep c \sep", 1))
-    hl = HIGHLIGHTS.read_text()
-    (BROKEN / "hl_long.tex").write_text(hl.replace("cannot remove it", "cannot remove it, however carefully the room is laid out", 1))
-    (BROKEN / "hl_few.tex").write_text(re.sub(r"\\item .*\n", "", hl, count=3))
-    (BROKEN / "bad.log").write_text("! Undefined control sequence.\n")
+    tex = MANUSCRIPT.read_text(encoding="utf-8")
+    (BROKEN / "typed.tex").write_text(encoding="utf-8", data=tex.replace("\\nPhiNineOpenHot~$^\\circ$C", "28.58~$^\\circ$C", 1))
+    (BROKEN / "keywords.tex").write_text(encoding="utf-8", data=tex.replace(r"\begin{keyword}", r"\begin{keyword} a \sep b \sep c \sep", 1))
+    hl = HIGHLIGHTS.read_text(encoding="utf-8")
+    (BROKEN / "hl_long.tex").write_text(encoding="utf-8", data=hl.replace("cannot remove it", "cannot remove it, however carefully the room is laid out", 1))
+    (BROKEN / "hl_few.tex").write_text(encoding="utf-8", data=re.sub(r"\\item .*\n", "", hl, count=3))
+    (BROKEN / "bad.log").write_text(encoding="utf-8", data="! Undefined control sequence.\n")
     ai = r"\section*{Declaration of generative AI and AI-assisted technologies in the writing process}"
-    (BROKEN / "noai.tex").write_text(tex.replace(ai, r"\section*{Note}", 1))
+    (BROKEN / "noai.tex").write_text(encoding="utf-8", data=tex.replace(ai, r"\section*{Note}", 1))
     block = tex[tex.index(r"\section*{Acknowledgements}"):tex.index(r"\appendix")]
-    (BROKEN / "order.tex").write_text(tex.replace(block, "", 1).replace(r"\bibliographystyle", block + r"\bibliographystyle", 1))
-    (BROKEN / "letter.tex").write_text(LETTER.read_text().replace("Hot Spots and Wasted Air", "Hot Spots and Lost Air"))
+    (BROKEN / "order.tex").write_text(encoding="utf-8", data=tex.replace(block, "", 1).replace(r"\bibliographystyle", block + r"\bibliographystyle", 1))
+    (BROKEN / "letter.tex").write_text(encoding="utf-8", data=LETTER.read_text(encoding="utf-8").replace("Hot Spots and Wasted Air", "Hot Spots and Lost Air"))
 
 
 def broken_run(results_dir):

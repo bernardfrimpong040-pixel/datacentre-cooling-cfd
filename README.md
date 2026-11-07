@@ -705,51 +705,13 @@ machine) instead of your v2606.
 
 ## Target journal (free route, no fees)
 
-* **Chosen: Applied Thermal Engineering (Elsevier).** No charge on the standard (subscription) route; open
-  access is optional and paid. Elsevier allows AI assistance when it is declared: the use in the research is
-  described in the Methods ("Use of AI tools in the research") and the writing use in the "Declaration of
-  generative AI and AI-assisted technologies in the writing process", directly above the references.
-  Files: `paper/journal/ate_manuscript.tex` (elsarticle class), `ate_highlights.tex`, `ate_cover_letter.tex`;
-  checks: `checks/check_ate.py`; upload set: `scripts/s7_03_ate_bundle.py`.
-* **Not used: ASME Journal of Electronic Packaging.** ASME's AI Position Statement prohibits generative AI in
-  the creation of content for journal submissions and asks authors to confirm that AI was not used, which this
-  project cannot confirm. The ASME files (`jep_manuscript*.tex`, `cover_letter*.tex`, `check_stage7.py`
-  checks C3, C7, C8) are kept for the record.
-
-### Submitting to Applied Thermal Engineering (Windows PowerShell, from the project folder)
-
-```powershell
-cd "C:\Users\Bernard Frimpong\Desktop\PUBLICATIONS ARTICLES\datacentre-cooling-cfd"
-.\.venv\Scripts\Activate.ps1
-python scripts\s7_01_journal_numbers.py
-cd paper
-pdflatex main; bibtex main; pdflatex main; pdflatex main
-cd journal
-pdflatex ate_manuscript; bibtex ate_manuscript; pdflatex ate_manuscript; pdflatex ate_manuscript
-pdflatex ate_cover_letter
-pdflatex ate_highlights
-cd ..\..
-python checks\check_ate.py                 # all 9 must PASS (writes ate_highlights.txt)
-python checks\check_ate.py --demo-broken   # all 8 must FAIL on purpose
-python scripts\s7_03_ate_bundle.py         # writes paper\journal\ate_submission\
-cd paper\journal\ate_submission
-pdflatex ate_manuscript; pdflatex ate_manuscript   # test: must compile with no errors
-cd ..\..\..
-```
-Run time: about 1 minute for all compiles; the checks and the bundle take seconds.
-
-Upload in Editorial Manager (article type "Research article"), all from `paper/journal/ate_submission/`
-(not the `.aux/.log/.out/.pdf` files that the test compile makes):
-
-| File | Item type in Editorial Manager |
-|---|---|
-| `ate_cover_letter.pdf` | Cover Letter |
-| `ate_highlights.txt` | Highlights |
-| `ate_manuscript.tex` | Manuscript (LaTeX source; it contains the bibliography and all numbers) |
-| `fig_*.png` (9 files) | Figure |
-| `Supplementary_Document.pdf` | Supplementary Material |
-
-Videos V1-V7 stay in the repository (`supplementary/videos`); offer them to the editor if asked.
+* **Chosen:** ASME Journal of Electronic Packaging. ASME charges no fees for a standard research paper
+  (open access is optional). Limits: 12,000 words, abstract 250 words; every line numbered in the first
+  submission; a DOI for every reference where one exists. JEP does not take supporting videos (ASME accepts
+  them only for two other journals), so videos V1-V7 stay in the repository, offered to the editor in the
+  cover letter.
+* **If declined:** Applied Thermal Engineering (Elsevier; no charge on the subscription route) -- the technical
+  report and the numbers file carry over; only the class file and length change.
 
 ---
 
