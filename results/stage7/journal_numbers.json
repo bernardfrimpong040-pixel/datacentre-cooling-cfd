@@ -1,0 +1,653 @@
+{
+ "numbers": {
+  "nProvenance": {
+   "value": "All results in this paper are those of the laptop.",
+   "text": "All results in this paper are those of the laptop.",
+   "description": "which computer made which results (from the OpenFOAM versions)"
+  },
+  "nProvenanceAck": {
+   "value": "on a Linux development machine and again by the author on his own computer",
+   "text": "on a Linux development machine and again by the author on his own computer",
+   "description": "the same, for the Acknowledgment"
+  },
+  "nProvenanceLetter": {
+   "value": "I ran the whole workflow again on my own computer",
+   "text": "I ran the whole workflow again on my own computer",
+   "description": "the same, for the cover letter"
+  },
+  "nCavRms": {
+   "value": 0.005348676757072789,
+   "text": "0.0053",
+   "description": "lid-driven cavity Re 1000, 128^2: largest RMS velocity error vs Ghia et al."
+  },
+  "nHeatNuErr": {
+   "value": 0.2706673674123028,
+   "text": "0.27",
+   "description": "heated cavity Ra 1e5, 128^2: error of mean Nu (%)"
+  },
+  "nHeatUErr": {
+   "value": 0.18680999639972828,
+   "text": "0.19",
+   "description": "heated cavity Ra 1e5: error of u_max (%)"
+  },
+  "nBfsXr": {
+   "value": 6.443264575389102,
+   "text": "6.44",
+   "description": "backward-facing step: reattachment length x_r/H, fine mesh"
+  },
+  "nBfsXrRef": {
+   "value": 6.26,
+   "text": "6.26",
+   "description": "backward-facing step: measured x_r/H"
+  },
+  "nBfsErr": {
+   "value": 2.9275491276214316,
+   "text": "2.9",
+   "description": "backward-facing step: |error| of x_r (%)"
+  },
+  "nBaseHot": {
+   "value": 21.600573375237634,
+   "text": "21.60",
+   "description": "baseline 3D room: hottest time-averaged inlet band (C)"
+  },
+  "nBaseRTI": {
+   "value": 90.96593231015171,
+   "text": "91.0",
+   "description": "baseline: RTI (%)"
+  },
+  "nBaseSHI": {
+   "value": 0.06295058810458579,
+   "text": "0.063",
+   "description": "baseline: SHI"
+  },
+  "nBaseRci": {
+   "value": 100.0,
+   "text": "100.0",
+   "description": "baseline: RCI_HI (%)"
+  },
+  "nStageFourRep": {
+   "value": 0.023692750512396422,
+   "text": "0.02",
+   "description": "baseline repeat vs Stage 4 3D room: RMS over the bands (K)"
+  },
+  "nBaseBypass": {
+   "value": 0.14760416353247977,
+   "text": "0.148",
+   "description": "baseline: two-stream bypass"
+  },
+  "nBaseR": {
+   "value": 0.06437464710352925,
+   "text": "0.064",
+   "description": "baseline: tracer recirculation (flux-weighted mean)"
+  },
+  "nBaseB": {
+   "value": 0.14932986844108553,
+   "text": "0.149",
+   "description": "baseline: tracer bypass"
+  },
+  "nBaseMean": {
+   "value": 18.81233832061602,
+   "text": "18.81",
+   "description": "baseline: mean inlet (C)"
+  },
+  "nKzRmsOpen": {
+   "value": 2.67872757287867,
+   "text": "2.68",
+   "description": "measured room, 5 cm, door open: RMS error (K)"
+  },
+  "nKzRmsClosed": {
+   "value": 2.8639247805766592,
+   "text": "2.86",
+   "description": "measured room, 5 cm, door closed: RMS error (K)"
+  },
+  "nKzShapeOpen": {
+   "value": 2.4548239924872,
+   "text": "2.45",
+   "description": "door open: RMS error after removing the bias (K)"
+  },
+  "nKzRetLo": {
+   "value": 2.1373071725779305,
+   "text": "2.1",
+   "description": "return temperature too low by at least (K)"
+  },
+  "nKzRetHi": {
+   "value": 2.5658168711841327,
+   "text": "2.6",
+   "description": "return temperature too low by at most (K)"
+  },
+  "nKzPeakMeas": {
+   "value": 34.1380027739251,
+   "text": "34.1",
+   "description": "measured exhaust peak, door open (C)"
+  },
+  "nLumpOpen": {
+   "value": 3.936663953982984,
+   "text": "3.94",
+   "description": "lumped racks, 10 cm, door open: RMS error (K)"
+  },
+  "nLumpClosed": {
+   "value": 3.521286213597801,
+   "text": "3.52",
+   "description": "lumped racks, door closed: RMS error (K)"
+  },
+  "nPerServerOpen": {
+   "value": 2.943933634216668,
+   "text": "2.94",
+   "description": "per-server racks, 10 cm, door open: RMS error (K)"
+  },
+  "nPerServerClosed": {
+   "value": 2.9140827358086057,
+   "text": "2.91",
+   "description": "per-server racks, door closed: RMS error (K)"
+  },
+  "nPhiEightHot": {
+   "value": 31.25174175444097,
+   "text": "31.25",
+   "description": "open room phi 0.8: hottest band (C)"
+  },
+  "nPhiNineOpenHot": {
+   "value": 28.581840406145307,
+   "text": "28.58",
+   "description": "open room phi 0.9: hottest band (C)"
+  },
+  "nPhiOneHot": {
+   "value": 24.914878231633853,
+   "text": "24.91",
+   "description": "open room phi 1.0: hottest band (C)"
+  },
+  "nPhiThirteenHot": {
+   "value": 20.043357215356533,
+   "text": "20.04",
+   "description": "open room phi 1.3: hottest band (C)"
+  },
+  "nRciNine": {
+   "value": 99.36499689737961,
+   "text": "99.4",
+   "description": "phi 0.9: RCI_HI (%)"
+  },
+  "nRciEight": {
+   "value": 92.10142053513322,
+   "text": "92.1",
+   "description": "phi 0.8: RCI_HI (%)"
+  },
+  "nExRLo": {
+   "value": 0.022570858346026318,
+   "text": "0.023",
+   "description": "recirculation above its least value, open room: smallest"
+  },
+  "nExRHi": {
+   "value": 0.10043688268782335,
+   "text": "0.100",
+   "description": "recirculation above its least value, open room: largest"
+  },
+  "nExBLo": {
+   "value": 0.02815554419470523,
+   "text": "0.028",
+   "description": "bypass above its least value, open room: smallest"
+  },
+  "nExBHi": {
+   "value": 0.10036153106242796,
+   "text": "0.100",
+   "description": "bypass above its least value, open room: largest"
+  },
+  "nPhiEightB": {
+   "value": 0.02815554419470523,
+   "text": "0.028",
+   "description": "phi 0.8: tracer bypass"
+  },
+  "nRtRms": {
+   "value": 0.016771278922178168,
+   "text": "0.017",
+   "description": "two-stream estimate r_T vs tracer r over all Stage 5a inlet bands: RMS"
+  },
+  "nRtBands": {
+   "value": 1100,
+   "text": "1100",
+   "description": "number of inlet bands in that comparison"
+  },
+  "nClosLo": {
+   "value": 0.01058742477939798,
+   "text": "0.01",
+   "description": "tracer closure error, all steady cases: smallest RMS (K)"
+  },
+  "nClosHi": {
+   "value": 1.1505308760768291,
+   "text": "1.15",
+   "description": "tracer closure error, all steady cases: largest RMS (K)"
+  },
+  "nCacB": {
+   "value": 0.09094559554610471,
+   "text": "0.091",
+   "description": "CAC phi 1.1: bypass"
+  },
+  "nCacR": {
+   "value": 2.2204755850934718e-07,
+   "text": "0.000",
+   "description": "CAC phi 1.1: recirculation"
+  },
+  "nHacB": {
+   "value": 0.10952303890023896,
+   "text": "0.110",
+   "description": "HAC phi 1.1: bypass"
+  },
+  "nCacHot": {
+   "value": 17.999047851562462,
+   "text": "18.00",
+   "description": "CAC phi 1.1: hottest band (C)"
+  },
+  "nHacHot": {
+   "value": 19.145509378746038,
+   "text": "19.15",
+   "description": "HAC phi 1.1: hottest band (C)"
+  },
+  "nHacR": {
+   "value": 0.020476126126692275,
+   "text": "0.020",
+   "description": "HAC phi 1.1: recirculation"
+  },
+  "nCacNineHot": {
+   "value": 25.068695807078473,
+   "text": "25.07",
+   "description": "CAC phi 0.9: hottest band (C)"
+  },
+  "nHacNineHot": {
+   "value": 24.77640667869926,
+   "text": "24.78",
+   "description": "HAC phi 0.9: hottest band (C)"
+  },
+  "nCacNineR": {
+   "value": 0.09997142139587194,
+   "text": "0.100",
+   "description": "CAC phi 0.9: recirculation"
+  },
+  "nHacNineR": {
+   "value": 0.10000354578211901,
+   "text": "0.100",
+   "description": "HAC phi 0.9: recirculation"
+  },
+  "nBlankHot": {
+   "value": 26.25074948911308,
+   "text": "26.25",
+   "description": "missing blanking panels: hottest band (C)"
+  },
+  "nBlankR": {
+   "value": 0.10549503767333801,
+   "text": "0.105",
+   "description": "missing blanking panels: recirculation"
+  },
+  "nBlankB": {
+   "value": 0.18680026724408505,
+   "text": "0.187",
+   "description": "missing blanking panels: bypass"
+  },
+  "nBlankGap": {
+   "value": 0.5329284605581784,
+   "text": "0.53",
+   "description": "air through the gaps, cold to hot aisle (kg/s)"
+  },
+  "nBlankGapT": {
+   "value": 19.286465549944324,
+   "text": "19.3",
+   "description": "its temperature (C)"
+  },
+  "nHotHot": {
+   "value": 27.215330247021168,
+   "text": "27.22",
+   "description": "15 kW rack: hottest band in the room (C)"
+  },
+  "nHotRack": {
+   "value": "A5",
+   "text": "A5",
+   "description": "15 kW rack: rack with the hottest band"
+  },
+  "nHotR": {
+   "value": 0.13752678944974447,
+   "text": "0.138",
+   "description": "15 kW rack: recirculation"
+  },
+  "nHotRTI": {
+   "value": 108.77758006264892,
+   "text": "108.8",
+   "description": "15 kW rack: RTI (%)"
+  },
+  "nPhiNineR": {
+   "value": 0.15500974758196337,
+   "text": "0.155",
+   "description": "open room phi 0.9: recirculation"
+  },
+  "nJetHalfHot": {
+   "value": 24.099661198368725,
+   "text": "24.10",
+   "description": "0.6 m strip: hottest band (C)"
+  },
+  "nJetThirdHot": {
+   "value": 33.18567016843762,
+   "text": "33.19",
+   "description": "0.4 m strip: hottest band (C)"
+  },
+  "nJetHalfMean": {
+   "value": 20.649997515804507,
+   "text": "20.65",
+   "description": "0.6 m strip: mean inlet (C)"
+  },
+  "nJetThirdMean": {
+   "value": 24.609957118362296,
+   "text": "24.61",
+   "description": "0.4 m strip: mean inlet (C)"
+  },
+  "nJetThirdRci": {
+   "value": 80.77120349137263,
+   "text": "80.8",
+   "description": "0.4 m strip: RCI_HI (%)"
+  },
+  "nJetHalfB": {
+   "value": 0.24400081999139656,
+   "text": "0.244",
+   "description": "0.6 m strip: bypass"
+  },
+  "nJetThirdB": {
+   "value": 0.3955891597036536,
+   "text": "0.396",
+   "description": "0.4 m strip: bypass"
+  },
+  "nTilesMidHot": {
+   "value": 26.12528896029028,
+   "text": "26.13",
+   "description": "tiles at racks 2-4: hottest band (C)"
+  },
+  "nTilesHotHot": {
+   "value": 27.4710507186001,
+   "text": "27.47",
+   "description": "20 % of tiles in hot aisles: hottest band (C)"
+  },
+  "nTilesHotB": {
+   "value": 0.232840203582952,
+   "text": "0.233",
+   "description": "tiles in hot aisles: bypass"
+  },
+  "nTilesHotR": {
+   "value": 0.15611166705581148,
+   "text": "0.156",
+   "description": "tiles in hot aisles: recirculation"
+  },
+  "nTilesHotRTI": {
+   "value": 90.63788868878676,
+   "text": "90.6",
+   "description": "tiles in hot aisles: RTI (%)"
+  },
+  "nTilesHotUp": {
+   "value": 5.870477343362467,
+   "text": "5.9",
+   "description": "tiles in hot aisles: hottest band above the baseline (K)"
+  },
+  "nFailTOpen": {
+   "value": 13.65654151600949,
+   "text": "14",
+   "description": "open room: time until a band passes 32 C (s)"
+  },
+  "nFailTCac": {
+   "value": 70.83819908767077,
+   "text": "71",
+   "description": "CAC: time until a band passes 32 C (s)"
+  },
+  "nFailTTwoSevenCac": {
+   "value": 11.962683032909535,
+   "text": "12",
+   "description": "CAC: time until a band passes 27 C (s)"
+  },
+  "nFailMeanT": {
+   "value": 116.11914369910559,
+   "text": "116",
+   "description": "open room: time until the mean inlet passes 27 C (s)"
+  },
+  "nFailEndHot": {
+   "value": 39.16084927645599,
+   "text": "39.2",
+   "description": "open room at 300 s: hottest band (C)"
+  },
+  "nFailEndMean": {
+   "value": 27.963126583677376,
+   "text": "28.0",
+   "description": "open room at 300 s: mean inlet (C)"
+  },
+  "nFailEndRet": {
+   "value": 39.6568667323369,
+   "text": "39.7",
+   "description": "open room at 300 s: return (C)"
+  },
+  "nFailLimMean": {
+   "value": 27.818181818181817,
+   "text": "27.8",
+   "description": "least mean inlet allowed by mass conservation (C)"
+  },
+  "nFailLimRet": {
+   "value": 39.81818181818181,
+   "text": "39.8",
+   "description": "return set by the energy balance (C)"
+  },
+  "nFailCacEndHot": {
+   "value": 35.73900595000298,
+   "text": "35.7",
+   "description": "CAC at 300 s: hottest band (C)"
+  },
+  "nFailGap": {
+   "value": 0.16131508584491172,
+   "text": "0.2",
+   "description": "open room at 300 s: largest distance of mean inlet and return from their conservation limits (K)"
+  },
+  "nFailDelay": {
+   "value": 57.18165757166128,
+   "text": "57",
+   "description": "CAC delays the first band above 32 C by (s)"
+  },
+  "nSstRmsBase": {
+   "value": 0.6260044835883514,
+   "text": "0.63",
+   "description": "SST vs realizable, baseline: RMS change of the bands (K)"
+  },
+  "nSstRmsNine": {
+   "value": 1.1129823495228577,
+   "text": "1.11",
+   "description": "SST vs realizable, phi 0.9 (K)"
+  },
+  "nSstRmsCac": {
+   "value": 1.2062307215677932,
+   "text": "1.21",
+   "description": "SST vs realizable, CAC phi 0.9 (K)"
+  },
+  "nSstMax": {
+   "value": 4.026971504171051,
+   "text": "4.0",
+   "description": "largest band change (K)"
+  },
+  "nSstDr": {
+   "value": 0.01061288678464202,
+   "text": "0.011",
+   "description": "largest change of the recirculation"
+  },
+  "nSstNineHot": {
+   "value": 28.94146237247199,
+   "text": "28.9",
+   "description": "SST, open room phi 0.9: hottest band (C)"
+  },
+  "nSstCacHot": {
+   "value": 22.021429810700543,
+   "text": "22.0",
+   "description": "SST, CAC phi 0.9: hottest band (C)"
+  },
+  "nUsEval": {
+   "value": 57.87419999251142,
+   "text": "58",
+   "description": "fast model: microseconds per evaluation"
+  },
+  "nRepLo": {
+   "value": 0.010587383365876857,
+   "text": "0.01",
+   "description": "fast model reproduces its own cases: smallest RMS (K)"
+  },
+  "nRepHi": {
+   "value": 1.1292455448607404,
+   "text": "1.13",
+   "description": "largest RMS (K)"
+  },
+  "nLooNine": {
+   "value": 0.43697077606488605,
+   "text": "0.44",
+   "description": "leave one out, phi 0.9: RMS (K)"
+  },
+  "nLooOne": {
+   "value": 0.4132112765639447,
+   "text": "0.41",
+   "description": "leave one out, phi 1.0: RMS (K)"
+  },
+  "nLooEleven": {
+   "value": 0.5451648651359022,
+   "text": "0.55",
+   "description": "leave one out, phi 1.1: RMS (K)"
+  },
+  "nLooElevenPred": {
+   "value": 22.784752999150644,
+   "text": "22.78",
+   "description": "leave one out, phi 1.1: predicted hottest band (C)"
+  },
+  "nLooElevenCfd": {
+   "value": 21.600573375237634,
+   "text": "21.60",
+   "description": "leave one out, phi 1.1: CFD hottest band (C)"
+  },
+  "nHotFastPred": {
+   "value": 21.859728985055586,
+   "text": "21.86",
+   "description": "15 kW rack from the baseline tables: hottest band (C)"
+  },
+  "nHotFastCfd": {
+   "value": 27.215330247021168,
+   "text": "27.22",
+   "description": "15 kW rack, CFD: hottest band (C)"
+  },
+  "nHotOwnRms": {
+   "value": 0.2319529412385729,
+   "text": "0.23",
+   "description": "15 kW rack with its own tables: RMS (K)"
+  },
+  "nSobPhi": {
+   "value": 0.8806215331203358,
+   "text": "0.88",
+   "description": "Sobol' first-order index of phi"
+  },
+  "nSobTsup": {
+   "value": 0.07874250362117054,
+   "text": "0.08",
+   "description": "Sobol' first-order index of the supply temperature"
+  },
+  "nSobRacks": {
+   "value": 0.029911811357850347,
+   "text": "0.03",
+   "description": "Sobol' first-order index of all rack powers together"
+  },
+  "nYsd": {
+   "value": 2.0467228403557582,
+   "text": "2.0",
+   "description": "standard deviation of the hottest inlet over the input ranges (K)"
+  },
+  "nPOne": {
+   "value": 0.042625,
+   "text": "0.04",
+   "description": "P(hottest > 27 C) at phi0 = 1.0, fast model alone"
+  },
+  "nPNinetyFive": {
+   "value": 0.4105,
+   "text": "0.41",
+   "description": "at phi0 = 0.95, fast model alone"
+  },
+  "nPNine": {
+   "value": 0.8758,
+   "text": "0.88",
+   "description": "at phi0 = 0.9, fast model alone"
+  },
+  "nPOneE": {
+   "value": 0.0983,
+   "text": "0.10",
+   "description": "at phi0 = 1.0 with the model error"
+  },
+  "nPOneFiveE": {
+   "value": 0.00705,
+   "text": "0.007",
+   "description": "at phi0 = 1.05 with the model error"
+  },
+  "nPElevenE": {
+   "value": 7.5e-05,
+   "text": "0.0001",
+   "description": "at phi0 = 1.1 with the model error"
+  },
+  "nPOneFiveSdTwo": {
+   "value": 0.0598,
+   "text": "0.06",
+   "description": "at phi0 = 1.05 with sd 2 K"
+  },
+  "nPElevenSdTwo": {
+   "value": 0.01235,
+   "text": "0.012",
+   "description": "at phi0 = 1.1 with sd 2 K"
+  },
+  "nPElevenSdTwoPct": {
+   "value": 1.2349999999999999,
+   "text": "1.2",
+   "description": "the same in per cent"
+  },
+  "nSdTot": {
+   "value": 0.9878189832630239,
+   "text": "0.99",
+   "description": "model-error standard deviation (K)"
+  },
+  "nSdLoo": {
+   "value": 0.8716202770981191,
+   "text": "0.87",
+   "description": "its leave-one-out part (K)"
+  },
+  "nSdSst": {
+   "value": 0.31922414876866845,
+   "text": "0.32",
+   "description": "its turbulence-model part (K)"
+  },
+  "nSdPc": {
+   "value": 0.33787627778391216,
+   "text": "0.34",
+   "description": "its two-computer part (K)"
+  },
+  "nMachHot": {
+   "value": 0.5429498177987568,
+   "text": "0.54",
+   "description": "two computers: largest difference of the hottest band (K)"
+  },
+  "nMachMean": {
+   "value": 0.06125651021483236,
+   "text": "0.06",
+   "description": "two computers: largest difference of the mean inlet (K)"
+  },
+  "nMachBands": {
+   "value": 0.255106720670888,
+   "text": "0.26",
+   "description": "two computers: largest RMS difference over the bands (K)"
+  }
+ },
+ "wording_conditions": {
+  "Sec 3.3: the open room exceeds 27 C at phi <= 0.9 but not at 1.0": true,
+  "Sec 3.3: the open room never reaches the least values (excesses > 0)": true,
+  "Sec 3.4: CAC at phi 1.1 has no recirculation and only the surplus as bypass": true,
+  "Sec 3.4: both containments give the least recirculation 0.100 at phi 0.9": true,
+  "Sec 3.4: with containment at phi 0.9 every band is below 27 C": true,
+  "Sec 3.5: the blanking gaps pass more than the surplus (0.415 kg/s), and it is near supply temperature": true,
+  "Sec 3.5: the hot rack acts like a lower airflow ratio (recirculation within 0.03 of phi 0.9)": true,
+  "Sec 3.6: faster jets make the inlets worse (mean and hottest rise with the narrower strip)": true,
+  "Sec 3.6: tiles in the hot aisles leave RTI within 0.5 points of the baseline": true,
+  "Sec 3.7: the open room ends within about 0.5 K of both conservation limits": true,
+  "Sec 3.7: containment delays the first band above 32 C (by 'about a minute': 30-90 s)": true,
+  "Sec 3.8: with SST the open room still exceeds 27 C at phi 0.9 and CAC stays below": true,
+  "Sec 3.2: lumped racks make the comparison worse": true,
+  "Sec 3.9: leave-one-out is worst at phi 1.1 and overestimates there": true,
+  "Sec 3.9 / abstract: 10 % surplus keeps P(> 27 C) below about 2 % even with sd 2 K": true,
+  "Sec 3.9: P(> 27 C) is practically zero at phi0 >= 1.05 without model error": true,
+  "Sec 3.1: baseline RCI_HI is 100 % and no band above 27 C": true
+ }
+}
