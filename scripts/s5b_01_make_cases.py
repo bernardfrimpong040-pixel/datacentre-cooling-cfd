@@ -65,7 +65,9 @@ STAGE = {"stage": "5b"}
 # halves of the window agree to 0.15 K, or, for a quantity that fluctuates more than
 # that, to within twice the uncertainty of their difference (see checks/check_stage5b.py,
 # C3). On the development machine this put the cases marked **LONG and **XLONG below
-# on the longer runs.
+# on the longer runs. On the laptop the SST case at phi = 0.9 had not settled at 500 s
+# (hottest band +0.548 K between the halves, limit 0.300 K), so by the same rule it
+# runs to 1000 s as well.
 LONG = {"end_time": 1000.0, "average_from": 750.0}
 XLONG = {"end_time": 1500.0, "average_from": 1250.0}
 FAIL = {"stage": "5b", "phi": 0.55, "failed_vent": "returnVentB", "end_time": 300.0, "average_from": 0.0,
@@ -90,7 +92,7 @@ VARIANTS = {
     # columns 2 (x 0.9-1.1) and 8 (x 4.9-5.1) beside the rack backs, row 4 (the middle rack, rack 3)
     "s5b_tiles_hot": {**STAGE, "hot_tiles": ((2, 4), (8, 4)), "hot_tile_share": 0.2, **XLONG},
     "s5b_sst_base": {**STAGE, "model": "kOmegaSST", **LONG},
-    "s5b_sst_phi0.9": {**STAGE, "model": "kOmegaSST", "phi": 0.9},
+    "s5b_sst_phi0.9": {**STAGE, "model": "kOmegaSST", "phi": 0.9, **LONG},
     "s5b_sst_cac_phi0.9": {**STAGE, "model": "kOmegaSST", "phi": 0.9, "containment": "cac", **XLONG},
     "s5b_fail": {**FAIL, "start_from": "s5a_base"},
     "s5b_fail_cac": {**FAIL, "containment": "cac", "start_from": "s5a_cac"},
