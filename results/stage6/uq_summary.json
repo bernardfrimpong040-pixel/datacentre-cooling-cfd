@@ -353,16 +353,16 @@
  "model_error": {
   "parts_K": {
    "fast model, leave one out": 0.8716202770981191,
-   "turbulence model (SST - realizable)": 0.31922414876866845,
+   "turbulence model (SST - realizable)": 0.20332211847173318,
    "two computers": 0.33787627778391216
   },
-  "sd_K": 0.9878189832630239
+  "sd_K": 0.9566724467640672
  },
  "exceedance": [
   {
    "phi0": 0.85,
    "p_exceed": 0.999125,
-   "p_exceed_with_model_error": 0.97805,
+   "p_exceed_with_model_error": 0.979925,
    "p_exceed_sd": {
     "0.5": 0.99525,
     "1.0": 0.9772,
@@ -374,7 +374,7 @@
   {
    "phi0": 0.9,
    "p_exceed": 0.8758,
-   "p_exceed_with_model_error": 0.823275,
+   "p_exceed_with_model_error": 0.825925,
    "p_exceed_sd": {
     "0.5": 0.86045,
     "1.0": 0.821975,
@@ -386,7 +386,7 @@
   {
    "phi0": 0.95,
    "p_exceed": 0.4105,
-   "p_exceed_with_model_error": 0.4331,
+   "p_exceed_with_model_error": 0.432175,
    "p_exceed_sd": {
     "0.5": 0.418875,
     "1.0": 0.433825,
@@ -398,7 +398,7 @@
   {
    "phi0": 1.0,
    "p_exceed": 0.042625,
-   "p_exceed_with_model_error": 0.0983,
+   "p_exceed_with_model_error": 0.0952,
    "p_exceed_sd": {
     "0.5": 0.059925,
     "1.0": 0.099375,
@@ -410,7 +410,7 @@
   {
    "phi0": 1.05,
    "p_exceed": 0.0,
-   "p_exceed_with_model_error": 0.00705,
+   "p_exceed_with_model_error": 0.0063,
    "p_exceed_sd": {
     "0.5": 0.000475,
     "1.0": 0.00725,

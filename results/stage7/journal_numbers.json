@@ -446,8 +446,8 @@
    "description": "SST vs realizable, baseline: RMS change of the bands (K)"
   },
   "nSstRmsNine": {
-   "value": 1.1129823495228577,
-   "text": "1.11",
+   "value": 1.0537594856478267,
+   "text": "1.05",
    "description": "SST vs realizable, phi 0.9 (K)"
   },
   "nSstRmsCac": {
@@ -466,8 +466,8 @@
    "description": "largest change of the recirculation"
   },
   "nSstNineHot": {
-   "value": 28.94146237247199,
-   "text": "28.9",
+   "value": 28.672392115517212,
+   "text": "28.7",
    "description": "SST, open room phi 0.9: hottest band (C)"
   },
   "nSstCacHot": {
@@ -476,8 +476,8 @@
    "description": "SST, CAC phi 0.9: hottest band (C)"
   },
   "nUsEval": {
-   "value": 57.87419999251142,
-   "text": "58",
+   "value": 70.84780000150204,
+   "text": "71",
    "description": "fast model: microseconds per evaluation"
   },
   "nRepLo": {
@@ -566,13 +566,13 @@
    "description": "at phi0 = 0.9, fast model alone"
   },
   "nPOneE": {
-   "value": 0.0983,
+   "value": 0.0952,
    "text": "0.10",
    "description": "at phi0 = 1.0 with the model error"
   },
   "nPOneFiveE": {
-   "value": 0.00705,
-   "text": "0.007",
+   "value": 0.0063,
+   "text": "0.006",
    "description": "at phi0 = 1.05 with the model error"
   },
   "nPElevenE": {
@@ -596,8 +596,8 @@
    "description": "the same in per cent"
   },
   "nSdTot": {
-   "value": 0.9878189832630239,
-   "text": "0.99",
+   "value": 0.9566724467640672,
+   "text": "0.96",
    "description": "model-error standard deviation (K)"
   },
   "nSdLoo": {
@@ -606,8 +606,8 @@
    "description": "its leave-one-out part (K)"
   },
   "nSdSst": {
-   "value": 0.31922414876866845,
-   "text": "0.32",
+   "value": 0.20332211847173318,
+   "text": "0.20",
    "description": "its turbulence-model part (K)"
   },
   "nSdPc": {

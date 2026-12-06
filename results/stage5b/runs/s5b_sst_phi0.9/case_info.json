@@ -3343,12 +3343,12 @@
   "model": "kOmegaSST",
   "h": 0.1,
   "n_cells": 115200,
-  "end_time": 500.0,
-  "average_from": 250.0,
+  "end_time": 1000.0,
+  "average_from": 750.0,
   "write_interval": 2.0,
   "video": false,
   "cores": 6,
-  "expected_steps": 6050,
+  "expected_steps": 12100,
   "rack_height": 2.0,
   "supply_C": 18.0,
   "phi": 0.9,
@@ -3357,7 +3357,9 @@
   "variant": {
     "stage": "5b",
     "model": "kOmegaSST",
-    "phi": 0.9
+    "phi": 0.9,
+    "end_time": 1000.0,
+    "average_from": 750.0
   },
   "racks": {
     "A1": {
