@@ -27,6 +27,7 @@ factorised once (scipy splu) and the ten solutions are cheap.
 Run it AFTER Stage 5a (and 5b, if run): it reads results/stage5a/runs and
 results/stage5b/runs. Output: results/stage6/influence/<case>.npz and .json.
 Run time: about 2-3 minutes per case (reading the frames, one factorisation).
+To redo only some cases, give part of their name, e.g.  python scripts/s6_01_influence.py sst_phi0.9
 """
 
 import importlib.util
@@ -154,8 +155,11 @@ def influence(folder):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     done = 0
+    only = sys.argv[1] if len(sys.argv) > 1 else None   # optional: redo only the cases whose name contains this
     for stage, cases in STAGES.items():
         for n in cases:
+            if only and only not in n:
+                continue
             folder = PROJECT_DIR / "results" / stage / "runs" / n
             if not (folder / "mean_phi.bin").exists():
                 continue
