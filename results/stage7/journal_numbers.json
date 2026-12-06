@@ -476,8 +476,8 @@
    "description": "SST, CAC phi 0.9: hottest band (C)"
   },
   "nUsEval": {
-   "value": 70.84780000150204,
-   "text": "71",
+   "value": 59.88889999571256,
+   "text": "60",
    "description": "fast model: microseconds per evaluation"
   },
   "nRepLo": {

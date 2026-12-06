@@ -17,13 +17,15 @@
  "variant": {
   "stage": "5b",
   "model": "kOmegaSST",
-  "phi": 0.9
+  "phi": 0.9,
+  "end_time": 1000.0,
+  "average_from": 750.0
  },
  "supply_C": 18.0,
- "m_tiles_kg_s": 3.731343300158729,
+ "m_tiles_kg_s": 3.7313432992539677,
  "q_total_W": 50000.0,
- "sum_of_tracers_vs_stage5_tracer_max": 5.95460782903956e-08,
- "tracer_min": 1.1757788755231113e-14,
- "tracer_max": 0.4062506194160374,
- "seconds": 114.4
+ "sum_of_tracers_vs_stage5_tracer_max": 5.958420534746267e-08,
+ "tracer_min": 6.706294732930105e-15,
+ "tracer_max": 0.43744518679431316,
+ "seconds": 41.0
 }

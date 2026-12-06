@@ -155,7 +155,7 @@ def make_broken():
     (BROKEN / "bad.log").write_text(encoding="utf-8", data="! Undefined control sequence.\n")
     ai = r"\section*{Declaration of generative AI and AI-assisted technologies in the writing process}"
     (BROKEN / "noai.tex").write_text(encoding="utf-8", data=tex.replace(ai, r"\section*{Note}", 1))
-    block = tex[tex.index(r"\section*{Acknowledgements}"):tex.index(r"\appendix")]
+    block = tex[tex.index(r"\section*{Data availability}"):tex.index(r"\appendix")]
     (BROKEN / "order.tex").write_text(encoding="utf-8", data=tex.replace(block, "", 1).replace(r"\bibliographystyle", block + r"\bibliographystyle", 1))
     (BROKEN / "letter.tex").write_text(encoding="utf-8", data=LETTER.read_text(encoding="utf-8").replace("Hot Spots and Wasted Air", "Hot Spots and Lost Air"))
 
@@ -169,8 +169,8 @@ def broken_run(results_dir):
         ("A4b highlights (only 2)", lambda: check_highlights(BROKEN / "hl_few.tex", False), "3 to 5"),
         ("A5 compiled (LaTeX error)", lambda: s7.check_compiled([BROKEN / "bad.log"]), "LaTeX error"),
         ("A8 declarations (AI declaration removed)", lambda: check_declarations(BROKEN / "noai.tex"), "missing"),
-        ("A8b declarations (acknowledgements moved above the references)",
-         lambda: check_declarations(BROKEN / "order.tex"), "between"),
+        ("A8b declarations (data availability moved below the AI declaration)",
+         lambda: check_declarations(BROKEN / "order.tex"), "order"),
         ("A9 cover letter (old title)", lambda: check_letter(BROKEN / "letter.tex", MANUSCRIPT), "exact title"),
     ]
 
