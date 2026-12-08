@@ -14,6 +14,7 @@ not out of date.
 It also writes two tables of the manuscript from the same results:
   paper/journal/tab_j_validation.tex   the benchmark results (Stage 3)
   paper/journal/tab_j_design.tex       the metrics of every room case (Stages 5a, 5b)
+  paper/journal/tab_j_kuzay.tex        the measured room: errors against the uncertainties (Stage 8)
 and a copy of all numbers in results/stage7/journal_numbers.json.
 
 How to run (from the project folder):
@@ -42,6 +43,7 @@ SOURCES = {
     "sur": ("stage6/surrogate_summary.json", "scripts/s6_02_surrogate.py"),
     "uq": ("stage6/uq_summary.json", "scripts/s6_03_uncertainty.py"),
     "mach": ("machine_comparison.json", "scripts/s5b_05_compare_machines.py"),
+    "kval": ("stage8/kuzay_validation.json", "scripts/s8_04_kuzay_validation.py"),
 }
 
 
@@ -129,6 +131,8 @@ def number_list(R, results_dir):
     # recirculation and bypass above the least values mass conservation allows, over the open-room cases
     ex_r = [trc(R, s5a, n, "recirc_tracer_mean") - max(0.0, 1 - float(p)) for p, n in open_phi.items()]
     ex_b = [trc(R, s5a, n, "bypass_tracer") - max(0.0, 1 - 1 / float(p)) for p, n in open_phi.items()]
+    # the measured room against the uncertainty of the comparison (scripts/s8_04_kuzay_validation.py)
+    kv_o, kv_c = R["kval"]["states"]["open"], R["kval"]["states"]["closed"]
     # closure error of the tracer method over all steady cases of Stages 5a and 5b
     clos = [tracer_file(R, results_dir, s5a, n)["closure_rms_K"] for n in R["s5a"]["runs"]]
     clos += [tracer_file(R, results_dir, s5b, n)["closure_rms_K"] for n in R["s5b"]["runs"]]
@@ -294,6 +298,25 @@ def number_list(R, results_dir):
         ("nMachHot", R["mach"]["summary"]["inlet_max_K_max"], 2, "two computers: largest difference of the hottest band (K)"),
         ("nMachMean", R["mach"]["summary"]["inlet_mean_K_max"], 2, "two computers: largest difference of the mean inlet (K)"),
         ("nMachBands", R["mach"]["summary"]["bands_rms_K_range"][1], 2, "two computers: largest RMS difference over the bands (K)"),
+        # ---- measured room: is the error larger than the uncertainty of the comparison? (scripts/s8_04)
+        ("nKzUvalOpen", kv_o["rms_u_val_K"], 2, "door open: RMS of the combined uncertainty u_val over the 12 sensors (K)"),
+        ("nKzUvalClosed", kv_c["rms_u_val_K"], 2, "door closed: the same (K)"),
+        ("nKzMeshOpen", kv_o["rms_u_mesh_K"], 2, "door open: RMS change of the sensors between the 10 and 5 cm meshes (K)"),
+        ("nKzMeshClosed", kv_c["rms_u_mesh_K"], 2, "door closed: the same (K)"),
+        ("nKzMeasMax", max(kv_o["rms_u_meas_K"], kv_c["rms_u_meas_K"]), 2, "RMS measurement uncertainty (day to day), larger state (K)"),
+        ("nKzHeightLo", min(kv_o["rms_u_height_K"], kv_c["rms_u_height_K"]), 1, "RMS uncertainty from the sensor heights, smaller state (K)"),
+        ("nKzHeightHi", max(kv_o["rms_u_height_K"], kv_c["rms_u_height_K"]), 1, "the same, larger state (K)"),
+        ("nKzInOneOpen", kv_o["within_1u"], 0, "door open: sensors with |error| <= u_val (of 12)"),
+        ("nKzInOneClosed", kv_c["within_1u"], 0, "door closed: the same (of 12)"),
+        ("nKzInTwoOpen", kv_o["within_2u"], 0, "door open: sensors with |error| <= 2 u_val (of 12)"),
+        ("nKzInTwoClosed", kv_c["within_2u"], 0, "door closed: the same (of 12)"),
+        ("nKzBelowLo", min(-kv_o["parts"]["below"]["bias_K"], -kv_c["parts"]["below"]["bias_K"]), 1, "below the servers (20-24U): model too cold by at least (K)"),
+        ("nKzBelowHi", max(-kv_o["parts"]["below"]["bias_K"], -kv_c["parts"]["below"]["bias_K"]), 1, "the same, at most (K)"),
+        ("nKzPeakErrLo", min(kz_row(kv_o, 28)["error_K"], kz_row(kv_c, 28)["error_K"]), 1, "28U (behind the 308 W server): model too warm by at least (K)"),
+        ("nKzPeakErrHi", max(kz_row(kv_o, 28)["error_K"], kz_row(kv_c, 28)["error_K"]), 1, "the same, at most (K)"),
+        ("nKzPeakUHi", max(kz_row(kv_o, 28)["u_val_K"], kz_row(kv_c, 28)["u_val_K"]), 1, "28U: combined uncertainty u_val, larger state (K)"),
+        ("nKzTopErr", -kz_row(kv_o, 34)["error_K"], 1, "34U, door open: model too cold by (K)"),
+        ("nKzTopU", kz_row(kv_o, 34)["u_val_K"], 1, "34U, door open: combined uncertainty u_val (K)"),
     ]
     return N
 
@@ -331,7 +354,20 @@ def wording_conditions(v):
         ("Sec 3.9: P(> 27 C) is practically zero at phi0 >= 1.05 without model error",
          v["nPOneFiveE"] >= 0 and v.get("_p105", 0.0) < 0.005),
         ("Sec 3.1: baseline RCI_HI is 100 % and no band above 27 C", v["nBaseRci"] > 99.95 and v["nBaseHot"] < T),
+        ("Sec 3.8: the model's error at 28U is more than twice its uncertainty (a real model error)",
+         v["nKzPeakErrLo"] > 2 * v["nKzPeakUHi"]),
+        ("Sec 3.8: the error at 34U lies within twice its uncertainty (sensor height can explain it)",
+         v["nKzTopErr"] <= 2 * v["nKzTopU"]),
+        ("Sec 3.8: the sensor heights are the largest known uncertainty",
+         v["nKzHeightLo"] > max(v["nKzMeshOpen"], v["nKzMeshClosed"], v["nKzMeasMax"])),
+        ("Sec 3.8: below the servers the model is too cold by no more than the return-temperature deficit",
+         v["nKzBelowHi"] <= v["nKzRetHi"] + 0.05),
     ]
+
+
+def kz_row(state, sensor):
+    """One sensor's row of the measured-room uncertainty comparison, e.g. kz_row(kv_o, 28)."""
+    return next(r for r in state["rows"] if r["sensor_U"] == sensor)
 
 
 def fmt(value, digits):
@@ -363,6 +399,30 @@ def design_table(R):
         out.append(f"{label} & {m['inlet_max_C']:.2f} & {m['inlet_mean_C']:.2f} & {m['RCI_HI']:.1f} & "
                    f"{m['RTI']:.1f} & {z(t['recirc_tracer_mean']):.3f} & {z(t['bypass_tracer']):.3f} \\\\")
     out += ["\\bottomrule", "\\end{tabular*}"]
+    return "\n".join(out) + "\n"
+
+
+def kuzay_table(R):
+    """The measured room: error of each part of the exhaust profile against the uncertainty of the comparison."""
+    st = R["kval"]["states"]
+    out = ["\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llrrrrrrrr@{}}", "\\toprule",
+           " & & \\multicolumn{4}{c}{Hot-aisle door open} & \\multicolumn{4}{c}{Door closed} \\\\",
+           "\\cmidrule(lr){3-6}\\cmidrule(l){7-10}",
+           "Part of profile & Sensors & Bias & RMS $E$ & RMS $u_{\\text{val}}$ & $|E|\\le2u_{\\text{val}}$ "
+           "& Bias & RMS $E$ & RMS $u_{\\text{val}}$ & $|E|\\le2u_{\\text{val}}$ \\\\",
+           " & & (K) & (K) & (K) & & (K) & (K) & (K) & \\\\", "\\midrule"]
+    labels = {"below": "below the servers", "behind": "behind the servers", "above": "above the servers"}
+    for part, label in labels.items():
+        o, c = st["open"]["parts"][part], st["closed"]["parts"][part]
+        out.append(f"{label} & {o['slots'].replace('-', '--')} & ${o['bias_K']:+.2f}$ & {o['rms_K']:.2f} & {o['rms_u_val_K']:.2f} & "
+                   f"{o['within_2u']}/{o['n']} & ${c['bias_K']:+.2f}$ & {c['rms_K']:.2f} & {c['rms_u_val_K']:.2f} & "
+                   f"{c['within_2u']}/{c['n']} \\\\")
+    o, c = st["open"], st["closed"]
+    bias = lambda s: sum(r["error_K"] for r in s["rows"]) / len(s["rows"])
+    out += ["\\midrule",
+            f"all sensors & 20--42U & ${bias(o):+.2f}$ & {o['rms_error_K']:.2f} & {o['rms_u_val_K']:.2f} & "
+            f"{o['within_2u']}/12 & ${bias(c):+.2f}$ & {c['rms_error_K']:.2f} & {c['rms_u_val_K']:.2f} & {c['within_2u']}/12 \\\\",
+            "\\bottomrule", "\\end{tabular*}"]
     return "\n".join(out) + "\n"
 
 
@@ -417,12 +477,13 @@ def main():
             print(f"WARNING: the numbers no longer support this wording -- reword it: {text}")
     (out_dir / "tab_j_design.tex").write_text(design_table(R))
     (out_dir / "tab_j_validation.tex").write_text(validation_table(R))
+    (out_dir / "tab_j_kuzay.tex").write_text(kuzay_table(R))
     js = PROJECT_DIR / "results" / "stage7"
     js.mkdir(parents=True, exist_ok=True)
     (js / "journal_numbers.json").write_text(json.dumps(
         {"numbers": {n: {"value": v, "text": fmt(v, d), "description": desc} for n, v, d, desc in N},
          "wording_conditions": {text: bool(ok) for text, ok in conds}}, indent=1))
-    print(f"Wrote {len(N)} numbers to {out_dir / 'numbers.tex'} and the two journal tables.")
+    print(f"Wrote {len(N)} numbers to {out_dir / 'numbers.tex'} and the three journal tables.")
 
 
 if __name__ == "__main__":

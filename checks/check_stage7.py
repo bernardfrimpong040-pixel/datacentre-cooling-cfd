@@ -76,6 +76,7 @@ NO_DOI = {
     "vangilder2007": "ASHRAE Transactions paper; no DOI",
     "ashrae2021thermal": "ASHRAE guideline (book); no DOI",
     "tozer2009": "ASHRAE Transactions paper; no DOI",
+    "asmevv20": "ASME standard (V&V 20-2009); standards have no DOI",
 }
 
 
@@ -105,12 +106,13 @@ def check_numbers_current(results_dir, journal_dir):
             n = diff[0]
             return False, (f"{len(diff)} number(s) out of date, e.g. \\{n} is {old.get(n)} in numbers.tex but "
                            f"{fresh[n]} from the results -- run python scripts/s7_01_journal_numbers.py")
-        for name, func in (("tab_j_design.tex", gen.design_table), ("tab_j_validation.tex", gen.validation_table)):
+        for name, func in (("tab_j_design.tex", gen.design_table), ("tab_j_validation.tex", gen.validation_table),
+                           ("tab_j_kuzay.tex", gen.kuzay_table)):
             f = Path(journal_dir) / name
             if not f.exists() or f.read_text(encoding="utf-8") != func(R):
                 return False, f"{name} is out of date -- run python scripts/s7_01_journal_numbers.py"
         Path(tmp).touch()
-    return True, f"all {len(fresh)} numbers and both journal tables match the results"
+    return True, f"all {len(fresh)} numbers and the three journal tables match the results"
 
 
 # ---------------------------------------------------------------- C2

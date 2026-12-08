@@ -1,0 +1,389 @@
+{
+  "method": "ASME V&V 20 style: |E| against u_val = sqrt(u_mesh^2+u_avg^2+u_meas^2+u_height^2)",
+  "sensor_height_uncertainty_m": 0.0929,
+  "states": {
+    "open": {
+      "run": "s4b_open_h5cm_realizableKE",
+      "rows": [
+        {
+          "sensor_U": 20,
+          "error_K": -1.6867424631098018,
+          "u_mesh_K": 0.4420279563950693,
+          "u_avg_K": 0.03606637441420655,
+          "u_meas_K": 0.37290188518190925,
+          "u_height_K": 0.029069054348642712,
+          "u_val_K": 0.5801640487751143,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 22,
+          "error_K": -2.4299585354889537,
+          "u_mesh_K": 0.3665375717651216,
+          "u_avg_K": 0.026884512510986155,
+          "u_meas_K": 0.4138750813319517,
+          "u_height_K": 0.07874703306998222,
+          "u_val_K": 0.5590762440788193,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 24,
+          "error_K": -1.9524106715884244,
+          "u_mesh_K": 0.385350565172633,
+          "u_avg_K": 0.04464879515973511,
+          "u_meas_K": 0.31301788876719516,
+          "u_height_K": 1.3990706191527045,
+          "u_val_K": 1.485216270127919,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 26,
+          "error_K": 1.0047985141895417,
+          "u_mesh_K": 1.091143187407205,
+          "u_avg_K": 0.013612350492703443,
+          "u_meas_K": 0.16985208252556575,
+          "u_height_K": 3.7279830827415035,
+          "u_val_K": 3.8881211846669856,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 28,
+          "error_K": 4.515205979331476,
+          "u_mesh_K": 1.370893756028071,
+          "u_avg_K": 0.015112426424841835,
+          "u_meas_K": 0.22050705281125568,
+          "u_height_K": 0.19981826718998622,
+          "u_val_K": 1.4029001304410493,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 30,
+          "error_K": -0.06557311034298863,
+          "u_mesh_K": 0.04909300003439654,
+          "u_avg_K": 0.011298697142291328,
+          "u_meas_K": 0.30408008661218594,
+          "u_height_K": 2.795760088126761,
+          "u_val_K": 2.812699228969589,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 32,
+          "error_K": -1.6453849320122025,
+          "u_mesh_K": 0.08770682973153043,
+          "u_avg_K": 0.00883092825162651,
+          "u_meas_K": 0.5007257175470049,
+          "u_height_K": 1.7939533632412594,
+          "u_val_K": 1.8646086417725651,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 34,
+          "error_K": -5.738692736148966,
+          "u_mesh_K": 0.5806622050791326,
+          "u_avg_K": 0.07061728395459956,
+          "u_meas_K": 0.9589955340947002,
+          "u_height_K": 3.1008777918105452,
+          "u_val_K": 3.2980707862867207,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 36,
+          "error_K": -0.8497319836199573,
+          "u_mesh_K": 0.21980970725390137,
+          "u_avg_K": 0.013368260789139585,
+          "u_meas_K": 0.8603928175781802,
+          "u_height_K": 1.431858946468065,
+          "u_val_K": 1.684930521095849,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 38,
+          "error_K": -3.1850996698425114,
+          "u_mesh_K": 1.0655780120926757,
+          "u_avg_K": 0.06859125508248144,
+          "u_meas_K": 1.2584205459414317,
+          "u_height_K": 0.6430740079224213,
+          "u_val_K": 1.7712503239920963,
+          "day_to_day_filled": true,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 40,
+          "error_K": 1.2107219422827775,
+          "u_mesh_K": 1.0963663087205937,
+          "u_avg_K": 0.11181434551769369,
+          "u_meas_K": 1.252454623109169,
+          "u_height_K": 2.285197080437293,
+          "u_val_K": 2.829362085373279,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 42,
+          "error_K": -2.042456382728197,
+          "u_mesh_K": 3.2146847586826404,
+          "u_avg_K": 0.3124627256925226,
+          "u_meas_K": 0.38719432387942354,
+          "u_height_K": 2.686881515024834,
+          "u_val_K": 4.219132940887293,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        }
+      ],
+      "parts": {
+        "below": {
+          "slots": "20-24U",
+          "n": 3,
+          "bias_K": -2.023037223395727,
+          "rms_K": 2.0462735277886406,
+          "rms_u_val_K": 0.975538131705966,
+          "within_1u": 0,
+          "within_2u": 1
+        },
+        "behind": {
+          "slots": "26-32U",
+          "n": 4,
+          "bias_K": 0.9522616127914567,
+          "rms_K": 2.4550100049287518,
+          "rms_u_val_K": 2.6680356754673826,
+          "within_1u": 3,
+          "within_2u": 3
+        },
+        "above": {
+          "slots": "34-42U",
+          "n": 5,
+          "bias_K": -2.121051766011371,
+          "rms_K": 3.144422820411359,
+          "rms_u_val_K": 2.9209574480142098,
+          "within_1u": 3,
+          "within_2u": 5
+        }
+      },
+      "rms_error_K": 2.67872757287867,
+      "rms_u_val_K": 2.483086846834203,
+      "rms_u_mesh_K": 1.1766986977866951,
+      "rms_u_meas_K": 0.6946896887559487,
+      "rms_u_height_K": 2.0707775979424246,
+      "within_1u": 6,
+      "within_2u": 9,
+      "outside_2u_sensors": [
+        20,
+        22,
+        28
+      ],
+      "return_deficit_K": 2.1373071725779305
+    },
+    "closed": {
+      "run": "s4b_closed_h5cm_realizableKE",
+      "rows": [
+        {
+          "sensor_U": 20,
+          "error_K": -1.4332392538787921,
+          "u_mesh_K": 0.17327320691395798,
+          "u_avg_K": 0.01412959125013831,
+          "u_meas_K": 0.35396408966827586,
+          "u_height_K": 0.008898052730177854,
+          "u_val_K": 0.3944527876694796,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 22,
+          "error_K": -1.7929001360125731,
+          "u_mesh_K": 0.24800285052833715,
+          "u_avg_K": 0.010515883014602488,
+          "u_meas_K": 0.40340124160492347,
+          "u_height_K": 0.11745893758977745,
+          "u_val_K": 0.48800118997177727,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 24,
+          "error_K": -1.0568511983941065,
+          "u_mesh_K": 0.007615134839412008,
+          "u_avg_K": 0.012795863329261727,
+          "u_meas_K": 0.3019135059024301,
+          "u_height_K": 0.828886576115716,
+          "u_val_K": 0.8822847870773332,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 26,
+          "error_K": 1.1792974267597636,
+          "u_mesh_K": 1.4194831682380702,
+          "u_avg_K": 0.002458627713512442,
+          "u_meas_K": 0.15127247690349577,
+          "u_height_K": 3.6506886149951634,
+          "u_val_K": 3.9198659716481696,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 28,
+          "error_K": 5.617202869321609,
+          "u_mesh_K": 1.483019443916998,
+          "u_avg_K": 0.003332679066086481,
+          "u_meas_K": 0.15113919265218792,
+          "u_height_K": 0.0019971160998366604,
+          "u_val_K": 1.4907061487140618,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 30,
+          "error_K": 0.5452061071814533,
+          "u_mesh_K": 0.2228255809497881,
+          "u_avg_K": 0.0016095565004568672,
+          "u_meas_K": 0.30059832951943855,
+          "u_height_K": 3.45695422579248,
+          "u_val_K": 3.4771462012880767,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 32,
+          "error_K": -1.4072464976586474,
+          "u_mesh_K": 0.4832719287927816,
+          "u_avg_K": 0.0015678552715940458,
+          "u_meas_K": 0.500096894546632,
+          "u_height_K": 1.8236334349789625,
+          "u_val_K": 1.9517402553714986,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 34,
+          "error_K": -4.383671266966022,
+          "u_mesh_K": 0.12142818819565804,
+          "u_avg_K": 0.008524743000239515,
+          "u_meas_K": 0.9504039254589475,
+          "u_height_K": 3.0540400372810486,
+          "u_val_K": 3.2008195273984295,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 36,
+          "error_K": -1.4728141346083348,
+          "u_mesh_K": 0.13666272947227753,
+          "u_avg_K": 0.003027136967434652,
+          "u_meas_K": 0.8547563908239103,
+          "u_height_K": 0.4374054471806997,
+          "u_val_K": 0.9698545654182887,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 38,
+          "error_K": -3.855462314352202,
+          "u_mesh_K": 0.05646648043333613,
+          "u_avg_K": 0.011464246432291337,
+          "u_meas_K": 1.2501932836676806,
+          "u_height_K": 0.8141317333079023,
+          "u_val_K": 1.4930216401866034,
+          "day_to_day_filled": true,
+          "within_1u": false,
+          "within_2u": false
+        },
+        {
+          "sensor_U": 40,
+          "error_K": 0.9849140770005569,
+          "u_mesh_K": 0.8350656297394004,
+          "u_avg_K": 0.023391617608570513,
+          "u_meas_K": 1.2500067901050145,
+          "u_height_K": 2.619423981985625,
+          "u_val_K": 3.0202285917553455,
+          "day_to_day_filled": false,
+          "within_1u": true,
+          "within_2u": true
+        },
+        {
+          "sensor_U": 42,
+          "error_K": -4.426903898295706,
+          "u_mesh_K": 1.2163061965917557,
+          "u_avg_K": 0.01518208599568836,
+          "u_meas_K": 0.3547625977630739,
+          "u_height_K": 4.174092593881551,
+          "u_val_K": 4.362171104240537,
+          "day_to_day_filled": false,
+          "within_1u": false,
+          "within_2u": true
+        }
+      ],
+      "parts": {
+        "below": {
+          "slots": "20-24U",
+          "n": 3,
+          "bias_K": -1.4276635294284905,
+          "rms_K": 1.4589494064931334,
+          "rms_u_val_K": 0.6250772241950561,
+          "within_1u": 0,
+          "within_2u": 1
+        },
+        "behind": {
+          "slots": "26-32U",
+          "n": 4,
+          "bias_K": 1.4836149764010447,
+          "rms_K": 2.9673769098463714,
+          "rms_u_val_K": 2.8934144961908266,
+          "within_1u": 3,
+          "within_2u": 3
+        },
+        "above": {
+          "slots": "34-42U",
+          "n": 5,
+          "bias_K": -2.6307875074443414,
+          "rms_K": 3.370990322535359,
+          "rms_u_val_K": 2.883237577177118,
+          "within_1u": 1,
+          "within_2u": 4
+        }
+      },
+      "rms_error_K": 2.8639247805766592,
+      "rms_u_val_K": 2.520331476676595,
+      "rms_u_mesh_K": 0.7529062846055395,
+      "rms_u_meas_K": 0.6862088125350181,
+      "rms_u_height_K": 2.3052540901776384,
+      "within_1u": 4,
+      "within_2u": 8,
+      "outside_2u_sensors": [
+        20,
+        22,
+        28,
+        38
+      ],
+      "return_deficit_K": 2.5658168711841327
+    }
+  }
+}

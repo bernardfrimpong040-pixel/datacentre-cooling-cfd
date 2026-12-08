@@ -629,6 +629,96 @@
    "value": 0.255106720670888,
    "text": "0.26",
    "description": "two computers: largest RMS difference over the bands (K)"
+  },
+  "nKzUvalOpen": {
+   "value": 2.483086846834203,
+   "text": "2.48",
+   "description": "door open: RMS of the combined uncertainty u_val over the 12 sensors (K)"
+  },
+  "nKzUvalClosed": {
+   "value": 2.520331476676595,
+   "text": "2.52",
+   "description": "door closed: the same (K)"
+  },
+  "nKzMeshOpen": {
+   "value": 1.1766986977866951,
+   "text": "1.18",
+   "description": "door open: RMS change of the sensors between the 10 and 5 cm meshes (K)"
+  },
+  "nKzMeshClosed": {
+   "value": 0.7529062846055395,
+   "text": "0.75",
+   "description": "door closed: the same (K)"
+  },
+  "nKzMeasMax": {
+   "value": 0.6946896887559487,
+   "text": "0.69",
+   "description": "RMS measurement uncertainty (day to day), larger state (K)"
+  },
+  "nKzHeightLo": {
+   "value": 2.0707775979424246,
+   "text": "2.1",
+   "description": "RMS uncertainty from the sensor heights, smaller state (K)"
+  },
+  "nKzHeightHi": {
+   "value": 2.3052540901776384,
+   "text": "2.3",
+   "description": "the same, larger state (K)"
+  },
+  "nKzInOneOpen": {
+   "value": 6,
+   "text": "6",
+   "description": "door open: sensors with |error| <= u_val (of 12)"
+  },
+  "nKzInOneClosed": {
+   "value": 4,
+   "text": "4",
+   "description": "door closed: the same (of 12)"
+  },
+  "nKzInTwoOpen": {
+   "value": 9,
+   "text": "9",
+   "description": "door open: sensors with |error| <= 2 u_val (of 12)"
+  },
+  "nKzInTwoClosed": {
+   "value": 8,
+   "text": "8",
+   "description": "door closed: the same (of 12)"
+  },
+  "nKzBelowLo": {
+   "value": 1.4276635294284905,
+   "text": "1.4",
+   "description": "below the servers (20-24U): model too cold by at least (K)"
+  },
+  "nKzBelowHi": {
+   "value": 2.023037223395727,
+   "text": "2.0",
+   "description": "the same, at most (K)"
+  },
+  "nKzPeakErrLo": {
+   "value": 4.515205979331476,
+   "text": "4.5",
+   "description": "28U (behind the 308 W server): model too warm by at least (K)"
+  },
+  "nKzPeakErrHi": {
+   "value": 5.617202869321609,
+   "text": "5.6",
+   "description": "the same, at most (K)"
+  },
+  "nKzPeakUHi": {
+   "value": 1.4907061487140618,
+   "text": "1.5",
+   "description": "28U: combined uncertainty u_val, larger state (K)"
+  },
+  "nKzTopErr": {
+   "value": 5.738692736148966,
+   "text": "5.7",
+   "description": "34U, door open: model too cold by (K)"
+  },
+  "nKzTopU": {
+   "value": 3.2980707862867207,
+   "text": "3.3",
+   "description": "34U, door open: combined uncertainty u_val (K)"
   }
  },
  "wording_conditions": {
@@ -648,6 +738,10 @@
   "Sec 3.9: leave-one-out is worst at phi 1.1 and overestimates there": true,
   "Sec 3.9 / abstract: 10 % surplus keeps P(> 27 C) below about 2 % even with sd 2 K": true,
   "Sec 3.9: P(> 27 C) is practically zero at phi0 >= 1.05 without model error": true,
-  "Sec 3.1: baseline RCI_HI is 100 % and no band above 27 C": true
+  "Sec 3.1: baseline RCI_HI is 100 % and no band above 27 C": true,
+  "Sec 3.8: the model's error at 28U is more than twice its uncertainty (a real model error)": true,
+  "Sec 3.8: the error at 34U lies within twice its uncertainty (sensor height can explain it)": true,
+  "Sec 3.8: the sensor heights are the largest known uncertainty": true,
+  "Sec 3.8: below the servers the model is too cold by no more than the return-temperature deficit": true
  }
 }
